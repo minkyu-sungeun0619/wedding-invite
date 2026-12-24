@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>우리의 러브 스토리 | 김민규 ♥ 조성은</title>
-<meta name="description" content="처음 만난 날부터 다낭·양떼목장·강릉·스키장·수영장 추억, 한강 요트 위 프러포즈, 그리고 결혼까지. 우리의 러브 스토리.">
+<title>웹툰으로 보는 우리의 러브스토리 | 김민규 ♥ 조성은</title>
+<meta name="description" content="처음 만난 날부터 다낭·양떼목장·강릉·스키장·수영장 추억, 한강 요트 위 프러포즈, 그리고 결혼까지. 웹툰으로 보는 우리의 러브스토리.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FDFCFB">
 <meta name="robots" content="noindex,nofollow">
@@ -13,15 +13,15 @@
 
 <!-- 링크 미리보기 (카카오톡 · 문자 · 트위터) -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="우리의 러브 스토리 | 김민규 ♥ 조성은">
-<meta property="og:description" content="처음 만난 날부터 다낭·양떼목장·강릉·스키장·수영장 추억, 한강 요트 위 프러포즈, 그리고 결혼까지. 우리의 러브 스토리.">
+<meta property="og:title" content="웹툰으로 보는 우리의 러브스토리 | 김민규 ♥ 조성은">
+<meta property="og:description" content="처음 만난 날부터 다낭·양떼목장·강릉·스키장·수영장 추억, 한강 요트 위 프러포즈, 그리고 결혼까지. 웹툰으로 보는 우리의 러브스토리.">
 <meta property="og:image" content="https://minkyu-sungeun0619.github.io/wedding-invite/hero.jpg?v=20261224">
 <meta property="og:url" content="https://minkyu-sungeun0619.github.io/wedding-invite/story.html">
 <meta property="og:site_name" content="김민규 ♥ 조성은">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="우리의 러브 스토리 | 김민규 ♥ 조성은">
-<meta name="twitter:description" content="처음 만난 날부터 다낭·양떼목장·강릉·스키장·수영장 추억, 한강 요트 위 프러포즈, 그리고 결혼까지. 우리의 러브 스토리.">
+<meta name="twitter:title" content="웹툰으로 보는 우리의 러브스토리 | 김민규 ♥ 조성은">
+<meta name="twitter:description" content="처음 만난 날부터 다낭·양떼목장·강릉·스키장·수영장 추억, 한강 요트 위 프러포즈, 그리고 결혼까지. 웹툰으로 보는 우리의 러브스토리.">
 <meta name="twitter:image" content="https://minkyu-sungeun0619.github.io/wedding-invite/hero.jpg?v=20261224">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FDFCFB'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' fill='%239C896B' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
@@ -33,6 +33,7 @@
 
 <style>
   :root {
+    --edge: clamp(28px, 8.6vw, 38px);
     --ink: #22201E;
     --ink-soft: #463E36;
     --ink-mute: #8A7963;
@@ -96,7 +97,16 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     color: #1F1B18;
-    line-height: 1.45;
+    line-height: 1.4;
+  }
+  .title .title-pre {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
+    color: var(--ink-mute);
+    margin-bottom: 5px;
   }
   .divider { width: 34px; height: 1px; background: #C9B9A2; margin: 22px auto 0; }
 
@@ -120,7 +130,7 @@
   }
 
   /* 인스타툰 패널: 자체 둥근 테두리를 살리고, 흰 배경 위에서 모서리가 자연스럽게 이어지게 한다 */
-  .panel-box { position: relative; margin: 0 20px; }
+  .panel-box { position: relative; margin: 0 var(--edge); }
   .panel-img {
     display: block;
     width: 100%;
@@ -148,16 +158,17 @@
   .sfx {
     position: absolute;
     font-family: var(--pen);
-    font-size: clamp(18px, 5.4vw, 22px);
-    color: #D46A6A;
-    letter-spacing: 0.08em;
+    font-size: clamp(26px, 7.2vw, 28px);
+    line-height: 1;
+    color: #D24E4E;
+    letter-spacing: 0.06em;
     transform: rotate(-10deg);
-    text-shadow: 0 0 6px #fff, 0 0 6px #fff;
+    text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff, -2px 0 0 #fff, 2px 0 0 #fff, 0 -2px 0 #fff, 0 2px 0 #fff, 0 0 8px #fff, 0 0 12px #fff;
     z-index: 6;
   }
 
   .chat-gap {
-    margin: 32px 20px 6px;
+    margin: 32px var(--edge) 6px;
     padding: 18px 16px;
     background: #F4F1EC;
     border-radius: 16px;
@@ -182,7 +193,7 @@
   .chat-row.you .chat-msg { background: #FFFFFF; border-bottom-left-radius: 4px; }
 
   /* 8컷 웨딩 엔딩 */
-  .ending-card { margin: 38px 20px 0; text-align: center; }
+  .ending-card { margin: 38px var(--edge) 0; text-align: center; }
   .ending-photo {
     width: 100%;
     height: auto;
@@ -194,11 +205,13 @@
     color: #2A2420;
     margin: 22px 0 8px;
     letter-spacing: 0.04em;
+    line-height: 1.5;
+    word-break: keep-all;
   }
 
   /* 7컷과 8컷 사이: 추억 필름 스트립 컷 */
   .film-cut {
-    margin: 4px 44px 0;
+    margin: 4px calc(var(--edge) + 10px) 0;
     transform: rotate(-1.4deg);
     filter: drop-shadow(0 14px 24px rgba(28, 22, 16, 0.22));
   }
@@ -234,10 +247,6 @@
   .back-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
   @media (max-width: 360px) {
-    .panel-box { margin: 0 12px; }
-    .chat-gap { margin: 28px 12px 6px; }
-    .film-cut { margin: 4px 34px 0; }
-    .ending-card { margin: 34px 12px 0; }
     .back-wrap { margin: 38px 16px 0; }
   }
 
@@ -251,7 +260,7 @@
 <div class="page">
   <header class="header">
     <div class="ep">MINKYU ♥ SUNGEUN</div>
-    <h1 class="title">우리의 러브 스토리</h1>
+    <h1 class="title"><span class="title-pre">웹툰으로 보는</span>우리의 러브스토리</h1>
     <div class="divider"></div>
   </header>
 
@@ -260,8 +269,8 @@
     <div class="nar-box">회사에서 처음 그녀를 봤을 때.</div>
   </div>
   <div class="panel-box">
-    <img class="panel-img" src="story/p1.jpg" width="387" height="388" alt="회사 사무실, 팔짱 끼고 무서운 표정의 그녀와 식은땀 흘리며 눈치 보는 남자" draggable="false" decoding="async">
-    <div class="bubble thought" style="top: 8px; right: 8px;">
+    <img class="panel-img" src="story/p1.jpg" width="512" height="513" alt="회사 사무실, 살짝 미간을 찌푸린 진지한 표정으로 모니터 업무에 집중하는 그녀와 식은땀 흘리며 눈치 보는 남자" draggable="false" decoding="async">
+    <div class="bubble thought" style="top: 7%; right: 4.5%;">
       어... 포스가<br>좀 무서우신 분 같다...
     </div>
   </div>
@@ -272,15 +281,15 @@
     조심스레 협업 부탁을 드리러 갔던 날.
   </div>
   <div class="panel-box">
-    <img class="panel-img" src="story/p2.jpg" width="387" height="388" alt="사무실에서 환하게 웃는 그녀와 얼굴이 빨개진 남자" draggable="false" decoding="async">
-    <div class="bubble" style="top: 8px; left: 8px;">
+    <img class="panel-img" src="story/p2.jpg" width="512" height="513" alt="사무실에서 환하게 웃는 그녀와 볼을 살짝 붉히며 설레는 표정의 남자" draggable="false" decoding="async">
+    <div class="bubble" style="top: 6%; left: 4.5%;">
       네! 그럼요,<br>같이 해봐요!
       <svg class="tail" style="bottom: -14px; left: 44px;" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M2,0 L16,18 L12,0 Z" fill="#FFFFFF" stroke="#2A2420" stroke-width="2"/>
         <line x1="2" y1="0" x2="12" y2="0" stroke="#FFFFFF" stroke-width="3"/>
       </svg>
     </div>
-    <div class="sfx" style="bottom: 26px; right: 30px;">두근...</div>
+    <div class="sfx" style="top: 8%; right: 3.5%;">두근...</div>
   </div>
   <div class="nar-wrap">
     <div class="nar-box">웃는 모습이 이렇게 밝은 사람이었구나.</div>
@@ -293,14 +302,14 @@
   </div>
   <div class="panel-box">
     <img class="panel-img" src="story/p3.jpg" width="388" height="388" alt="고깃집에서 앞치마를 두르고 고기를 굽는 남자와 젓가락을 든 여자" loading="lazy" draggable="false" decoding="async">
-    <div class="bubble" style="top: 6px; left: 6px;">
+    <div class="bubble" style="top: 5%; left: 4%;">
       덕분에 큰 힘 됐어요!<br>맛있게 드세요 ㅎㅎ
       <svg class="tail" style="bottom: -14px; left: 40px;" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M4,0 L14,18 L14,0 Z" fill="#FFFFFF" stroke="#2A2420" stroke-width="2"/>
         <line x1="4" y1="0" x2="14" y2="0" stroke="#FFFFFF" stroke-width="3"/>
       </svg>
     </div>
-    <div class="bubble" style="top: 8px; right: 6px;">
+    <div class="bubble" style="top: 5.5%; right: 4%;">
       진짜 맛있어요! :)
       <svg class="tail" style="bottom: -14px; left: 22px;" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M14,0 L4,18 L6,0 Z" fill="#FFFFFF" stroke="#2A2420" stroke-width="2"/>
@@ -316,14 +325,14 @@
   </div>
   <div class="panel-box">
     <img class="panel-img" src="story/p4.jpg" width="387" height="388" alt="밤길 차 안에서 안전벨트를 매고 마주 보며 웃는 두 사람" loading="lazy" draggable="false" decoding="async">
-    <div class="bubble" style="top: 8px; left: 8px;">
+    <div class="bubble" style="top: 5.5%; left: 4%;">
       어? 진짜요?<br>저도 그거 좋아하는데!
       <svg class="tail" style="bottom: -14px; left: 34px;" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M4,0 L14,18 L14,0 Z" fill="#FFFFFF" stroke="#2A2420" stroke-width="2"/>
         <line x1="4" y1="0" x2="14" y2="0" stroke="#FFFFFF" stroke-width="3"/>
       </svg>
     </div>
-    <div class="bubble" style="top: 8px; right: 8px;">
+    <div class="bubble" style="top: 5.5%; right: 4%;">
       대화 너무<br>잘 통한다 ㅎㅎ
       <svg class="tail" style="bottom: -14px; right: 30px;" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M14,0 L4,18 L6,0 Z" fill="#FFFFFF" stroke="#2A2420" stroke-width="2"/>
@@ -343,15 +352,15 @@
     강화도 조양방직에서.
   </div>
   <div class="panel-box">
-    <img class="panel-img" src="story/p5.jpg" width="387" height="388" alt="빈티지 벽돌 카페에서 두 손을 모으고 고백하는 남자와 볼을 붉히며 웃는 여자" loading="lazy" draggable="false" decoding="async">
-    <div class="bubble" style="top: 8px; left: 8px;">
+    <img class="panel-img" src="story/p5.jpg" width="512" height="513" alt="빈티지 벽돌 카페에서 두 손을 모으고 고백하는 남자와 볼을 붉히며 웃는 여자" loading="lazy" draggable="false" decoding="async">
+    <div class="bubble" style="top: 5.5%; left: 4%;">
       우리 이제,<br>정식으로 만나볼래요?
       <svg class="tail" style="bottom: -14px; left: 30px;" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M4,0 L12,18 L14,0 Z" fill="#FFFFFF" stroke="#2A2420" stroke-width="2"/>
         <line x1="4" y1="0" x2="14" y2="0" stroke="#FFFFFF" stroke-width="3"/>
       </svg>
     </div>
-    <div class="bubble" style="top: 8px; right: 8px; background: #FFF8F8;">
+    <div class="bubble" style="top: 6%; right: 4.5%; background: #FFF8F8;">
       네, 좋아요 ♥
       <svg class="tail" style="bottom: -14px; right: 44px;" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M14,0 L4,18 L6,0 Z" fill="#FFF8F8" stroke="#2A2420" stroke-width="2"/>
@@ -367,7 +376,7 @@
   </div>
   <div class="panel-box">
     <img class="panel-img" src="story/p6.jpg" width="387" height="388" alt="햇살 좋은 공원 산책길을 손잡고 걸으며 웃는 두 사람" loading="lazy" draggable="false" decoding="async">
-    <div class="bubble" style="top: 8px; left: 8px;">
+    <div class="bubble" style="top: 4.5%; left: 4%;">
       같이 있으니까<br>매일매일이 행복해요
       <svg class="tail" style="bottom: -14px; left: 46px;" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M4,0 L12,18 L14,0 Z" fill="#FFFFFF" stroke="#2A2420" stroke-width="2"/>
@@ -378,19 +387,19 @@
 
   <!-- 7컷 한강 요트 프러포즈 -->
   <div class="nar-plain">
-    그리고 반짝이는 야경 아래,<br>
-    한강 요트 위에서의 프러포즈.
+    반짝이는 야경 아래,<br>
+    한강 위에서 평생을 함께하자고 약속했어요.
   </div>
   <div class="panel-box">
     <img class="panel-img" src="story/p7.jpg" width="387" height="388" alt="한강 야경이 보이는 요트 위에서 반지 케이스를 내미는 남자와 입을 가리며 감동한 여자" loading="lazy" draggable="false" decoding="async">
-    <div class="bubble" style="top: 8px; left: 8px;">
+    <div class="bubble" style="top: 5%; left: 4%;">
       저와 평생<br>함께해 줄래요?
       <svg class="tail" style="bottom: -14px; left: 34px;" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M4,0 L12,18 L14,0 Z" fill="#FFFFFF" stroke="#2A2420" stroke-width="2"/>
         <line x1="4" y1="0" x2="14" y2="0" stroke="#FFFFFF" stroke-width="3"/>
       </svg>
     </div>
-    <div class="bubble" style="top: 8px; right: 8px; background: #FFF8F8;">
+    <div class="bubble" style="top: 4.5%; right: 4%; background: #FFF8F8;">
       ...네, 고마워요 ♥
       <svg class="tail" style="bottom: -14px; right: 40px;" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M14,0 L4,18 L6,0 Z" fill="#FFF8F8" stroke="#2A2420" stroke-width="2"/>
@@ -411,7 +420,7 @@
   <!-- 8컷 웨딩 엔딩 -->
   <div class="ending-card">
     <img class="ending-photo" src="story/p8.jpg" width="387" height="388" alt="꽃 아치 아래 턱시도와 웨딩드레스를 입고 활짝 웃는 두 사람" loading="lazy" draggable="false" decoding="async">
-    <div class="ending-title">그리고 저희, 이제 평생을 함께하려 합니다.</div>
+    <div class="ending-title">저희 두 사람,<br>이제 평생을 함께하려 합니다.</div>
     <div class="ending-sub">
       2027. 06. 19 SAT · 17:40<br>
       웨딩시그니처 2층 트리니티홀
