@@ -1534,9 +1534,11 @@
      트레싱지 초대장 오프닝 (?to=이름) — 60fps 경량 버전
      · 웨딩 대표 사진(hero.jpg)을 전체 화면에 cover로 깔고 웜 톤 딤을 올린 위에
        반투명 트레싱지 초대 카드를 중앙보다 살짝 아래에 놓습니다.
-     · 카드(또는 '초대장 열기')를 탭하면 카드가 안쪽 깊이로 쏙 빨려 들어가듯 축소·소멸하고,
-       오버레이가 크로스페이드로 걷히며, 물러나 있던 청첩장 본문(.wrap)이 줌-인으로
-       앞으로 다가오며 드러납니다. (총 ~0.75초)
+     · 카드(또는 '초대장 열기')를 탭하면 카드가 안쪽 깊이로 '쏘오옥~' 빨려 들어가듯
+       scale(0.70)까지 축소·소멸하고, 오버레이가 여유 있게 걷히며, 물러나 있던
+       청첩장 본문(.wrap)이 1.08초에 걸쳐 줌-인으로 차오릅니다. (총 ~1.12초)
+     · 첫 프레임 틱 방지를 위해 .env-overlay·.env-card·html.env-lock .wrap 모두
+       평상시(idle)부터 GPU 레이어로 고정(will-change + backface-visibility)합니다.
      · 움직임은 transform(translate3d)과 opacity만 사용합니다.
        backdrop-filter, filter, box-shadow 전환, 레이아웃(top/height) 전환은 쓰지 않습니다.
      · 기존 본문·스타일·스크립트는 건드리지 않습니다.
@@ -1560,14 +1562,17 @@
     user-select: none;
     opacity: 1;
     visibility: visible;
-    will-change: opacity;
+    transform: translate3d(0, 0, 0);
+    will-change: transform, opacity;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
     transition: opacity 0.35s ease, visibility 0s linear 0s;
   }
-  /* 여는 동안: 오버레이 전체가 크로스페이드 아웃 */
+  /* 여는 동안: 카드가 빨려 들어가는 0.24초 뒤부터 오버레이 전체가 부드럽게 페이드 아웃 */
   .env-overlay.opening {
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.08s, visibility 0s linear 0s;
+    transition: opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.24s, visibility 0s linear 0s;
   }
   .env-overlay.is-hidden {
     opacity: 0;
@@ -1577,18 +1582,21 @@
   }
 
   /* ── 본문(.wrap) 줌-인 리빌 ──
-     오버레이가 떠 있는 동안(html.env-lock)은 살짝 물러나(scale 0.965) 있고,
-     초대장이 빨려 들어가기 시작하면(open) scale 1로 부드럽게 앞으로 다가옵니다.
-     전환(0.7s) 종료 후 750ms에 JS가 transform·will-change를 해제합니다.
+     오버레이가 떠 있는 동안(html.env-lock)은 살짝 물러나(scale 0.935) 있고,
+     초대장이 빨려 들어가기 시작하면(open) 1.08초(0.06s 지연)에 걸쳐 scale 1로
+     길고 매끄럽게 차오릅니다. 평상시부터 will-change·backface-visibility로 레이어 고정.
+     전환(1.12s) 종료 후 JS가 transform·will-change를 해제합니다.
      (해제하지 않으면 내부 position: fixed 요소의 기준이 .wrap으로 바뀔 수 있음) */
   html.env-lock .wrap {
-    transform: translate3d(0, 0, 0) scale(0.965);
+    transform: translate3d(0, 0, 0) scale(0.935);
     transform-origin: 50% 0;
+    will-change: transform, opacity;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
   .env-overlay.opening ~ .wrap {
     transform: translate3d(0, 0, 0) scale(1);
-    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform;
+    transition: transform 1.08s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
   }
 
   /* ── 배경 사진 + 웜 톤 딤 ── */
@@ -1636,6 +1644,8 @@
     transform: translate3d(0, 0, 0);
     opacity: 1;
     will-change: transform, opacity;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
   .env-card::before {
     /* 미세한 종이 결 (정적) */
@@ -1651,12 +1661,13 @@
     outline: 2px solid rgba(255, 255, 255, 0.9);
     outline-offset: 4px;
   }
-  /* 카드가 위로 뜨는 대신 안쪽 깊이로 쏙 빨려 들어가듯 축소·소멸 */
+  /* 카드가 안쪽 깊이로 '쏘오옥~' 빨려 들어가듯 scale(0.70)까지 축소·소멸
+     (처음 0.14초는 선명하게 안쪽으로 빨려 들어가다가 0.70초에 걸쳐 녹아 사라짐) */
   .env-overlay.opening .env-card {
-    transform: translate3d(0, -8px, 0) scale(0.90);
+    transform: translate3d(0, -14px, 0) scale(0.70);
     opacity: 0;
-    transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.70s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
   }
 
   /* 얇은 이중선 프레임 + 넉넉한 여백 */
@@ -3220,8 +3231,9 @@
    · 기존 배경음악 스크립트의 "첫 사용자 제스처" 처리와 자연스럽게 맞물립니다:
      카드를 누르는 pointerdown/touchstart 가 첫 제스처가 되어 BGM이 켜지고,
      기존 BGM 토글 버튼 로직은 그대로 유지됩니다.
-   · 여는 모션(약 0.75초): 카드가 안쪽으로 빨려 들어가듯 축소·투명화(0~0.58s)
-     + 오버레이 페이드(0.08~0.70s) + 본문 줌-인 리빌(0~0.70s) → 750ms에 숨김·transform 해제 */
+   · 여는 모션(약 1.12초): 카드가 안쪽으로 쏘오옥~ 빨려 들어가듯 축소·투명화(transform 0~0.95s, opacity 0.14~0.84s)
+     + 오버레이 페이드(0.24~1.06s) + 본문 줌-인 리빌(0.06~1.14s) → 1120ms에 숨김·transform 해제
+     · 탭 시 rAF 1프레임을 확보한 뒤 .opening을 붙여 페인트 겹침을 방지 */
 (function () {
   'use strict';
   var overlay = document.getElementById('envOverlay');
@@ -3300,10 +3312,14 @@
   function openInvite() {
     if (busy || overlay.classList.contains('is-hidden')) return;
     busy = true;
-    if (wrap && !reduce) wrap.style.willChange = 'transform';
-    overlay.classList.add('opening');
-    /* 0.75초 뒤(전환 완료) 오버레이 숨김 + .wrap transform·will-change 해제 */
-    later(hideOverlay, reduce ? 260 : 750);
+    /* rAF 1프레임 확보 후 .opening을 붙여 브라우저 페인트가 겹치지 않게 한다 */
+    function start() {
+      overlay.classList.add('opening');
+      /* 1.12초 뒤(전환 완료) 오버레이 숨김 + .wrap transform·will-change 해제 */
+      later(hideOverlay, reduce ? 260 : 1120);
+    }
+    if (!reduce && window.requestAnimationFrame) requestAnimationFrame(start);
+    else start();
   }
 
   btn.addEventListener('click', openInvite);
