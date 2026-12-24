@@ -529,6 +529,7 @@
 
   .cal-day.sun { color: #B46A5E; }
 
+  /* 19일 표시: 채워진 골드 하트(통통한 비율) 위에 흰 숫자 */
   .cal-day.wedding {
     position: relative;
     color: #FDFCF9;
@@ -539,10 +540,14 @@
   .cal-day.wedding::before {
     content: '';
     position: absolute;
-    width: 29px;
-    height: 29px;
-    border-radius: 50%;
+    left: 50%;
+    top: calc(50% + 1px);
+    width: 34px;
+    height: 30px;
+    transform: translate(-50%, -50%);
     background: var(--gold);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 28'%3E%3Cpath d='M17 5.8C15.7 2.9 12.5 1.1 9.2 1.1C4.7 1.1 1.4 4.4 1.4 8.9C1.4 14.5 6.8 19.3 15.2 25.3C16 25.9 18 25.9 18.8 25.3C27.2 19.3 32.6 14.5 32.6 8.9C32.6 4.4 29.3 1.1 24.8 1.1C21.5 1.1 18.3 2.9 17 5.8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 28'%3E%3Cpath d='M17 5.8C15.7 2.9 12.5 1.1 9.2 1.1C4.7 1.1 1.4 4.4 1.4 8.9C1.4 14.5 6.8 19.3 15.2 25.3C16 25.9 18 25.9 18.8 25.3C27.2 19.3 32.6 14.5 32.6 8.9C32.6 4.4 29.3 1.1 24.8 1.1C21.5 1.1 18.3 2.9 17 5.8Z'/%3E%3C/svg%3E") center / contain no-repeat;
     z-index: -1;
   }
 
