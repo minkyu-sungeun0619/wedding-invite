@@ -1708,7 +1708,6 @@
   /* 'To.' 는 작고 얇은 세리프 이탤릭으로, 받는 이름은 본문 명조 그대로 */
   .env-to {
     display: inline-block;
-    margin-right: 0.3em;
     font-family: var(--serif-en);
     font-style: italic;
     font-weight: 400;
@@ -1848,7 +1847,7 @@
   <button class="env-card" id="envOpen" type="button" aria-label="초대장 열기">
     <span class="env-card-frame" id="envCard">
       <span class="env-eyebrow">YOU ARE INVITED</span>
-      <span class="env-name" id="envName"><span class="env-to">To.</span>소중한 분</span>
+      <span class="env-name" id="envName"><span class="env-to">To.</span> 소중한 분</span>
       <span class="env-greeting">저희의 새로운 시작에 초대합니다.</span>
       <span class="env-divider" aria-hidden="true"></span>
       <span class="env-date">2027. 06. 19 SAT · 17:40</span>
@@ -3291,7 +3290,7 @@
     to.className = 'env-to';
     to.textContent = 'To.';
     nameEl.appendChild(to);
-    nameEl.appendChild(document.createTextNode(who));
+    nameEl.appendChild(document.createTextNode(' ' + who));
   }
   if (name) {
     var label = 'To. ' + name;
