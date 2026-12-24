@@ -143,7 +143,7 @@
     outline: none;
     margin: 0 0 9px;
   }
-  .row-actions { display: flex; gap: 8px; }
+  .row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
   button, .btn {
     appearance: none;
@@ -174,6 +174,10 @@
   .btn-preview:hover { background: var(--gold-soft); }
   .btn-ghost { border: 1px solid var(--line-gold); background: rgba(253, 252, 249, 0.9); color: var(--gold-ink); min-height: 34px; padding: 0 13px; font-size: 12px; }
   .btn-ghost:hover { background: var(--gold-soft); }
+  .btn-kakao { flex: 1 1 100%; border: 1px solid #F5DC00; background: #FEE500; color: #191919; font-weight: 500; }
+  .btn-kakao:hover { background: #F6DD00; }
+  .btn-kakao svg { width: 15px; height: 15px; }
+  .empty .btn-kakao { flex: none; margin-top: 14px; }
 
   .empty {
     border: 1px dashed var(--line-gold);
@@ -259,7 +263,8 @@
   </section>
 
   <p class="tip">
-    · 링크를 받은 분은 봉투에 적힌 이름을 보고 탭해서 열게 됩니다.<br>
+    · 링크를 받은 분은 초대 카드에 적힌 ‘To. 이름’을 보고 탭해서 열게 됩니다.<br>
+    · ‘카카오톡으로 바로 보내기’를 누르면 이름별 링크가 담긴 카카오톡 공유 카드가 열립니다.<br>
     · 이름은 20자까지 표시되며, 비어 있는 줄은 건너뜁니다.<br>
     · 이름 없이 보내려면 <code>기본 주소</code>만 그대로 쓰시면 됩니다.
   </p>
@@ -267,6 +272,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"
+        integrity="sha384-DKYJZ8NLiK8MN4/C5P2dtSmLQ4KwPaoqAfyA/DfmEc1VDxu4yyC7wy6K1Hs90nka"
+        crossorigin="anonymous"></script>
 <script>
 (function () {
   'use strict';
@@ -279,6 +287,26 @@
   var copyAllBtn = document.getElementById('copyAll');
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
+
+  /* ── 카카오톡 공유 (share.html 과 같은 앱키·이미지·구성) ── */
+  var KAKAO_JS_KEY = '14181208002613bf11fd89011a516d03';
+  var INVITE_BASE = 'https://minkyu-sungeun0619.github.io/wedding-invite/';
+  var SHARE_TITLE = '김민규 ♥ 조성은 결혼합니다';
+  var SHARE_DESC = '2027년 6월 19일 (토) 오후 5시 40분\n웨딩시그니처 2층 트리니티홀';
+  var SHARE_IMAGE = INVITE_BASE + 'hero.jpg';
+
+  var kakaoReady = false;
+  if (window.Kakao && typeof window.Kakao.init === 'function') {
+    try {
+      if (!window.Kakao.isInitialized()) {
+        window.Kakao.init(KAKAO_JS_KEY);
+      }
+      kakaoReady = window.Kakao.isInitialized();
+    } catch (e) {
+      kakaoReady = false;
+    }
+  }
+  window.__kakaoReady = kakaoReady;
 
   function toast(msg) {
     toastEl.textContent = msg;
@@ -329,6 +357,36 @@
     return base + '?to=' + encodeURIComponent(name);
   }
 
+  function shareKakao(name) {
+    if (!kakaoReady) {
+      toast('카카오톡 공유를 준비하지 못했어요. 잠시 후 새로고침하거나 복사를 이용해 주세요.');
+      return;
+    }
+    var base = normBase(baseInput.value) || INVITE_BASE;
+    var targetUrl = name ? buildUrl(base, name) : base;
+    try {
+      window.Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: name ? 'To. ' + name + ' · ' + SHARE_TITLE : SHARE_TITLE,
+          description: SHARE_DESC,
+          imageUrl: SHARE_IMAGE,
+          imageWidth: 800,
+          imageHeight: 907,
+          link: { mobileWebUrl: targetUrl, webUrl: targetUrl }
+        },
+        buttons: [
+          {
+            title: '청첩장 보기',
+            link: { mobileWebUrl: targetUrl, webUrl: targetUrl }
+          }
+        ]
+      });
+    } catch (e) {
+      toast('카카오톡을 여는 중 문제가 생겼어요. 복사를 이용해 주세요.');
+    }
+  }
+
   /* ── 복사 ── */
   function legacyCopy(text) {
     var ta = document.createElement('textarea');
@@ -356,6 +414,7 @@
 
   var COPY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M15.5 5.5h-10a1 1 0 0 0-1 1v10" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>';
   var EYE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.8 12s3.3-5.6 9.2-5.6S21.2 12 21.2 12s-3.3 5.6-9.2 5.6S2.8 12 2.8 12z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.35"/></svg>';
+  var CHAT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.2c-4.5 0-8.2 2.9-8.2 6.5 0 2.1 1.3 4 3.3 5.2l-.8 2.7c-.1.4.3.7.7.5l3.1-1.8c.6.1 1.2.1 1.9.1 4.5 0 8.2-2.9 8.2-6.5S16.5 4.2 12 4.2z" fill="currentColor"/></svg>';
 
   var current = [];  /* [{name, url}] */
 
@@ -374,6 +433,13 @@
       h.textContent = 'To.';
       e.appendChild(h);
       e.appendChild(document.createTextNode('이름을 입력하면 여기에 링크가 바로 만들어집니다.'));
+      var shareDefaultBtn = document.createElement('button');
+      shareDefaultBtn.type = 'button';
+      shareDefaultBtn.className = 'btn btn-kakao';
+      shareDefaultBtn.innerHTML = CHAT_SVG + '<span>카카오톡으로 바로 보내기</span>';
+      shareDefaultBtn.setAttribute('aria-label', '기본 초대장 카카오톡으로 바로 보내기');
+      shareDefaultBtn.addEventListener('click', function () { shareKakao(''); });
+      e.appendChild(shareDefaultBtn);
       listEl.appendChild(e);
       return;
     }
@@ -416,6 +482,14 @@
 
       var actions = document.createElement('div');
       actions.className = 'row-actions';
+
+      var kakaoBtn = document.createElement('button');
+      kakaoBtn.type = 'button';
+      kakaoBtn.className = 'btn btn-kakao';
+      kakaoBtn.innerHTML = CHAT_SVG + '<span>카카오톡으로 바로 보내기</span>';
+      kakaoBtn.setAttribute('aria-label', 'To. ' + nm + ' 카카오톡으로 바로 보내기');
+      kakaoBtn.addEventListener('click', function () { shareKakao(nm); });
+      actions.appendChild(kakaoBtn);
 
       var copyBtn = document.createElement('button');
       copyBtn.type = 'button';
