@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F8F8F7">
+<title>청첩장 공유 · 김민규 ♥ 조성은</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FDFCFB'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' fill='%239C896B' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Great+Vibes&family=Noto+Serif+KR:wght@300;400;500&display=swap">
+
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F8F8F7;
+    --paper: #FEFEFD;
+    --surface: #F5F5F4;
+    --ink: #22201E;
+    --ink-soft: #55524D;
+    --ink-mute: #6F6A64;
+    --gold: #9C896B;
+    --gold-ink: #7F6C4E;
+    --gold-soft: rgba(156, 137, 107, 0.10);
+    --line: rgba(34, 32, 30, 0.085);
+    --line-gold: rgba(156, 137, 107, 0.30);
+    --shadow: 0 14px 40px rgba(24, 22, 20, 0.05);
+    --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --serif-ko: 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
+    --serif-en: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
+    --script: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+    --kakao: #FEE500;
+    --kakao-ink: #191919;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: calc(28px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 440px;
+  }
+
+  /* 머리말 */
+  .head {
+    text-align: center;
+    padding: 12px 0 22px;
+  }
+  .eyebrow {
+    font-family: var(--script);
+    font-size: 30px;
+    line-height: 1;
+    color: var(--gold);
+  }
+  .head .ornament {
+    display: block;
+    width: 44px;
+    height: 1px;
+    margin: 14px auto 0;
+    background: var(--line-gold);
+  }
+  .title {
+    margin-top: 14px;
+    font-family: var(--serif-ko);
+    font-weight: 400;
+    font-size: 21px;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+  }
+  .names {
+    margin-top: 8px;
+    font-family: var(--serif-ko);
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+  }
+  .names .heart {
+    color: var(--gold);
+    margin: 0 4px;
+  }
+
+  /* 미리보기 카드 */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .label {
+    padding: 14px 18px 0;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--gold-ink);
+  }
+  .preview {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 18px 18px;
+  }
+  .preview img {
+    flex: none;
+    width: 76px;
+    height: 86px;
+    object-fit: cover;
+    object-position: center 22%;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    display: block;
+  }
+  .preview .pv-title {
+    font-family: var(--serif-ko);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .preview .pv-desc {
+    margin-top: 5px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-mute);
+  }
+
+  /* 버튼 */
+  .actions {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .btn-primary {
+    background: var(--kakao);
+    color: var(--kakao-ink);
+  }
+  .btn-ghost {
+    background: var(--paper);
+    border-color: var(--line-gold);
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+
+  .status {
+    min-height: 20px;
+    margin-top: 10px;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--gold-ink);
+  }
+  .status:empty { display: none; }
+
+  /* 안내 */
+  .guide {
+    margin-top: 22px;
+    padding: 20px 20px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line-gold);
+    border-radius: 16px;
+  }
+  .guide h2 {
+    font-family: var(--serif-ko);
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+  .guide ol {
+    list-style: none;
+    counter-reset: step;
+    margin-top: 12px;
+  }
+  .guide li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 24px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .guide li + li { margin-top: 7px; }
+  .guide li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid var(--line-gold);
+    font-family: var(--serif-en);
+    font-size: 10.5px;
+    line-height: 14px;
+    text-align: center;
+    color: var(--gold-ink);
+    background: var(--paper);
+  }
+  .note {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-gold);
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--ink-mute);
+  }
+
+  .foot {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head">
+    <p class="eyebrow">Share</p>
+    <span class="ornament" aria-hidden="true"></span>
+    <h1 class="title">청첩장 공유</h1>
+    <p class="names">김민규 <span class="heart" aria-hidden="true">♥</span> 조성은</p>
+  </header>
+
+  <section class="card" aria-label="카카오톡으로 받으실 메시지 미리보기">
+    <p class="label">카카오톡 미리보기</p>
+    <div class="preview">
+      <img src="hero.jpg" width="76" height="86" alt="김민규, 조성은 커플 사진" loading="lazy">
+      <div>
+        <p class="pv-title">김민규 ♥ 조성은 결혼합니다</p>
+        <p class="pv-desc">2027년 6월 19일 (토) 오후 5시 40분<br>웨딩시그니처 2층 트리니티홀</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="btnKakao" class="btn btn-primary" type="button">💬 카카오톡으로 청첩장 보내기</button>
+    <button id="btnCopy" class="btn btn-ghost" type="button">🔗 청첩장 주소 복사</button>
+  </div>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <section class="guide" aria-label="보내는 방법">
+    <h2>이렇게 보내세요</h2>
+    <ol>
+      <li>‘카카오톡으로 청첩장 보내기’를 누르면 카카오톡이 열려요.</li>
+      <li>나와의 채팅방을 선택해 먼저 보내세요.</li>
+      <li>그 메시지를 하객분들께 그대로 전달하시면 돼요.</li>
+    </ol>
+    <p class="note">이 페이지는 검색에 노출되지 않는 신랑·신부 전용 페이지예요. 링크는 가까운 분들과만 나눠 주세요.</p>
+  </section>
+
+  <p class="foot">2027. 06. 19 SAT</p>
+</main>
+
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"
+        integrity="sha384-DKYJZ8NLiK8MN4/C5P2dtSmLQ4KwPaoqAfyA/DfmEc1VDxu4yyC7wy6K1Hs90nka"
+        crossorigin="anonymous"></script>
+<script>
+(function () {
+  'use strict';
+
+  var KAKAO_JS_KEY = '14181208002613bf11fd89011a516d03';
+  var INVITE_URL = 'https://minkyu-sungeun0619.github.io/wedding-invite/';
+  var SHARE_TITLE = '김민규 ♥ 조성은 결혼합니다';
+  var SHARE_DESC = '2027년 6월 19일 (토) 오후 5시 40분\n웨딩시그니처 2층 트리니티홀';
+  var SHARE_IMAGE = INVITE_URL + 'hero.jpg';
+
+  var statusEl = document.getElementById('status');
+  var btnKakao = document.getElementById('btnKakao');
+  var btnCopy = document.getElementById('btnCopy');
+
+  function setStatus(message) {
+    statusEl.textContent = message;
+  }
+
+  var kakaoReady = false;
+  if (window.Kakao && typeof window.Kakao.init === 'function') {
+    try {
+      if (!window.Kakao.isInitialized()) {
+        window.Kakao.init(KAKAO_JS_KEY);
+      }
+      kakaoReady = window.Kakao.isInitialized();
+    } catch (e) {
+      kakaoReady = false;
+    }
+  }
+  window.__kakaoReady = kakaoReady;
+
+  btnKakao.addEventListener('click', function () {
+    setStatus('');
+    if (!kakaoReady) {
+      setStatus('카카오톡 공유를 준비하지 못했어요. 잠시 후 새로고침하시거나 ‘청첩장 주소 복사’를 이용해 주세요.');
+      return;
+    }
+    try {
+      window.Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: SHARE_TITLE,
+          description: SHARE_DESC,
+          imageUrl: SHARE_IMAGE,
+          imageWidth: 800,
+          imageHeight: 907,
+          link: { mobileWebUrl: INVITE_URL, webUrl: INVITE_URL }
+        },
+        buttons: [
+          {
+            title: '청첩장 보기',
+            link: { mobileWebUrl: INVITE_URL, webUrl: INVITE_URL }
+          }
+        ]
+      });
+    } catch (e) {
+      setStatus('카카오톡을 여는 중 문제가 생겼어요. ‘청첩장 주소 복사’를 이용해 주세요.');
+    }
+  });
+
+  btnCopy.addEventListener('click', function () {
+    copyText(INVITE_URL).then(function (ok) {
+      setStatus(ok
+        ? '청첩장 주소를 복사했어요. 카카오톡 대화창에 붙여넣어 보내 주세요.'
+        : '주소를 복사하지 못했어요. 주소를 길게 눌러 직접 복사해 주세요.');
+    });
+  });
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+})();
+</script>
+</body>
+</html>

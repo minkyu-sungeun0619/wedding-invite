@@ -1,0 +1,3501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<script>
+/* 새로고침·뒤로가기에서 이전 스크롤 위치가 복원되지 않도록 → 항상 맨 위(표지)부터 */
+(function () {
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  function toTop() {
+    if (location.hash) return;
+    window.scrollTo(0, 0);
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  }
+  /* 일부 모바일 브라우저는 load·복원 뒤에야 위치를 되돌리므로 잠깐 재확인.
+     사용자가 직접 스크롤을 시작하면(터치·휠·키) 즉시 손을 뗍니다. */
+  var userMoved = false;
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { userMoved = true; }, { passive: true, capture: true });
+  });
+  function settle() {
+    userMoved = false;
+    toTop();
+    if (window.requestAnimationFrame) {
+      requestAnimationFrame(function () { if (!userMoved) toTop(); });
+    }
+    [120, 320].forEach(function (ms) {
+      setTimeout(function () { if (!userMoved) toTop(); }, ms);
+    });
+  }
+  toTop();
+  document.addEventListener('DOMContentLoaded', settle);
+  window.addEventListener('load', settle);
+  window.addEventListener('pageshow', settle);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>김민규 ♥ 조성은 결혼합니다</title>
+<meta name="description" content="2027년 6월 19일 토요일 오후 5시 40분 · 웨딩시그니처 2층 트리니티홀">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F8F8F7">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://minkyu-sungeun0619.github.io/wedding-invite/">
+
+<!-- 링크 미리보기 (카카오톡 · 문자 · 트위터) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="김민규 ♥ 조성은 결혼합니다">
+<meta property="og:description" content="2027년 6월 19일 토요일 오후 5시 40분 · 웨딩시그니처 2층 트리니티홀">
+<meta property="og:image" content="https://minkyu-sungeun0619.github.io/wedding-invite/hero.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1063">
+<meta property="og:image:height" content="1400">
+<meta property="og:url" content="https://minkyu-sungeun0619.github.io/wedding-invite/">
+<meta property="og:site_name" content="김민규 ♥ 조성은">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="김민규 ♥ 조성은 결혼합니다">
+<meta name="twitter:description" content="2027년 6월 19일 토요일 오후 5시 40분 · 웨딩시그니처 2층 트리니티홀">
+<meta name="twitter:image" content="https://minkyu-sungeun0619.github.io/wedding-invite/hero.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FDFCFB'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' fill='%239C896B' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="hero.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Great+Vibes&family=Noto+Serif+KR:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
+
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F8F8F7;
+    --paper: #FEFEFD;
+    --surface: #F5F5F4;
+    --ink: #22201E;
+    --ink-soft: #55524D;
+    --ink-mute: #6F6A64;
+    --gold: #9C896B;
+    /* 작은 정보성 글씨용 골드(대비 5.0:1) — 테두리·장식에는 --gold를 그대로 씁니다 */
+    --gold-ink: #7F6C4E;
+    --gold-soft: rgba(156, 137, 107, 0.10);
+    --line: rgba(34, 32, 30, 0.085);
+    --line-gold: rgba(156, 137, 107, 0.30);
+    --shadow: 0 14px 40px rgba(24, 22, 20, 0.05);
+    --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --serif-ko: 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
+    --serif-en: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
+    --script: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  /* ── 이미지 저장·복사·드래그·길게 누르기 차단 ──
+     모든 img(기존·동적 생성 포함)에 pointer-events: none을 적용합니다.
+     iOS 카카오톡 인앱 브라우저(WKWebView)는 -webkit-touch-callout을 무시하고
+     길게 누른 위치의 hitTest 결과가 <img>이면 네이티브 이미지 공유/저장/복사 시트를 띄웁니다.
+     pointer-events: none이면 hitTest가 부모 컨테이너(.lb-slide, .gallery-item 등)를 잡으므로
+     시트가 뜨지 않고, 클릭·스와이프·스크롤은 부모가 그대로 받습니다. */
+  img {
+    pointer-events: none !important;
+    -webkit-touch-callout: none !important;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+  }
+
+  /* 이미지를 감싸는 컨테이너에도 길게 누르기·선택 차단을 유지 */
+  .frame-mat,
+  .pointcut-frame,
+  .gallery-item,
+  .lb-slide,
+  .lb-track,
+  .lightbox,
+  .map-figure {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* iOS Safari가 전화번호 등을 자동 링크로 감싸며 넣는 밑줄·색 변경 차단 */
+  a[x-apple-data-detectors] {
+    color: inherit !important;
+    text-decoration: none !important;
+    font-size: inherit !important;
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+  }
+
+  html { -webkit-text-size-adjust: 100%; touch-action: pan-y; }
+
+  html, body {
+    touch-action: pan-y;
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Cormorant Garamond 기본값(올드스타일 숫자)은 5·4·7·9가 아래로 내려앉아 들쭉날쭉해 보입니다.
+       페이지 전체 숫자를 라이닝(높이 맞춤)·고정폭으로 통일합니다. */
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  body {
+    padding: 0 0 env(safe-area-inset-bottom);
+    word-break: keep-all;
+    overflow-x: hidden;
+  }
+
+  /* 사진 크게 보기 열림 동안에는 좌우 넘김 허용 */
+  html.lb-open, body.lb-open { touch-action: auto; }
+
+  .wrap {
+    touch-action: pan-y;
+    max-width: 460px;
+    margin: 0 auto;
+    background: var(--paper);
+    min-height: 100vh;
+    min-height: 100dvh;
+    box-shadow: var(--shadow);
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    padding: 50px 26px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--line-gold), transparent);
+  }
+
+  .hero-script {
+    overflow: hidden;
+    margin: 4px 0 8px;
+    line-height: 1;
+  }
+
+  .hero-script-text {
+    display: inline-block;
+    font-family: var(--script);
+    font-size: 34px;
+    line-height: 1.25;
+    color: var(--gold);
+    letter-spacing: 0.01em;
+    padding: 2px 2px 6px;
+    white-space: nowrap;
+  }
+
+  .hero-rule {
+    width: 34px;
+    height: 1px;
+    background: var(--line-gold);
+    margin: 0 auto 22px;
+    transform-origin: center;
+  }
+
+  .hero-date {
+    font-family: var(--serif-en);
+    font-size: 29px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--ink);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* 시간 표기: 올드스타일 숫자가 아닌 라이닝 숫자 + Noto Serif KR로 또렷하게 */
+  .hero-subdate {
+    font-family: var(--serif-ko);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    color: var(--ink-soft);
+    margin: 9px 0 32px;
+    text-indent: 0.18em;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: 'lnum' 1, 'tnum' 1;
+  }
+
+  .frame-mat {
+    position: relative;
+    background: var(--surface);
+    padding: 11px;
+    border: 1px solid var(--line-gold);
+    margin: 0 auto 30px;
+    max-width: 300px;
+  }
+
+  /* 아주 얇은 이중 샴페인골드 헤어라인 (바깥 테두리에서 4px 안쪽) */
+  .frame-mat::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(156, 137, 107, 0.22);
+    pointer-events: none;
+  }
+
+  .frame-mat img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center 20%;
+    background: var(--surface);
+  }
+
+  .hero-names {
+    font-family: var(--serif-ko);
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-indent: 0.16em;
+  }
+
+  .hero-names .heart {
+    font-family: var(--serif-ko);
+    font-style: normal;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--gold);
+    letter-spacing: 0;
+    text-indent: 0;
+    transform: translateY(-1.5px);
+  }
+
+  .hero-venue {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    letter-spacing: 0.01em;
+    line-height: 1.6;
+  }
+
+  /* ── 오프닝 애니메이션 ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(11px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @keyframes frameIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.985); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @keyframes wipeIn {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes ruleOut {
+    from { transform: scaleX(0); opacity: 0; }
+    to   { transform: scaleX(1); opacity: 1; }
+  }
+
+  .hero-script-text { animation: wipeIn 1.9s cubic-bezier(0.36, 0.06, 0.16, 1) 0.25s both; }
+  .hero-rule        { animation: ruleOut 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both; }
+  .hero-date        { animation: fadeUp 0.9s ease 0.95s both; }
+  .hero-subdate     { animation: fadeUp 0.9s ease 1.15s both; }
+  .frame-mat        { animation: frameIn 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 1.35s both; }
+  .hero-names span  { animation: fadeUp 0.8s ease both; }
+  .hero-names span:nth-child(1) { animation-delay: 1.9s; }
+  .hero-names span:nth-child(2) { animation-delay: 2.05s; }
+  .hero-names span:nth-child(3) { animation-delay: 2.2s; }
+  .hero-venue       { animation: fadeUp 0.9s ease 2.35s both; }
+
+  /* ── Sections ── */
+  .section {
+    padding: 52px 26px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sec-en {
+    font-family: var(--serif-en);
+    font-size: 9.5px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin: 0 0 10px;
+    text-indent: 0.3em;
+  }
+
+  .sec-ko {
+    font-family: var(--serif-ko);
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin: 0 0 30px;
+    color: var(--ink);
+    text-indent: 0.1em;
+  }
+
+  /* 가는 골드 선 + 가운데 작은 다이아몬드 (◆) 포인트 */
+  .divider-line {
+    position: relative;
+    width: 74px;
+    height: 11px;
+    margin: 0 auto 28px;
+    background:
+      linear-gradient(var(--gold), var(--gold)) left center / 27px 1px no-repeat,
+      linear-gradient(var(--gold), var(--gold)) right center / 27px 1px no-repeat;
+    opacity: 0.6;
+  }
+
+  .divider-line::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin: -3px 0 0 -3px;
+    border: 1px solid var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* ── Greeting ── */
+  .poem {
+    font-family: var(--serif-ko);
+    /* 확정 4행시 네 줄이 모든 휴대폰 폭에서 한 줄씩(총 4줄) 들어가도록 화면 폭에 맞춰 글자 크기를 조정.
+       가장 긴 4행(31자)은 14px에서 실측 약 369px → 좌우로 10px씩 넓힌 블록(100vw - 32px)의
+       약 94% 안에 들어오도록 나눈 값(여유 6%). 430px 이상에서는 기존 14px 그대로. */
+    font-size: 14px;
+    font-size: clamp(9px, calc((100vw - 32px) / 28.4), 14px);
+    font-weight: 300;
+    line-height: 2.25;
+    letter-spacing: 0.012em;
+    color: var(--ink-soft);
+    margin: 0 -10px 36px;
+    word-break: keep-all;
+  }
+
+  /* 확정 4행시: 한 줄씩 블록으로 두고(아주 좁은 화면에서 접힐 때만 좌우 길이를 고르게 맞춤) */
+  .poem-line {
+    display: block;
+    text-wrap: balance;
+  }
+
+  /* 각 줄 첫 글자 민·규·성·은 강조(종이 청첩장 C시안과 같은 골드 계열) */
+  .poem-initial {
+    font-weight: 500;
+    color: var(--gold-ink);
+  }
+
+  .family-box {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 22px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .family-row {
+    font-family: var(--serif-ko);
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .family-parents { color: var(--ink-soft); letter-spacing: 0.02em; }
+
+  .family-rel { font-size: 12px; color: var(--ink-mute); letter-spacing: 0; }
+
+  .family-child { font-weight: 500; letter-spacing: 0.08em; }
+
+  /* ── Invitation point cut ── */
+  .pointcut {
+    margin: 0 auto 34px;
+    max-width: 300px;
+  }
+
+  .pointcut-frame {
+    position: relative;
+    background: var(--surface);
+    padding: 9px;
+    border: 1px solid var(--line-gold);
+  }
+
+  /* frame-mat와 같은 얇은 이중 샴페인골드 헤어라인 (바깥 테두리에서 4px 안쪽) */
+  .pointcut-frame::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(156, 137, 107, 0.22);
+    pointer-events: none;
+  }
+
+  .pointcut-frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 50%;
+    background: var(--surface);
+  }
+
+  /* ── Calendar & D-Day ── */
+  .cal-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 24px 16px 20px;
+    margin: 0 auto 24px;
+  }
+
+  .cal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 2px 6px 13px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+
+  .cal-month {
+    font-family: var(--serif-ko);
+    font-size: 23px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    color: var(--ink);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: 'lnum' 1, 'tnum' 1;
+  }
+
+  .cal-dday {
+    font-family: var(--serif-ko);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: 'lnum' 1, 'tnum' 1;
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px 2px;
+    font-size: 12px;
+  }
+
+  .cal-dow {
+    font-family: var(--serif-en);
+    font-size: 9px;
+    color: var(--ink-mute);
+    padding-bottom: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .cal-dow.sun { color: #B46A5E; }
+
+  .cal-day {
+    height: 31px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    font-size: 12.5px;
+  }
+
+  .cal-day.sun { color: #B46A5E; }
+
+  .cal-day.wedding {
+    position: relative;
+    color: #FDFCF9;
+    font-weight: 600;
+    z-index: 1;
+  }
+
+  .cal-day.wedding::before {
+    content: '';
+    position: absolute;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: var(--gold);
+    z-index: -1;
+  }
+
+  .schedule-detail {
+    font-family: var(--serif-ko);
+    font-size: 14.5px;
+    font-weight: 400;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+
+  .schedule-sub {
+    font-size: 12.5px;
+    color: var(--ink-mute);
+    margin: 0 0 22px;
+    line-height: 1.7;
+  }
+
+  .ghost-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border: 1px solid var(--line-gold);
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    border-radius: 0;
+  }
+
+  .ghost-btn:active { background: var(--gold-soft); }
+
+  /* ── 안내사항 ── */
+  .notice-box {
+    margin: 26px 0 0;
+    padding: 22px 16px 21px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .notice-title {
+    font-family: var(--serif-ko);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: var(--gold-ink);
+    margin: 0 0 9px;
+    text-indent: 0.16em;
+  }
+
+  .notice-text {
+    font-family: var(--serif-ko);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 2;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ── Gallery ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+
+  .gallery-item {
+    position: relative;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    cursor: pointer;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border-radius: 0;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .gallery-item:active img { transform: scale(0.98); }
+
+  .gallery-hint {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin: 16px 0 0;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Location ── */
+  .venue-name {
+    font-family: var(--serif-ko);
+    font-size: 15.5px;
+    font-weight: 500;
+    margin: 0 0 6px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+
+  .venue-addr {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 0 0 6px;
+    line-height: 1.7;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .venue-tel {
+    font-size: 12.5px;
+    color: var(--ink-mute);
+    margin: 0 0 16px;
+  }
+
+  .venue-tel a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line-gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    /* 15px 높이의 tel: 링크를 누르기 쉽게 (레이아웃 크기는 그대로) */
+    display: inline-block;
+    padding: 9px 6px;
+    margin: -9px -6px;
+  }
+
+  .addr-row {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 20px;
+  }
+
+  /* ── 약도 ── */
+  .map-figure {
+    margin: 0 -16px 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 14px;
+    overflow: hidden;
+    padding: 8px 6px 0;
+  }
+
+  .venue-map {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .map-note {
+    margin: 5px 4px 0;
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: #8A857E;
+    text-align: right;
+  }
+
+  .map-caption {
+    display: block;
+    margin: 9px -6px 0;
+    padding: 9px 8px 10px;
+    border-top: 1px solid var(--line);
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    color: var(--ink-mute);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .map-caption b {
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .map-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+
+  .map-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+  }
+
+  .map-link:active { background: var(--gold-soft); }
+
+  .map-link .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex: none;
+  }
+
+  .map-link .dot.nv { background: #03C75A; }
+  .map-link .dot.kk { background: #FEE500; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+
+  .transit-list {
+    text-align: left;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .transit-item strong {
+    display: block;
+    font-family: var(--serif-ko);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gold-ink);
+    margin-bottom: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  .transit-item p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+
+  .transit-item .parking-note {
+    margin-top: 4px;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: #6F6A64;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── Account Accordion ── */
+  .acc-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .acc-item {
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .acc-trigger {
+    width: 100%;
+    padding: 12px 14px;
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    font-family: var(--serif-ko);
+    font-size: 13.5px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .acc-trigger .arrow {
+    font-size: 9px;
+    color: var(--ink-mute);
+    transition: transform 0.25s ease;
+  }
+
+  .acc-item.open .acc-trigger .arrow { transform: rotate(180deg); }
+
+  .acc-panel {
+    display: none;
+    padding: 7px 10px 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .acc-item.open .acc-panel { display: block; }
+
+  /* 계좌 카드: 이름 + 전화·문자 아이콘 / 계좌번호 + 복사 (2단) */
+  .acct {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    padding: 8px 10px 4px;
+  }
+
+  .acct + .acct { margin-top: 6px; }
+
+  .acct-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .acct-name {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-family: var(--serif-ko);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  /* 전화·문자 아이콘: 가는 선 + 얇은 원형 버튼 */
+  .acct-acts {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: none;
+    margin-left: auto;
+  }
+
+  .acct-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line-gold);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--gold-ink);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+  }
+
+  /* 보이는 원은 34px, 손가락이 닿는 영역은 40px */
+  .acct-icon::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+  }
+
+  .acct-icon svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    overflow: visible;
+  }
+
+  .acct-icon:active {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) {
+    .acct-icon:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+  }
+
+  .acct-icon:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .acct-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 0;
+  }
+
+  .acct-row + .acct-row { border-top: 1px solid var(--line); }
+
+  .acct-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .acct-label {
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    color: var(--ink-mute);
+  }
+
+  .acct-num {
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: 'lnum' 1, 'tnum' 1;
+    word-break: break-all;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .copy-btn {
+    flex: none;
+    min-width: 62px;
+    min-height: 36px;
+    padding: 10px 10px;
+    border: 1px solid var(--line-gold);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    cursor: pointer;
+    border-radius: 0;
+  }
+
+  .copy-btn:active { background: var(--gold-soft); }
+
+  .acct-empty {
+    margin: 2px 0;
+    padding: 6px 2px;
+    font-size: 12px;
+    color: var(--ink-mute);
+    line-height: 1.7;
+  }
+
+  /* ── 좋아요 (축하해요 ♥) ── */
+  .like-wrap {
+    margin: 2px 0 20px;
+    text-align: center;
+    /* 서버 응답을 기다리는 동안에도 버튼 자리를 비워 아래 폼이 밀리지 않게 합니다 */
+    min-height: 38px;
+  }
+
+  .like-wrap[hidden] { display: none; }
+
+  /* 구버전 스크립트(pageLikes 없음)일 때: 자리는 지키고 버튼만 감춥니다 */
+  .like-wrap.is-off { visibility: hidden; }
+
+  .like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 19px;
+    border: 1px solid var(--line-gold);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-family: var(--serif-ko);
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-indent: 0.14em;
+    border-radius: 999px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+
+  .like-heart {
+    display: inline-block;
+    font-size: 12.5px;
+    line-height: 1;
+    color: #C6B79E;
+    transition: color 0.25s ease;
+  }
+
+  .like-count {
+    font-family: var(--serif-en);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-indent: 0;
+    color: var(--gold);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .like-btn[aria-pressed="true"] {
+    background: var(--gold-soft);
+    border-color: rgba(156, 137, 107, 0.48);
+    color: var(--ink);
+  }
+
+  .like-btn[aria-pressed="true"] .like-heart { color: var(--gold); }
+
+  .like-btn[disabled] { cursor: default; }
+
+  @keyframes likePulse {
+    0% { transform: scale(1); }
+    38% { transform: scale(1.55); }
+    68% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+  }
+
+  .like-heart.pulse { animation: likePulse 0.6s ease; }
+
+  /* ── 방명록 ── */
+  .gb-form {
+    text-align: left;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 18px 15px 16px;
+    margin: 0 0 22px;
+  }
+
+  .gb-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .gb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .gb-field-full { margin-top: 12px; }
+
+  .gb-label {
+    font-family: var(--serif-ko);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--gold-ink);
+    text-indent: 0.12em;
+  }
+
+  /* iOS Safari 자동 확대 방지: 입력 글자를 16px 이상으로 고정 */
+  .gb-input {
+    width: 100%;
+    padding: 10px 11px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .gb-input::placeholder {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: #8C8781;
+    letter-spacing: 0.01em;
+  }
+
+  .gb-input:focus {
+    border-color: var(--line-gold);
+    background: #FFFFFF;
+  }
+
+  .gb-textarea {
+    min-height: 84px;
+    resize: none;
+    font-family: var(--serif-ko);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    padding: 11px 11px 8px;
+  }
+
+  .gb-count {
+    align-self: flex-end;
+    font-family: var(--serif-en);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+    font-variant-numeric: lining-nums;
+  }
+
+  .gb-submit {
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px 12px;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: #FDFCF9;
+    font-family: var(--serif-ko);
+    font-size: 13.5px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-indent: 0.1em;
+    cursor: pointer;
+    border-radius: 0;
+    transition: background 0.2s ease, opacity 0.2s ease;
+  }
+
+  .gb-submit:active { background: #8C7A5F; }
+  .gb-submit[disabled] { opacity: 0.55; cursor: default; }
+
+  .gb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .gb-state {
+    margin: 0;
+    padding: 24px 8px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-family: var(--serif-ko);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--ink-mute);
+  }
+
+  .gb-state[hidden] { display: none; }
+
+  .gb-retry {
+    margin-top: 11px;
+    padding: 7px 15px;
+    border: 1px solid var(--line-gold);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    cursor: pointer;
+    border-radius: 0;
+  }
+
+  .gb-card {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 14px 15px 11px;
+    text-align: left;
+  }
+
+  .gb-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+
+  .gb-name {
+    font-family: var(--serif-ko);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .gb-date {
+    flex: none;
+    font-family: var(--serif-en);
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    color: var(--ink-mute);
+    font-variant-numeric: lining-nums;
+  }
+
+  .gb-msg {
+    margin: 0;
+    font-family: var(--serif-ko);
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.95;
+    color: var(--ink-soft);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .gb-card-foot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 7px;
+  }
+
+  .gb-del {
+    /* 보이는 글씨는 그대로, 누를 수 있는 영역만 넓힙니다(약 40×39px) */
+    padding: 10px 9px;
+    margin: -8px -9px -8px 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-mute);
+    font-family: var(--sans);
+    font-size: 11px;
+    line-height: 1.7;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+  }
+
+  .gb-del:active,
+  .gb-del:hover {
+    color: var(--gold);
+    border-bottom-color: var(--line-gold);
+  }
+
+  .gb-del-box {
+    display: flex;
+    gap: 6px;
+    margin-top: 9px;
+  }
+
+  .gb-del-box[hidden] { display: none; }
+
+  .gb-del-box .gb-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 8px 10px;
+  }
+
+  .gb-del-ok,
+  .gb-del-cancel {
+    flex: none;
+    padding: 0 13px;
+    border: 1px solid var(--line-gold);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    cursor: pointer;
+    border-radius: 0;
+  }
+
+  .gb-del-ok {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: #FDFCF9;
+  }
+
+  .gb-del-ok[disabled] { opacity: 0.55; }
+  .gb-del-cancel { color: var(--ink-mute); }
+
+  .gb-more {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-family: var(--serif-ko);
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    border-radius: 0;
+  }
+
+  .gb-more:active { background: var(--gold-soft); }
+  .gb-more[hidden] { display: none; }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 40px 24px calc(34px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+
+  .footer-monogram {
+    font-family: var(--serif-en);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    margin: 0 0 10px;
+    text-indent: 0.28em;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin: 0;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Lightbox (스와이프 전용) ── */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(252, 251, 249, 0.92);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    display: none;
+    z-index: 100;
+  }
+
+  .lightbox.open { display: block; }
+
+  .lb-track {
+    position: absolute;
+    inset: 0;
+    touch-action: pan-x;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .lb-track::-webkit-scrollbar { display: none; }
+
+  .lb-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 62px 16px calc(70px + env(safe-area-inset-bottom));
+  }
+
+  .lb-slide img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 2px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .lb-close {
+    position: absolute;
+    top: calc(10px + env(safe-area-inset-top));
+    right: 10px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    color: #3A3632;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 2;
+    transition: background 0.2s ease;
+  }
+
+  .lb-close svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    opacity: 0.72;
+    transition: opacity 0.2s ease;
+  }
+
+  .lb-close:hover, .lb-close:active { background: rgba(58, 54, 50, 0.055); }
+  .lb-close:hover svg, .lb-close:active svg { opacity: 0.95; }
+
+  .lb-count {
+    position: absolute;
+    left: 50%;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    font-family: var(--serif-en);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: #3A3632;
+    pointer-events: none;
+  }
+
+  /* ── 배경음악 토글 ── */
+  .bgm-btn {
+    position: fixed;
+    top: calc(14px + env(safe-area-inset-top));
+    right: max(14px, calc((100vw - 460px) / 2 + 14px));
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(253, 252, 249, 0.9);
+    border: 1px solid var(--line-gold);
+    color: var(--gold);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 90;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 18px rgba(26, 22, 16, 0.08);
+    transition: opacity 0.3s ease;
+  }
+
+  .bgm-btn svg { width: 16px; height: 16px; display: block; }
+  .bgm-btn .i-pause { display: none; }
+  .bgm-btn.playing .i-pause { display: block; }
+  .bgm-btn.playing .i-play { display: none; }
+
+  .bgm-btn::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid rgba(164, 136, 91, 0.42);
+    opacity: 0;
+  }
+
+  .bgm-btn.playing::after { animation: bgmPulse 2.6s ease-out infinite; }
+
+  @keyframes bgmPulse {
+    0%   { opacity: 0.75; transform: scale(0.9); }
+    70%  { opacity: 0; transform: scale(1.18); }
+    100% { opacity: 0; transform: scale(1.18); }
+  }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(14px);
+    background: rgba(30, 28, 25, 0.94);
+    color: #FDFCF9;
+    padding: 10px 20px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 200;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── Reveal ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .gallery-item img, .acc-trigger .arrow, .toast,
+    .like-btn, .like-heart { transition: none; }
+    .like-heart.pulse { animation: none; }
+    .hero-script-text, .hero-rule, .hero-date, .hero-subdate,
+    .frame-mat, .hero-names span, .hero-venue {
+      animation: none !important;
+      opacity: 1;
+      transform: none;
+      clip-path: none;
+    }
+    .bgm-btn.playing::after { animation: none; }
+    .lb-track { scroll-behavior: auto; }
+  }
+
+  /* ═══════════════════════════════════════════════
+     개인화 봉투 오프닝 (?to=이름)
+     · 표지 위에 전체 화면 오버레이로 먼저 나타나고,
+       봉투를 탭하면 씰이 떨어지며 덮개가 열리고 안쪽 사진 카드가
+       올라온 뒤, 부드럽게 페이드 아웃하며 청첩장 본문으로 이어집니다.
+     · 기존 본문·스타일·스크립트는 건드리지 않습니다.
+     ═══════════════════════════════════════════════ */
+  html.env-lock, html.env-lock body { overflow: hidden !important; }
+
+  .env-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+    background: radial-gradient(120% 82% at 50% 40%, #FCF8F2 0%, #F5EEE3 46%, #EADFD1 100%);
+    overflow: hidden;
+    touch-action: none;
+    overscroll-behavior: contain;
+    -webkit-user-select: none;
+    user-select: none;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.85s ease, visibility 0s linear 0s;
+  }
+  .env-overlay::before {
+    /* 종이 미세 결 */
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .32  0 0 0 0 .24  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.55;
+  }
+  .env-overlay::after {
+    /* 은은한 비네트 */
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(92% 72% at 50% 44%, transparent 52%, rgba(120, 86, 62, 0.13) 100%);
+  }
+  .env-overlay.leaving { opacity: 0; pointer-events: none; }
+  .env-overlay.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.85s ease, visibility 0s linear 0.85s;
+  }
+
+  .env-stage {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -5vh;
+  }
+
+  /* ── 봉투 버튼 ── */
+  .env-btn {
+    display: block;
+    position: relative;
+    width: min(84vw, 336px);
+    aspect-ratio: 336 / 240;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    perspective: 1100px;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+  }
+  .env-btn:focus-visible .env-inner {
+    box-shadow: 0 0 0 2px rgba(156, 137, 107, 0.55);
+    border-radius: 8px;
+  }
+  .env-inner {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform-style: preserve-3d;
+    border-radius: 8px;
+  }
+
+  /* 봉투 뒤판 = 안쪽 (아이보리 톤 종이 + 위쪽 그늘) */
+  .env-back {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    border-radius: 7px;
+    background:
+      linear-gradient(180deg, rgba(120, 88, 58, 0.22) 0%, rgba(120, 88, 58, 0.06) 14%, transparent 30%),
+      linear-gradient(168deg, #EFE4D3 0%, #E9DBC7 52%, #E1D0B8 100%);
+    box-shadow:
+      0 26px 48px -22px rgba(66, 40, 28, 0.45),
+      0 8px 18px -10px rgba(66, 40, 28, 0.28);
+  }
+
+  /* 꽂혀 있는 사진 카드 */
+  .env-card {
+    position: absolute;
+    left: 50%;
+    bottom: 3%;
+    width: 68%;
+    height: 92%;
+    margin-left: -34%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    padding: 2.2% 2.2% 0;
+    background: #FFFDF9;
+    border-radius: 3px;
+    box-shadow: 0 10px 22px -12px rgba(60, 38, 26, 0.45);
+    transform: translateY(0) rotate(0deg);
+    transition: transform 1.05s cubic-bezier(0.16, 0.84, 0.3, 1) 0s;
+    will-change: transform;
+  }
+  .env-card-mat {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 1px;
+  }
+  .env-card-mat img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .env-card-cap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    flex: 0 0 22px;
+    font-family: var(--serif-en);
+    font-size: 8px;
+    letter-spacing: 0.28em;
+    color: #9C896B;
+    white-space: nowrap;
+  }
+  .env-inner.open .env-card {
+    transform: translateY(-110%) rotate(-1.4deg);
+    transition-delay: 0.48s;
+  }
+
+  /* 봉투 앞판 (V자로 열린 주머니) */
+  .env-front {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    border-radius: 7px;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 336 240' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L168 105.6 L336 0' fill='none' stroke='%23FFFFFF' stroke-opacity='.7' stroke-width='1.4' transform='translate(0 1.4)'/%3E%3Cpath d='M0 0 L168 105.6 L336 0' fill='none' stroke='%239C896B' stroke-opacity='.5' stroke-width='1'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .32  0 0 0 0 .24  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(168deg, #FCF8F1 0%, #F7EFE3 55%, #F1E6D5 100%);
+    background-size: 100% 100%, 180px 180px, 100% 100%;
+    -webkit-clip-path: polygon(0 0, 50% 44%, 100% 0, 100% 100%, 0 100%);
+    clip-path: polygon(0 0, 50% 44%, 100% 0, 100% 100%, 0 100%);
+  }
+  .env-front::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(156, 137, 107, 0.30), inset 0 -18px 24px -18px rgba(120, 84, 52, 0.18);
+  }
+  .env-front-inner {
+    position: absolute;
+    left: 9%;
+    right: 9%;
+    top: 63%;
+    bottom: 4%;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+  }
+  .env-to {
+    font-family: var(--serif-en);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.42em;
+    margin-right: -0.42em;
+    line-height: 1;
+    color: var(--gold-ink);
+    opacity: 0.82;
+    margin-bottom: 4px;
+  }
+  .env-name {
+    font-family: 'Nanum Pen Script', var(--serif-ko);
+    font-weight: 400;
+    font-size: 31px;
+    line-height: 1.0;
+    color: #3B3029;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .env-script {
+    font-family: var(--script);
+    font-size: 20px;
+    line-height: 1.12;
+    color: #A16A63;
+    margin-top: 1px;
+  }
+  .env-overlay.no-name .env-to { display: none; }
+  .env-overlay.no-name .env-name {
+    font-family: var(--serif-ko);
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: 0.14em;
+    margin-right: -0.14em;
+    line-height: 1.3;
+  }
+  .env-overlay.name-long .env-name { font-size: 25px; }
+  .env-overlay.name-xlong .env-name { font-size: 20px; }
+
+  /* 작은 스탬프 */
+  .env-stamp {
+    position: absolute;
+    right: 4.5%;
+    bottom: 5.5%;
+    z-index: 4;
+    width: 32px;
+    height: 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    border: 1px solid rgba(156, 137, 107, 0.5);
+    outline: 1px solid rgba(156, 137, 107, 0.22);
+    outline-offset: 2px;
+    background: linear-gradient(160deg, #FDF9F2, #F4EADC);
+    color: #9C896B;
+    font-family: var(--serif-en);
+    font-size: 6.5px;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    transform: rotate(2.5deg);
+    pointer-events: none;
+  }
+  .env-stamp b { font-weight: 400; font-size: 12px; font-family: Georgia, serif; color: #B06A62; line-height: 1; }
+
+  /* 봉투 덮개 (삼각형) */
+  .env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54%;
+    z-index: 5;
+    display: block;
+    border-radius: 7px 7px 0 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .32  0 0 0 0 .24  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(178deg, #FAF4EA 0%, #F4EBDD 55%, #ECDFCC 100%);
+    background-size: 180px 180px, 100% 100%;
+    -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: 50% 0%;
+    transform: rotateX(0deg);
+    transition: transform 0.95s cubic-bezier(0.62, 0, 0.24, 1);
+    filter: drop-shadow(0 2px 2px rgba(92, 62, 40, 0.22));
+    will-change: transform;
+  }
+  .env-flap::after {
+    /* 덮개 가장자리 실선 */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 336 130' preserveAspectRatio='none'%3E%3Cpath d='M1 1 L168 128.5 L335 1' fill='none' stroke='%239C896B' stroke-opacity='.42' stroke-width='1.2'/%3E%3Cpath d='M1 3 L168 130 L335 3' fill='none' stroke='%23FFFFFF' stroke-opacity='.75' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    pointer-events: none;
+  }
+  .env-inner.open .env-flap { transform: rotateX(-179deg); }
+  .env-inner.flap-back .env-flap { z-index: 0; }
+
+  /* 실크 리본 (씰 대신: 가로 새틴 띠 + 가운데 리본 매듭, 탭하면 풀림) */
+  .env-ribbon {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    transition: opacity 0.42s ease 0.14s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .env-ribbon-band {
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: 50%;
+    height: 14px;
+    margin-top: -7px;
+    background: linear-gradient(180deg,
+      rgba(220, 198, 174, 0.92) 0%,
+      rgba(205, 179, 152, 0.96) 28%,
+      rgba(182, 152, 124, 0.98) 54%,
+      rgba(202, 175, 148, 0.96) 82%,
+      rgba(164, 134, 106, 0.94) 100%);
+    box-shadow:
+      0 2px 6px rgba(80, 56, 36, 0.18),
+      0 -1px 2px rgba(255, 252, 246, 0.5) inset,
+      0 -1px 3px rgba(80, 56, 36, 0.14) inset;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.38s ease 0.12s;
+  }
+  .env-ribbon-bow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 112px;
+    height: 68px;
+    margin: -26px 0 0 -56px;
+    filter: drop-shadow(0 4px 6px rgba(76, 52, 32, 0.22));
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease 0.08s;
+  }
+  .env-ribbon-bow svg { display: block; width: 100%; height: 100%; }
+  .env-inner.open .env-ribbon-band {
+    transform: scaleX(1.08);
+    opacity: 0;
+  }
+  .env-inner.open .env-ribbon-bow {
+    transform: scale(1.18) translateY(10px);
+    opacity: 0;
+  }
+  .env-inner.open .env-ribbon {
+    opacity: 0;
+  }
+
+  /* 안내 문구 */
+  .env-hint {
+    margin: 42px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    color: #7F6C4E;
+    transition: opacity 0.3s ease;
+  }
+  .env-hint::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #B06A62;
+    box-shadow: 0 0 0 0 rgba(176, 106, 98, 0.5);
+    animation: envPulse 2.2s ease-out infinite;
+  }
+  @keyframes envPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(176, 106, 98, 0.5); }
+    70%  { box-shadow: 0 0 0 8px rgba(176, 106, 98, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(176, 106, 98, 0); }
+  }
+  .env-overlay.opening .env-hint { opacity: 0; }
+
+  .env-foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    z-index: 1;
+    margin: 0;
+    text-align: center;
+    font-family: var(--serif-en);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: #9C896B;
+    pointer-events: none;
+  }
+
+  /* 다시 보기 버튼 (첫 오픈 이후에만 보임) */
+  .env-replay {
+    position: fixed;
+    right: max(14px, calc((100vw - 460px) / 2 + 14px));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 85;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px 8px 10px;
+    border: 1px solid var(--line-gold);
+    border-radius: 999px;
+    background: rgba(253, 252, 249, 0.92);
+    color: var(--gold-ink);
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 18px rgba(26, 22, 16, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+  }
+  .env-replay svg { width: 13px; height: 13px; display: block; }
+  .env-replay.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.4s ease 0.25s, transform 0.4s ease 0.25s, visibility 0s linear 0.25s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .env-overlay, .env-overlay.is-hidden { transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
+    .env-card, .env-flap, .env-seal, .env-hint::before { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 개인화 봉투 오프닝 (첫 화면) -->
+<div class="env-overlay" id="envOverlay" role="dialog" aria-modal="true" aria-label="결혼식 초대 봉투">
+  <div class="env-stage" id="envStage">
+    <button class="env-btn" id="envOpen" type="button" aria-label="초대 봉투 열기">
+      <span class="env-inner" id="envInner" aria-hidden="true">
+        <span class="env-back"></span>
+        <span class="env-card" id="envCard">
+          <span class="env-card-mat"><img draggable="false" src="hero.jpg" alt="" decoding="async"></span>
+          <span class="env-card-cap">MINKYU &amp; SUNGEUN</span>
+        </span>
+        <span class="env-front">
+          <span class="env-front-inner">
+            <span class="env-to">TO</span>
+            <span class="env-name" id="envName">초대합니다</span>
+            <span class="env-script" lang="en">you're invited</span>
+          </span>
+        </span>
+        <span class="env-flap"></span>
+        <span class="env-ribbon" aria-hidden="true">
+          <span class="env-ribbon-band"></span>
+          <span class="env-ribbon-bow">
+            <svg viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ribL" x1="12" y1="8" x2="58" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#DFCBB5"/>
+                  <stop offset="55%" stop-color="#C7AD91"/>
+                  <stop offset="100%" stop-color="#AE9173"/>
+                </linearGradient>
+                <linearGradient id="ribR" x1="108" y1="8" x2="62" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E5D3BE"/>
+                  <stop offset="55%" stop-color="#CBB195"/>
+                  <stop offset="100%" stop-color="#AE9173"/>
+                </linearGradient>
+                <linearGradient id="ribT" x1="60" y1="28" x2="60" y2="70" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#B6997B"/>
+                  <stop offset="50%" stop-color="#CEB59A"/>
+                  <stop offset="100%" stop-color="#DECAB4"/>
+                </linearGradient>
+                <linearGradient id="ribK" x1="52" y1="18" x2="68" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E8D7C3"/>
+                  <stop offset="100%" stop-color="#B89B7D"/>
+                </linearGradient>
+              </defs>
+              <!-- 리본 꼬리 두 가닥 -->
+              <path d="M56 30 C49 44, 41 56, 33 67 L41 64 L44 70 C50 57, 56 44, 59 32 Z" fill="url(#ribT)"/>
+              <path d="M64 30 C71 44, 79 56, 87 67 L79 64 L76 70 C70 57, 64 44, 61 32 Z" fill="url(#ribT)"/>
+              <!-- 왼쪽 루프 -->
+              <path d="M57 25 C43 7, 16 6, 13 21 C11 33, 35 35, 57 28 Z" fill="url(#ribL)"/>
+              <path d="M54 25 C42 13, 22 14, 19 22 C23 26, 40 28, 54 26 Z" fill="#8C6E52" opacity="0.22"/>
+              <!-- 오른쪽 루프 -->
+              <path d="M63 25 C77 7, 104 6, 107 21 C109 33, 85 35, 63 28 Z" fill="url(#ribR)"/>
+              <path d="M66 25 C78 13, 98 14, 101 22 C97 26, 80 28, 66 26 Z" fill="#8C6E52" opacity="0.22"/>
+              <!-- 중앙 매듭 -->
+              <rect x="53" y="18" width="14" height="14" rx="5.5" fill="url(#ribK)"/>
+            </svg>
+          </span>
+        </span>
+      </span>
+    </button>
+    <p class="env-hint" id="envHint">봉투를 눌러 열어주세요</p>
+  </div>
+  <p class="env-foot">2027 . 06 . 19 &nbsp;·&nbsp; SATURDAY 5:40 PM</p>
+</div>
+<div class="wrap">
+
+  <!-- 표지 -->
+  <header class="hero">
+    <div class="hero-script">
+      <span class="hero-script-text">Wedding Invitation</span>
+    </div>
+    <div class="hero-rule"></div>
+
+    <h1 class="hero-date">2027 . 06 . 19</h1>
+    <p class="hero-subdate">SATURDAY 5:40 PM</p>
+
+    <div class="frame-mat">
+      <img draggable="false" src="hero.jpg" alt="김민규 조성은 웨딩 사진">
+    </div>
+
+    <div class="hero-names">
+      <span>김민규</span>
+      <span class="heart" aria-hidden="true">♥</span>
+      <span>조성은</span>
+    </div>
+    <p class="hero-venue">웨딩시그니처 2층 트리니티홀<br>서울 마포구 양화로 87</p>
+  </header>
+
+  <!-- 초대 -->
+  <section class="section reveal">
+    <p class="sec-en">Invitation</p>
+    <h2 class="sec-ko">소중한 분들을 초대합니다</h2>
+    <div class="divider-line"></div>
+
+    <p class="poem">
+      <span class="poem-line"><span class="poem-initial">민</span>낯으로 마주한 작은 일상에도 웃음이 나던 날들</span>
+      <span class="poem-line"><span class="poem-initial">규</span>칙처럼 서로의 곁을 지키며 쌓아온 시간</span>
+      <span class="poem-line"><span class="poem-initial">성</span>실히 가꿔온 마음으로 맞이하는 푸른 유월</span>
+      <span class="poem-line"><span class="poem-initial">은</span>은히 오래도록 빛날 저희의 새로운 시작에 함께해 주세요</span>
+    </p>
+
+    <figure class="pointcut">
+      <div class="pointcut-frame">
+        <img draggable="false" src="pointcut-redthread.jpg" alt="결혼반지와 빨간 실로 이어진 두 손" loading="lazy" decoding="async">
+      </div>
+    </figure>
+
+    <div class="family-box">
+      <div class="family-row">
+        <span class="family-parents">김광석 · 최인영<span class="family-rel">의 장남</span></span>
+        <span class="family-child">김민규</span>
+      </div>
+      <div class="family-row">
+        <span class="family-parents">조성민 · 김혜영<span class="family-rel">의 장녀</span></span>
+        <span class="family-child">조성은</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 예식 안내 -->
+  <section class="section reveal">
+    <p class="sec-en">Calendar</p>
+    <h2 class="sec-ko">예식 안내</h2>
+
+    <div class="cal-card">
+      <div class="cal-head">
+        <span class="cal-month">2027. 06</span>
+        <span class="cal-dday" id="ddayLabel">D-DAY</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <p class="schedule-detail">2027년 6월 19일 토요일 오후 5시 40분</p>
+    <p class="schedule-sub">웨딩시그니처 2층 트리니티홀 · 서울 마포구 양화로 87</p>
+
+    <a class="ghost-btn" href="wedding.ics">예식 일정 저장하기</a>
+
+    <div class="notice-box">
+      <p class="notice-title">화환 안내</p>
+      <p class="notice-text">축하 화환은 정중히 사양합니다.<br>따뜻한 마음만 감사히 받겠습니다.</p>
+    </div>
+  </section>
+
+  <!-- 갤러리 -->
+  <section class="section reveal">
+    <p class="sec-en">Gallery</p>
+    <h2 class="sec-ko">우리의 기록</h2>
+
+    <div class="gallery-grid">
+      <button class="gallery-item" type="button" data-idx="0" aria-label="웨딩 사진 1 크게 보기">
+        <img draggable="false" src="photo1.jpg" alt="웨딩 사진 1" loading="lazy">
+      </button>
+      <button class="gallery-item" type="button" data-idx="1" aria-label="웨딩 사진 2 크게 보기">
+        <img draggable="false" src="photo2.jpg" alt="웨딩 사진 2" loading="lazy">
+      </button>
+      <button class="gallery-item" type="button" data-idx="2" aria-label="웨딩 사진 3 크게 보기">
+        <img draggable="false" src="photo3.jpg" alt="웨딩 사진 3" loading="lazy">
+      </button>
+      <button class="gallery-item" type="button" data-idx="3" aria-label="웨딩 사진 4 크게 보기">
+        <img draggable="false" src="photo4.jpg" alt="웨딩 사진 4" loading="lazy">
+      </button>
+      <button class="gallery-item" type="button" data-idx="4" aria-label="웨딩 사진 5 크게 보기">
+        <img draggable="false" src="photo5.jpg" alt="웨딩 사진 5" loading="lazy">
+      </button>
+      <button class="gallery-item" type="button" data-idx="5" aria-label="웨딩 사진 6 크게 보기">
+        <img draggable="false" src="photo6.jpg" alt="웨딩 사진 6" loading="lazy">
+      </button>
+      <button class="gallery-item" type="button" data-idx="6" aria-label="웨딩 사진 7 크게 보기">
+        <img draggable="false" src="photo7.jpg" alt="웨딩 사진 7" loading="lazy">
+      </button>
+      <button class="gallery-item" type="button" data-idx="7" aria-label="웨딩 사진 8 크게 보기">
+        <img draggable="false" src="photo8.jpg" alt="웨딩 사진 8" loading="lazy">
+      </button>
+      <button class="gallery-item" type="button" data-idx="8" aria-label="웨딩 사진 9 크게 보기">
+        <img draggable="false" src="photo9.jpg" alt="웨딩 사진 9" loading="lazy">
+      </button>
+    </div>
+    <p class="gallery-hint">사진을 누르면 크게 보실 수 있습니다</p>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section class="section reveal">
+    <p class="sec-en">Location</p>
+    <h2 class="sec-ko">오시는 길</h2>
+
+    <p class="venue-name">웨딩시그니처 2층 트리니티홀</p>
+    <p class="venue-addr">서울특별시 마포구 양화로 87 (서교동)</p>
+    <p class="venue-tel">예식장 문의 <a href="tel:+8223355400">02-335-5400</a></p>
+
+    <div class="addr-row">
+      <button class="ghost-btn" type="button" data-copy="서울특별시 마포구 양화로 87" data-toast="주소를 복사했습니다">주소 복사</button>
+    </div>
+
+    <!-- 약도 -->
+    <figure class="map-figure">
+      <svg class="venue-map" viewBox="0 0 620 520" role="img" aria-labelledby="mapTitle mapDesc">
+        <title id="mapTitle">웨딩시그니처 약도</title>
+        <desc id="mapDesc">양화로를 따라 왼쪽 위에 홍대입구역 1번 출구, 오른쪽 아래에 합정역 2번 출구가 있고, 두 역 사이 양화로 남서쪽에 웨딩시그니처가 있습니다.</desc>
+        <style>
+          .vm-name { font-family: 'Noto Serif KR', serif; font-weight: 500; fill: #2E2B27; }
+          .vm-sub  { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #6F6A64; }
+          .vm-time { font-family: 'Pretendard Variable', Pretendard, sans-serif; font-weight: 600; fill: #7F6C4E; }
+          .vm-hint { font-family: 'Pretendard Variable', Pretendard, sans-serif; fill: #8A857E; }
+          .vm-road { font-family: 'Noto Serif KR', serif; fill: #8A7758; }
+          .vm-ws   { font-family: 'Cormorant Garamond', 'Noto Serif KR', serif; font-weight: 600; fill: #7F6C4E; letter-spacing: 0.05em; }
+          .vm-badge { font-family: 'Pretendard Variable', Pretendard, sans-serif; font-weight: 700; }
+        </style>
+        <defs>
+          <radialGradient id="vmHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#9C896B" stop-opacity="0.30"/>
+            <stop offset="55%" stop-color="#9C896B" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#9C896B" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="620" height="520" fill="#FEFEFD"/>
+
+        <!-- 도로 -->
+        <g fill="none" stroke="#EFEDE8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M140 70 L55 225"/>
+          <path d="M400 10 L608 124"/>
+          <path d="M30 266 L250 388"/>
+        </g>
+        <path d="M20 98 L600 428" fill="none" stroke="#E8E4DD" stroke-width="22" stroke-linecap="round"/>
+
+        <!-- 도보 경로 -->
+        <path d="M150 172 L460 348" fill="none" stroke="#9C896B" stroke-opacity="0.5" stroke-width="2.9" stroke-linecap="round" stroke-dasharray="8 8"/>
+        <g fill="#9C896B" fill-opacity="0.6">
+          <path d="M -1.7 -5 L 5.9 0 L -1.7 5 Z" transform="translate(212 207.2) rotate(29.6)"/>
+          <path d="M -1.7 -5 L 5.9 0 L -1.7 5 Z" transform="translate(398 312.8) rotate(209.6)"/>
+        </g>
+
+        <!-- 도로 이름 -->
+        <text class="vm-road" x="210" y="256" font-size="18" letter-spacing="5" text-anchor="middle" transform="rotate(29.6 210 256)">양화로</text>
+
+        <!-- 방면 표시 -->
+        <g stroke="#CCC6BB" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 60 78 L 50 68 M 50 68 L 55.5 68 M 50 68 L 50 73.5"/>
+          <path d="M 598 471 L 608 481 M 608 481 L 602.5 481 M 608 481 L 608 475.5"/>
+        </g>
+        <text class="vm-hint" x="66" y="62" font-size="17" letter-spacing="0.3">홍익대 방면</text>
+        <text class="vm-hint" x="600" y="492" font-size="17" letter-spacing="0.3" text-anchor="end">망원동 방면</text>
+
+        <!-- 예식장 -->
+        <g>
+          <circle cx="348" cy="340" r="40" fill="url(#vmHalo)"/>
+          <line x1="348" y1="296" x2="348" y2="318" stroke="#9C896B" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2.5 3.5" stroke-linecap="round"/>
+          <rect x="330" y="322" width="36" height="36" rx="8" fill="#FEFEFD" stroke="#9C896B" stroke-width="1.5"/>
+          <text class="vm-ws" x="348" y="346" font-size="13" text-anchor="middle">WS</text>
+          <text class="vm-name" x="348" y="390" font-size="27" text-anchor="middle" letter-spacing="0.4">웨딩시그니처</text>
+          <text class="vm-time" x="348" y="413" font-size="19" text-anchor="middle" letter-spacing="0.2">2F 트리니티홀</text>
+        </g>
+
+        <!-- 홍대입구역 -->
+        <g>
+          <circle cx="150" cy="172" r="19" fill="#FEFEFD"/>
+          <path d="M 150 153 A 19 19 0 0 0 150 191" fill="none" stroke="#3CB44A" stroke-width="3"/>
+          <path d="M 150 153 A 19 19 0 0 1 150 191" fill="none" stroke="#0090D2" stroke-width="3"/>
+          <text class="vm-badge" x="142.6" y="177.6" font-size="17" fill="#3CB44A" text-anchor="middle">2</text>
+          <text class="vm-badge" x="158.8" y="177.2" font-size="14" fill="#0090D2" text-anchor="middle">공</text>
+          <text class="vm-sub" x="196" y="100" font-size="20" letter-spacing="0.1">2호선 · 공항철도 · 경의중앙선</text>
+          <text class="vm-name" x="196" y="134" font-size="28" letter-spacing="0.2">홍대입구역</text>
+          <text class="vm-time" x="196" y="164" font-size="21">1번 출구 · 도보 10분</text>
+        </g>
+
+        <!-- 합정역 -->
+        <g>
+          <circle cx="460" cy="348" r="19" fill="#FEFEFD"/>
+          <path d="M 460 329 A 19 19 0 0 0 460 367" fill="none" stroke="#3CB44A" stroke-width="3"/>
+          <path d="M 460 329 A 19 19 0 0 1 460 367" fill="none" stroke="#CD7C2F" stroke-width="3"/>
+          <text class="vm-badge" x="452.6" y="353.6" font-size="17" fill="#3CB44A" text-anchor="middle">2</text>
+          <text class="vm-badge" x="468.4" y="353.6" font-size="17" fill="#CD7C2F" text-anchor="middle">6</text>
+          <text class="vm-sub" x="598" y="242" font-size="20" letter-spacing="0.1" text-anchor="end">2호선 · 6호선</text>
+          <text class="vm-name" x="598" y="276" font-size="28" letter-spacing="0.2" text-anchor="end">합정역</text>
+          <text class="vm-time" x="598" y="306" font-size="21" text-anchor="end">2번 출구 · 도보 5분</text>
+        </g>
+      </svg>
+      <p class="map-note">※ 약도이므로 실제 축척과 다릅니다</p>
+      <figcaption class="map-caption"><b>웨딩시그니처 2F 트리니티홀</b><br>서울 마포구 양화로 87</figcaption>
+    </figure>
+
+    <div class="map-links">
+      <a class="map-link" href="https://map.naver.com/p/entry/place/1542904899" target="_blank" rel="noopener"><span class="dot nv"></span>네이버 지도</a>
+      <a class="map-link" href="https://place.map.kakao.com/803348028" target="_blank" rel="noopener"><span class="dot kk"></span>카카오맵</a>
+    </div>
+
+    <div class="transit-list">
+      <div class="transit-item">
+        <strong>지하철</strong>
+        <p>2호선·6호선 합정역 2번 출구에서 도보 5분<br>2호선·공항철도·경의중앙선 홍대입구역 1번 출구에서 도보 10분</p>
+      </div>
+      <div class="transit-item">
+        <strong>자가용</strong>
+        <p>내비게이션에 ‘웨딩시그니처’ 또는 ‘서울 마포구 양화로 87’을 검색해 주세요.</p>
+      </div>
+      <div class="transit-item">
+        <strong>주차</strong>
+        <p>예식 당일에는 혼잡할 수 있어 가급적 대중교통 이용을 권장드립니다.<br>자차 이용 시 주차 요원의 안내를 받아 주차해 주시기 바랍니다.</p>
+        <p class="parking-note">※ 예식장 주차장 600대 · 하객 2시간 무료</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 마음 전하실 곳 -->
+  <section class="section reveal">
+    <p class="sec-en">Gift</p>
+    <h2 class="sec-ko">마음 전하실 곳</h2>
+
+    <div class="acc-group">
+      <div class="acc-item">
+        <button class="acc-trigger" type="button" aria-expanded="false">
+          <span>신랑측 마음 전하실 곳</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="acc-panel" data-accounts="groom"></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-trigger" type="button" aria-expanded="false">
+          <span>신부측 마음 전하실 곳</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="acc-panel" data-accounts="bride"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 방명록 -->
+  <section class="section reveal" id="guestbook">
+    <p class="sec-en">Guestbook</p>
+    <h2 class="sec-ko">축하의 말씀</h2>
+    <div class="divider-line"></div>
+
+    <div class="like-wrap" id="likeWrap">
+      <button class="like-btn" id="likeBtn" type="button" aria-pressed="false" aria-label="축하해요">
+        <span class="like-heart" aria-hidden="true">♥</span>
+        <span class="like-text">축하해요</span>
+        <span class="like-count" id="likeCount">0</span>
+      </button>
+    </div>
+
+    <form class="gb-form" id="gbForm" novalidate>
+      <div class="gb-row">
+        <div class="gb-field">
+          <label class="gb-label" for="gbName">이름</label>
+          <input class="gb-input" id="gbName" name="name" type="text" maxlength="20" autocomplete="name" placeholder="성함" required>
+        </div>
+        <div class="gb-field">
+          <label class="gb-label" for="gbPw">비밀번호</label>
+          <input class="gb-input" id="gbPw" name="password" type="password" maxlength="20" autocomplete="off" placeholder="삭제할 때 필요해요" required>
+        </div>
+      </div>
+      <div class="gb-field gb-field-full">
+        <label class="gb-label" for="gbMsg">축하 메시지</label>
+        <textarea class="gb-input gb-textarea" id="gbMsg" name="message" maxlength="200" rows="3" placeholder="따뜻한 축하의 한마디를 남겨주세요" required></textarea>
+        <div class="gb-count"><span id="gbCount">0</span> / 200</div>
+      </div>
+      <button class="gb-submit" id="gbSubmit" type="submit">축하 메시지 남기기</button>
+    </form>
+
+    <div class="gb-list" id="gbList">
+      <p class="gb-state" id="gbState">축하 메시지를 불러오는 중…</p>
+    </div>
+    <button class="gb-more" id="gbMore" type="button" hidden>더 보기</button>
+  </section>
+
+  <footer class="footer">
+    <p class="footer-monogram">MINKYU &amp; SUNGEUN</p>
+    <p class="footer-copy">2027. 06. 19 · WEDDING SIGNATURE</p>
+  </footer>
+
+</div>
+
+<!-- 배경음악 -->
+<button class="bgm-btn" id="bgmBtn" type="button" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악 켜기">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path class="i-play" d="M9 6.2c0-.7.8-1.1 1.4-.8l8 5.1c.6.4.6 1.2 0 1.6l-8 5.1c-.6.4-1.4 0-1.4-.8V6.2z" fill="currentColor"/>
+    <g class="i-pause" fill="currentColor">
+      <rect x="8" y="6" width="3" height="12" rx="0.6"/>
+      <rect x="13" y="6" width="3" height="12" rx="0.6"/>
+    </g>
+  </svg>
+</button>
+<audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
+
+<!-- 사진 크게 보기 (스와이프) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="lb-track" id="lbTrack">
+    <div class="lb-slide"><img draggable="false" data-src="photo1.jpg" alt="웨딩 사진 1" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo2.jpg" alt="웨딩 사진 2" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo3.jpg" alt="웨딩 사진 3" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo4.jpg" alt="웨딩 사진 4" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo5.jpg" alt="웨딩 사진 5" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo6.jpg" alt="웨딩 사진 6" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo7.jpg" alt="웨딩 사진 7" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo8.jpg" alt="웨딩 사진 8" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="photo9.jpg" alt="웨딩 사진 9" loading="lazy" decoding="async"></div>
+  </div>
+  <button class="lb-close" id="lbClose" type="button" aria-label="사진 크게 보기 닫기">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M6.6 6.6 L17.4 17.4 M17.4 6.6 L6.6 17.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="lb-count" id="lbCount">1 / 9</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ─────────────────────────────────────────
+     이미지 저장·복사·드래그 차단
+     · CSS(img { pointer-events:none; -webkit-touch-callout:none; user-select:none; -webkit-user-drag:none })와 함께 동작합니다.
+     · img에 pointer-events:none이 걸려 터치·클릭은 부모 컨테이너가 받으므로
+       스크롤·스와이프·사진 탭(라이트박스 열기/닫기/넘기기)은 그대로 동작합니다.
+     · touchstart 기본 동작은 건드리지 않습니다.
+     ───────────────────────────────────────── */
+  var IMG_AREA_SEL = '.frame-mat, .pointcut-frame, .gallery-item, .lb-slide, .lb-track, .lightbox, .map-figure';
+
+  function isImageArea(target) {
+    if (!target || target.nodeType !== 1) return false;
+    if (target.tagName === 'IMG') return true;
+    return !!(target.closest && target.closest(IMG_AREA_SEL));
+  }
+
+  function hardenImg(img) {
+    if (img && img.tagName === 'IMG' && img.getAttribute('draggable') !== 'false') {
+      img.setAttribute('draggable', 'false');
+    }
+  }
+
+  function hardenImages(root) {
+    if (!root) return;
+    if (root.nodeType === 1 && root.tagName === 'IMG') hardenImg(root);
+    if (root.querySelectorAll) {
+      var imgs = root.querySelectorAll('img');
+      for (var i = 0; i < imgs.length; i++) hardenImg(imgs[i]);
+    }
+  }
+
+  hardenImages(document);
+
+  /* 나중에 JS로 추가·동적으로 생성되는 모든 img에도 draggable="false" 자동 적용 */
+  if (window.MutationObserver) {
+    var imgObserver = new MutationObserver(function (mutations) {
+      for (var mi = 0; mi < mutations.length; mi++) {
+        var added = mutations[mi].addedNodes;
+        for (var ni = 0; ni < added.length; ni++) hardenImages(added[ni]);
+      }
+    });
+    imgObserver.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  /* 우클릭(데스크톱) · 길게 누르기(Android Chrome의 contextmenu) 차단 */
+  document.addEventListener('contextmenu', function (e) {
+    if (isImageArea(e.target)) e.preventDefault();
+  }, { capture: true });
+
+  /* 이미지 드래그 시작 차단 */
+  document.addEventListener('dragstart', function (e) {
+    if (isImageArea(e.target)) e.preventDefault();
+  }, { capture: true });
+
+  /* 이미지 복사 차단. 입력칸(방명록·비밀번호)과 계좌번호 등 텍스트 복사는 통과시킵니다. */
+  document.addEventListener('copy', function (e) {
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    var imageCopied = false;
+    try {
+      if (e.clipboardData && e.clipboardData.items) {
+        for (var ci = 0; ci < e.clipboardData.items.length; ci++) {
+          var item = e.clipboardData.items[ci];
+          if (item && item.type && item.type.indexOf('image/') === 0) { imageCopied = true; break; }
+        }
+      }
+    } catch (err) {}
+    if (!imageCopied && window.getSelection) {
+      var sel = window.getSelection();
+      if (sel && sel.rangeCount) {
+        var range = sel.getRangeAt(0);
+        if (!range.collapsed) {
+          var sc = range.startContainer;
+          var startEl = sc.nodeType === 1 ? sc : sc.parentElement;
+          if (startEl && (startEl.tagName === 'IMG' || (startEl.closest && startEl.closest(IMG_AREA_SEL)))) {
+            imageCopied = true;
+          }
+          if (!imageCopied) {
+            try {
+              var frag = range.cloneContents();
+              if (frag && frag.querySelector && frag.querySelector('img')) imageCopied = true;
+            } catch (err2) {}
+          }
+        }
+      }
+    }
+    if (imageCopied) e.preventDefault();
+  }, { capture: true });
+
+  /* ─────────────────────────────────────────────
+     계좌 정보
+     아래 배열에 계좌를 한 줄씩 채우면 자동으로 표시됩니다.
+     { bank: 'KB국민은행', number: '000000-00-000000', holder: '김민규' }
+     ───────────────────────────────────────────── */
+  var ACCOUNTS = {
+    groom: [
+      {
+        name: '김민규',
+        bank: '토스뱅크',
+        number: '1000-4976-7176',
+        phone: '010-4583-3558'
+      },
+      {
+        name: '김광석',
+        bank: '국민은행',
+        number: '224601-04-203983',
+        phone: '010-3893-3558'
+      },
+      {
+        name: '최인영',
+        bank: '토스뱅크',
+        number: '1000-6112-9077',
+        phone: '010-2995-5241'
+      }
+    ],
+    bride: [
+      {
+        name: '조성은',
+        bank: '카카오뱅크',
+        number: '3333-21-2385023',
+        phone: '010-4909-2986'
+      },
+      {
+        name: '조성민',
+        bank: '하나은행',
+        number: '239-910245-45307',
+        phone: '010-5324-2986'
+      },
+      {
+        name: '김혜영',
+        bank: 'SC제일은행',
+        number: '621-20-125141',
+        phone: '010-4718-2986'
+      }
+    ]
+  };
+
+  /* ── 토스트 ── */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1900);
+  }
+
+  /* ── 복사 (클립보드 API + 구형 브라우저 대체) ── */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.width = '1px';
+    ta.style.height = '1px';
+    ta.style.padding = '0';
+    ta.style.border = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, done) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        done(true);
+      }, function () {
+        done(legacyCopy(text));
+      });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-copy]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    var value = btn.getAttribute('data-copy');
+    var msg = btn.getAttribute('data-toast') || '복사했습니다';
+    /* 원래 문구는 버튼에 한 번만 저장해 둡니다.
+       누른 시점의 textContent를 읽으면 연타 시 '복사됨'을 원래 문구로 기억해 고착됩니다. */
+    var label = btn.getAttribute('data-label');
+    if (!label) {
+      label = btn.textContent;
+      btn.setAttribute('data-label', label);
+    }
+    copyText(value, function (ok) {
+      if (ok) {
+        toast(msg);
+        btn.textContent = '복사됨';
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function () { btn.textContent = label; }, 1500);
+      } else {
+        toast('복사가 되지 않아요. 길게 눌러 선택해 주세요');
+      }
+    });
+  });
+
+  /* ── D-Day ── */
+  var wedding = new Date(2027, 5, 19);
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var diff = Math.round((wedding - today) / 86400000);
+  var ddayEl = document.getElementById('ddayLabel');
+  if (diff > 0) ddayEl.textContent = 'D-' + diff;
+  else if (diff === 0) ddayEl.textContent = 'D-DAY';
+  else ddayEl.textContent = 'D+' + Math.abs(diff);
+
+  /* ── 2027년 6월 달력 ── */
+  var grid = document.getElementById('calGrid');
+  var dows = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  dows.forEach(function (d, i) {
+    var el = document.createElement('div');
+    el.className = 'cal-dow' + (i === 0 ? ' sun' : '');
+    el.textContent = d;
+    grid.appendChild(el);
+  });
+  var firstDow = new Date(2027, 5, 1).getDay();
+  for (var i = 0; i < firstDow; i++) grid.appendChild(document.createElement('div'));
+  for (var day = 1; day <= 30; day++) {
+    var dow = (firstDow + day - 1) % 7;
+    var cell = document.createElement('div');
+    cell.className = 'cal-day' + (dow === 0 ? ' sun' : '') + (day === 19 ? ' wedding' : '');
+    cell.textContent = String(day);
+    if (day === 19) cell.setAttribute('aria-label', '6월 19일 예식일');
+    grid.appendChild(cell);
+  }
+
+  /* ── 계좌 아코디언 ── */
+  function copyRow(label, value, copyValue, copyLabel, toastMsg) {
+    var row = document.createElement('div');
+    row.className = 'acct-row';
+
+    var info = document.createElement('div');
+    info.className = 'acct-info';
+    var lab = document.createElement('span');
+    lab.className = 'acct-label';
+    lab.textContent = label;
+    var val = document.createElement('span');
+    val.className = 'acct-num';
+    val.textContent = value;
+    info.appendChild(lab);
+    info.appendChild(val);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.textContent = copyLabel;
+    btn.setAttribute('aria-label', label + ' ' + value + ' ' + copyLabel);
+    btn.setAttribute('data-copy', copyValue);
+    btn.setAttribute('data-toast', toastMsg);
+
+    row.appendChild(info);
+    row.appendChild(btn);
+    return row;
+  }
+
+  /* ── 전화·문자 아이콘 (가는 선형 SVG, 1.3px stroke) ── */
+  var ICON_SVG = {
+    tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    sms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'
+  };
+
+  function telDigits(phone) {
+    return String(phone || '').replace(/[^0-9+]/g, '');
+  }
+
+  function contactActions(a) {
+    var wrap = document.createElement('span');
+    wrap.className = 'acct-acts';
+    var digits = telDigits(a.phone);
+    if (!digits) return wrap;
+
+    [
+      { kind: 'tel', href: 'tel:' + digits, label: '전화 걸기' },
+      { kind: 'sms', href: 'sms:' + digits, label: '문자 보내기' }
+    ].forEach(function (c) {
+      var link = document.createElement('a');
+      link.className = 'acct-icon';
+      link.setAttribute('href', c.href);
+      link.setAttribute('aria-label', (a.name || a.holder || '') + ' ' + c.label);
+      link.innerHTML = ICON_SVG[c.kind];
+      wrap.appendChild(link);
+    });
+    return wrap;
+  }
+
+  function renderAccounts() {
+    document.querySelectorAll('[data-accounts]').forEach(function (panel) {
+      var list = ACCOUNTS[panel.getAttribute('data-accounts')] || [];
+      panel.innerHTML = '';
+      if (!list.length) {
+        var p = document.createElement('p');
+        p.className = 'acct-empty';
+        p.textContent = '계좌번호는 준비되는 대로 안내드리겠습니다.';
+        panel.appendChild(p);
+        return;
+      }
+      list.forEach(function (a) {
+        var card = document.createElement('div');
+        card.className = 'acct';
+
+        var head = document.createElement('div');
+        head.className = 'acct-head';
+        var name = document.createElement('span');
+        name.className = 'acct-name';
+        name.textContent = a.name || a.holder || '';
+        head.appendChild(name);
+        head.appendChild(contactActions(a));
+        card.appendChild(head);
+
+        if (a.number) {
+          card.appendChild(copyRow(
+            a.bank || '계좌',
+            a.display || a.number,
+            a.number,
+            '계좌 복사',
+            '계좌번호를 복사했습니다'
+          ));
+        }
+
+        panel.appendChild(card);
+      });
+    });
+  }
+  renderAccounts();
+
+  document.querySelectorAll('.acc-trigger').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.parentElement;
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ── 사진 크게 보기 (좌우 스와이프) ── */
+  /* 스와이프를 위해 .lb-track은 touch-action: pan-x, 열려 있는 동안 html·body는 auto */
+  var lb = document.getElementById('lightbox');
+  var lbTrack = document.getElementById('lbTrack');
+  var lbCount = document.getElementById('lbCount');
+  var lbClose = document.getElementById('lbClose');
+  var lbSlides = lbTrack ? lbTrack.children : [];
+  var total = lbSlides.length;
+  var lbCur = 0;
+  var scrollRaf = 0;
+
+  /* 사진은 라이트박스를 열 때 그 장(과 앞뒤 한 장)만 그때 내려받습니다.
+     처음부터 9장(약 1.3MB)을 받지 않게 data-src → src로 옮깁니다. */
+  function lbLoad(idx) {
+    var slide = lbSlides[idx];
+    if (!slide || !slide.querySelector) return;
+    var img = slide.querySelector('img');
+    if (!img) return;
+    var ds = img.getAttribute('data-src');
+    if (ds && !img.getAttribute('src')) {
+      img.removeAttribute('data-src');
+      img.setAttribute('src', ds);
+    }
+  }
+
+  function lbWarm(idx) {
+    lbLoad(idx - 1);
+    lbLoad(idx);
+    lbLoad(idx + 1);
+  }
+
+  function lbUpdateCount() {
+    if (!lbTrack) return;
+    var w = lbTrack.clientWidth || 1;
+    var idx = Math.round(lbTrack.scrollLeft / w);
+    if (idx < 0) idx = 0;
+    if (idx > total - 1) idx = total - 1;
+    lbCur = idx;
+    lbCount.textContent = (idx + 1) + ' / ' + total;
+    lbWarm(idx);
+  }
+
+  function openLightbox(idx) {
+    lbWarm(idx);
+    lb.classList.add('open');
+    document.documentElement.classList.add('lb-open');
+    document.body.classList.add('lb-open');
+    document.body.style.overflow = 'hidden';
+    lbCur = idx;
+    if (lbTrack) {
+      lbTrack.scrollLeft = 0;
+      requestAnimationFrame(function () {
+        lbTrack.scrollLeft = idx * lbTrack.clientWidth;
+        lbUpdateCount();
+      });
+    }
+    lbCount.textContent = (idx + 1) + ' / ' + total;
+  }
+
+  function closeLightbox() {
+    lb.classList.remove('open');
+    document.documentElement.classList.remove('lb-open');
+    document.body.classList.remove('lb-open');
+    document.body.style.overflow = '';
+  }
+
+  function lbGo(dir) {
+    if (!lbTrack) return;
+    lbTrack.scrollBy({ left: dir * lbTrack.clientWidth, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.gallery-item').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openLightbox(Number(btn.getAttribute('data-idx')) || 0);
+    });
+  });
+
+  if (lbTrack) {
+    lbTrack.addEventListener('scroll', function () {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(function () {
+        scrollRaf = 0;
+        lbUpdateCount();
+      });
+    }, { passive: true });
+
+    // 사진 바깥의 여백을 누르면 닫기
+    // img에 pointer-events:none이 걸려 클릭 대상(e.target)은 img가 아니라 .lb-slide가 됩니다.
+    // 따라서 클릭 좌표가 이 슬라이드의 img 실제 표시 영역 안이면 닫지 않고,
+    // 사진 바깥(여백)일 때만 닫습니다.
+    Array.prototype.forEach.call(lbSlides, function (slide) {
+      slide.addEventListener('click', function (e) {
+        var img = slide.querySelector('img');
+        if (img) {
+          var r = img.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0 &&
+              e.clientX >= r.left && e.clientX <= r.right &&
+              e.clientY >= r.top && e.clientY <= r.bottom) {
+            return;
+          }
+        }
+        closeLightbox();
+      });
+    });
+  }
+
+  lbClose.addEventListener('click', closeLightbox);
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') lbGo(-1);
+    else if (e.key === 'ArrowRight') lbGo(1);
+  });
+
+  /* ── 배경음악 ── */
+  var bgm = document.getElementById('bgm');
+  var bgmBtn = document.getElementById('bgmBtn');
+  var bgmPlaying = false;
+  var bgmUserPaused = false;
+  /* 음량: bgm.mp3 파일 자체를 실측 -50.0 LUFS(아주 조용한 배경)로 만들어 두었습니다.
+     iOS Safari는 audio.volume을 무시하므로 파일 쪽 감쇠가 실제 음량을 정하고,
+     volume이 정상 적용되는 브라우저에서 같은 감쇠가 두 번 걸리지 않도록 목표 볼륨을 1로 보정합니다. */
+  var bgmVolume = 0.2;
+  var bgmVolWorks = false;
+  try {
+    bgm.volume = bgmVolume;
+    bgmVolWorks = Math.abs(bgm.volume - bgmVolume) < 0.01;
+  } catch (e) {
+    bgmVolWorks = false;
+  }
+  if (bgmVolWorks) bgmVolume = 1;
+  var fadeRaf = 0;
+
+  function bgmSetState(on) {
+    bgmPlaying = on;
+    bgmBtn.classList.toggle('playing', on);
+    bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    bgmBtn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+    bgmBtn.setAttribute('title', on ? '배경음악 끄기' : '배경음악 켜기');
+  }
+
+  function bgmFade(to, ms) {
+    if (fadeRaf) cancelAnimationFrame(fadeRaf);
+    var from = bgm.volume;
+    var start = null;
+    function step(t) {
+      if (start === null) start = t;
+      var p = Math.min(1, (t - start) / ms);
+      try { bgm.volume = from + (to - from) * p; } catch (e) {}
+      if (p < 1) fadeRaf = requestAnimationFrame(step);
+    }
+    fadeRaf = requestAnimationFrame(step);
+  }
+
+  function bgmPlay(isAuto, done) {
+    if (!bgm) return;
+    try { bgm.volume = 0; } catch (e) {}
+    var p = bgm.play();
+    if (p && p.then) {
+      p.then(function () {
+        bgmSetState(true);
+        bgmFade(bgmVolume, isAuto ? 2400 : 600);
+        if (done) done(true);
+      }).catch(function () {
+        bgmSetState(false);
+        if (!isAuto) toast('음악을 재생할 수 없어요');
+        if (done) done(false);
+      });
+    } else {
+      bgmSetState(true);
+      if (done) done(true);
+    }
+  }
+
+  bgmBtn.addEventListener('click', function () {
+    // 같은 탭의 touchstart가 먼저 재생을 시작했을 수 있으므로 실제 재생 상태로 판단
+    if (!bgm.paused) {
+      bgmUserPaused = true;
+      if (fadeRaf) cancelAnimationFrame(fadeRaf);
+      bgm.pause();
+      bgmSetState(false);
+    } else {
+      bgmUserPaused = false;
+      bgmPlay(false);
+    }
+  });
+
+  if (bgm) {
+    /* 자동 재생이 막히면 진짜 사용자 제스처에서 한 번 더 시도합니다.
+       wheel·scroll은 브라우저가 사용자 활성화로 보지 않아 재생이 거부되므로 넣지 않고,
+       리스너는 재생이 실제로 성공했을 때만 해제해 실패한 시도가 기회를 소진하지 않게 합니다. */
+    var gestureUsed = false;
+    var gestureTrying = false;
+    var gestures = ['pointerdown', 'touchstart', 'keydown'];
+
+    function clearGestures() {
+      gestures.forEach(function (ev) {
+        document.removeEventListener(ev, onFirstGesture, true);
+      });
+    }
+
+    function startAutoPlay() {
+      if (gestureUsed || bgmUserPaused || !bgm.paused) return;
+      bgmPlay(true, function (ok) {
+        if (!ok) return;
+        gestureUsed = true;
+        clearGestures();
+      });
+    }
+
+    function onFirstGesture(e) {
+      if (gestureUsed || gestureTrying) return;
+      // 음악 버튼 탭은 버튼 핸들러가 처리 (자동 재생과 겹쳐 바로 멈추는 것을 막음)
+      if (e && e.target && bgmBtn.contains(e.target)) return;
+      if (bgmUserPaused) return;
+      if (!bgm.paused && bgmPlaying) { gestureUsed = true; clearGestures(); return; }
+      gestureTrying = true;
+      bgmPlay(true, function (ok) {
+        gestureTrying = false;
+        if (!ok) return;
+        gestureUsed = true;
+        clearGestures();
+      });
+    }
+
+    gestures.forEach(function (ev) {
+      document.addEventListener(ev, onFirstGesture, { passive: true, capture: true });
+    });
+
+    /* preload="none"이라 첫 화면(히어로 사진·폰트)이 끝난 뒤에 자동 재생을 시도합니다. */
+    if (document.readyState === 'complete') startAutoPlay();
+    else window.addEventListener('load', startAutoPlay, { once: true });
+  }
+
+  /* ── 핀치 줌·더블 탭 확대 방지 ── */
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false });
+  });
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+
+  /* ─────────────────────────────────────────
+     방명록 (Google Apps Script Web App 연동)
+     GET  : 전체 목록
+     POST : { name, password, message } 추가 / { action:'delete', id, password } 삭제
+     응답의 사용자 글자는 항상 textContent로만 넣습니다 (XSS 방지).
+     ───────────────────────────────────────── */
+  var GB_URL = 'https://script.google.com/macros/s/AKfycbweBvnE--lGg-ZJNFqHKgwC5kGRYoOV1lLaLJ4Ob4dVuEGulvY4uWdAQoAmFMYngvVEzA/exec';
+  var GB_PAGE = 5;
+  var GB_LABEL = '축하 메시지 남기기';
+
+  var gbForm = document.getElementById('gbForm');
+  var gbName = document.getElementById('gbName');
+  var gbPw = document.getElementById('gbPw');
+  var gbMsg = document.getElementById('gbMsg');
+  var gbCount = document.getElementById('gbCount');
+  var gbSubmit = document.getElementById('gbSubmit');
+  var gbList = document.getElementById('gbList');
+  var gbState = document.getElementById('gbState');
+  var gbMore = document.getElementById('gbMore');
+
+  var gbItems = [];
+  var gbRendered = 0;
+  var gbPosting = false;
+
+  function gbRequest(url, opts) {
+    var ctrl = null;
+    var timer = 0;
+    if (window.AbortController) {
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    }
+    return fetch(url, opts).then(function (res) {
+      if (!res.ok) throw new Error('network');
+      return res.text();
+    }).then(function (text) {
+      clearTimeout(timer);
+      try { return JSON.parse(text); } catch (e) { throw new Error('format'); }
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function gbErrorText(err, fallback) {
+    if (err && err.message && err.message !== 'network' && err.message !== 'format') return err.message;
+    return fallback;
+  }
+
+  function gbSetState(text, canRetry) {
+    while (gbState.firstChild) gbState.removeChild(gbState.firstChild);
+    if (!text) { gbState.hidden = true; return; }
+    gbState.hidden = false;
+    gbState.appendChild(document.createTextNode(text));
+    if (canRetry) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gb-retry';
+      btn.textContent = '다시 불러오기';
+      btn.addEventListener('click', gbLoad);
+      gbState.appendChild(document.createElement('br'));
+      gbState.appendChild(btn);
+    }
+  }
+
+  function gbCard(item) {
+    var card = document.createElement('article');
+    card.className = 'gb-card';
+
+    var head = document.createElement('div');
+    head.className = 'gb-card-head';
+    var nameEl = document.createElement('span');
+    nameEl.className = 'gb-name';
+    nameEl.textContent = item.name || '';
+    var dateEl = document.createElement('span');
+    dateEl.className = 'gb-date';
+    dateEl.textContent = item.createdAt || '';
+    head.appendChild(nameEl);
+    head.appendChild(dateEl);
+
+    var msgEl = document.createElement('p');
+    msgEl.className = 'gb-msg';
+    msgEl.textContent = item.message || '';
+
+    var foot = document.createElement('div');
+    foot.className = 'gb-card-foot';
+    var delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'gb-del';
+    delBtn.textContent = '삭제';
+    foot.appendChild(delBtn);
+
+    var box = document.createElement('div');
+    box.className = 'gb-del-box';
+    box.hidden = true;
+
+    var pwInput = document.createElement('input');
+    pwInput.type = 'password';
+    pwInput.className = 'gb-input';
+    pwInput.maxLength = 20;
+    pwInput.autocomplete = 'off';
+    pwInput.placeholder = '비밀번호';
+    pwInput.setAttribute('aria-label', '삭제 비밀번호');
+
+    var okBtn = document.createElement('button');
+    okBtn.type = 'button';
+    okBtn.className = 'gb-del-ok';
+    okBtn.textContent = '확인';
+
+    var cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.className = 'gb-del-cancel';
+    cancelBtn.textContent = '취소';
+
+    box.appendChild(pwInput);
+    box.appendChild(okBtn);
+    box.appendChild(cancelBtn);
+
+    delBtn.addEventListener('click', function () {
+      box.hidden = false;
+      delBtn.style.display = 'none';
+      pwInput.value = '';
+      pwInput.focus();
+    });
+    cancelBtn.addEventListener('click', function () {
+      box.hidden = true;
+      delBtn.style.display = '';
+    });
+    okBtn.addEventListener('click', function () {
+      gbDelete(item, card, pwInput, okBtn);
+    });
+    pwInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        gbDelete(item, card, pwInput, okBtn);
+      }
+    });
+
+    card.appendChild(head);
+    card.appendChild(msgEl);
+    card.appendChild(foot);
+    card.appendChild(box);
+    return card;
+  }
+
+  function gbUpdateMore() {
+    var rest = gbItems.length - gbRendered;
+    if (rest > 0) {
+      gbMore.hidden = false;
+      gbMore.textContent = '더 보기 (' + rest + ')';
+    } else {
+      gbMore.hidden = true;
+    }
+  }
+
+  function gbFill() {
+    var end = Math.min(gbRendered + GB_PAGE, gbItems.length);
+    for (var i = gbRendered; i < end; i++) {
+      gbList.appendChild(gbCard(gbItems[i]));
+    }
+    gbRendered = end;
+    gbUpdateMore();
+  }
+
+  function gbLoad() {
+    gbMore.hidden = true;
+    gbSetState('축하 메시지를 불러오는 중…', false);
+    gbRequest(GB_URL + '?t=' + Date.now(), { method: 'GET', cache: 'no-store' }).then(function (data) {
+      if (!data || !data.ok || !Array.isArray(data.items)) throw new Error('format');
+      likeApplyServer(data.pageLikes);
+      var old = gbList.querySelectorAll('.gb-card');
+      Array.prototype.forEach.call(old, function (c) { gbList.removeChild(c); });
+      gbItems = data.items;
+      gbRendered = 0;
+      if (!gbItems.length) {
+        gbSetState('첫 번째 축하 메시지를 남겨주세요.', false);
+        gbUpdateMore();
+        return;
+      }
+      gbSetState('', false);
+      gbFill();
+    }).catch(function () {
+      gbSetState('방명록을 불러오지 못했어요. 잠시 후 다시 불러와 주세요.', true);
+    });
+  }
+
+  function gbDelete(item, card, pwInput, okBtn) {
+    var pw = (pwInput.value || '').trim();
+    if (!pw) {
+      toast('비밀번호를 입력해 주세요');
+      pwInput.focus();
+      return;
+    }
+    if (okBtn.disabled) return;
+    okBtn.disabled = true;
+    okBtn.textContent = '확인 중';
+    gbRequest(GB_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'delete', id: item.id, password: pw })
+    }).then(function (data) {
+      if (!data || !data.ok) throw new Error((data && data.error) || '삭제하지 못했습니다.');
+      if (card.parentNode) card.parentNode.removeChild(card);
+      gbItems = gbItems.filter(function (x) { return String(x.id) !== String(item.id); });
+      gbRendered = Math.max(0, gbRendered - 1);
+      if (!gbItems.length) gbSetState('첫 번째 축하 메시지를 남겨주세요.', false);
+      gbUpdateMore();
+      toast('축하 메시지를 삭제했습니다');
+    }).catch(function (err) {
+      toast(gbErrorText(err, '삭제하지 못했어요. 잠시 후 다시 시도해 주세요'));
+      okBtn.disabled = false;
+      okBtn.textContent = '확인';
+    });
+  }
+
+  if (gbMsg) {
+    gbMsg.addEventListener('input', function () {
+      gbCount.textContent = String(gbMsg.value.length);
+    });
+  }
+
+  if (gbMore) {
+    gbMore.addEventListener('click', function () {
+      gbSetState('', false);
+      gbFill();
+    });
+  }
+
+  if (gbForm) {
+    gbForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (gbPosting) return;
+
+      var name = (gbName.value || '').trim();
+      var pw = (gbPw.value || '').trim();
+      var msg = (gbMsg.value || '').trim();
+
+      if (!name) { toast('이름을 입력해 주세요'); gbName.focus(); return; }
+      if (!pw) { toast('비밀번호를 입력해 주세요'); gbPw.focus(); return; }
+      if (!msg) { toast('축하 메시지를 입력해 주세요'); gbMsg.focus(); return; }
+
+      gbPosting = true;
+      gbSubmit.disabled = true;
+      gbSubmit.textContent = '남기는 중…';
+
+      gbRequest(GB_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ name: name, password: pw, message: msg })
+      }).then(function (data) {
+        if (!data || !data.ok) throw new Error((data && data.error) || '축하 메시지를 남기지 못했습니다.');
+        var item = data.item;
+        if (!item || !item.id) {
+          gbLoad();
+        } else {
+          var exists = gbItems.some(function (x) { return String(x.id) === String(item.id); });
+          if (!exists) {
+            gbItems.unshift(item);
+            gbSetState('', false);
+            gbList.insertBefore(gbCard(item), gbState.nextSibling);
+            gbRendered += 1;
+            gbUpdateMore();
+          }
+        }
+        gbForm.reset();
+        gbCount.textContent = '0';
+        toast('축하 메시지를 남겼습니다');
+      }).catch(function (err) {
+        toast(gbErrorText(err, '남기지 못했어요. 잠시 후 다시 시도해 주세요'));
+      }).then(function () {
+        gbPosting = false;
+        gbSubmit.disabled = false;
+        gbSubmit.textContent = GB_LABEL;
+      });
+    });
+  }
+
+  /* ─────────────────────────────────────────
+     좋아요 (축하해요 ♥)
+     GET  : 응답의 pageLikes(숫자) — 없으면 버튼을 숨깁니다(구버전 스크립트 대비)
+     POST : { action:'like_page', delta: 1 | -1 }
+     한 기기에서 한 번만: localStorage 'wedding_liked'
+     누르는 즉시 화면을 먼저 바꾸고(낙관적 UI), 서버 저장은 뒤에서 따라붙습니다.
+     ───────────────────────────────────────── */
+  var LIKE_KEY = 'wedding_liked';
+  var LIKE_COUNT_KEY = 'wedding_page_likes';
+  var likeWrap = document.getElementById('likeWrap');
+  var likeBtn = document.getElementById('likeBtn');
+  var likeHeart = likeBtn ? likeBtn.querySelector('.like-heart') : null;
+  var likeCountEl = document.getElementById('likeCount');
+  var likeLiked = false;        /* 화면에 보이는 내 선택 */
+  var likeServerLiked = false;  /* 서버에 저장된 내 선택 */
+  var likeServer = 0;           /* 서버가 알려 준 총 개수 */
+  var likePending = 0;          /* 아직 서버에 못 보낸 delta 합계 */
+  var likeSending = false;
+
+  function likeStored() {
+    try { return window.localStorage.getItem(LIKE_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function likeStore(on) {
+    try {
+      if (on) window.localStorage.setItem(LIKE_KEY, '1');
+      else window.localStorage.removeItem(LIKE_KEY);
+    } catch (e) {}
+  }
+
+  /* 마지막으로 본 좋아요 수를 기기에 저장해 두고, 서버 응답 전에 바로 그립니다 */
+  function likeCacheGet() {
+    try {
+      var raw = window.localStorage.getItem(LIKE_COUNT_KEY);
+      if (raw === null) return null;
+      var n = Number(raw);
+      return isFinite(n) ? Math.max(0, Math.round(n)) : null;
+    } catch (e) { return null; }
+  }
+
+  function likeCacheSet(n) {
+    try { window.localStorage.setItem(LIKE_COUNT_KEY, String(n)); } catch (e) {}
+  }
+
+  /* 화면 숫자 = 서버 총계 + (내 선택 - 서버에 반영된 내 선택) */
+  function likeShown() {
+    var v = likeServer + (likeLiked ? 1 : 0) - (likeServerLiked ? 1 : 0);
+    return Math.max(0, v);
+  }
+
+  function likePaint() {
+    if (!likeBtn) return;
+    var v = likeShown();
+    likeBtn.setAttribute('aria-pressed', likeLiked ? 'true' : 'false');
+    likeBtn.setAttribute('aria-label', (likeLiked ? '축하해요 취소' : '축하해요') + ' ' + v + '명');
+    likeBtn.setAttribute('data-count', String(v));
+    if (likeCountEl) likeCountEl.textContent = String(v);
+  }
+
+  /* 서버 응답의 pageLikes로 맞춥니다. 숫자가 아니면(구버전) 버튼을 감춥니다. */
+  function likeApplyServer(n) {
+    if (typeof n !== 'number' || !isFinite(n)) {
+      /* 구버전 스크립트: 버튼만 감추고 자리(높이)는 그대로 둬 아래 폼이 움직이지 않게 합니다 */
+      if (likeWrap) likeWrap.classList.add('is-off');
+      return;
+    }
+    likeServer = Math.max(0, Math.round(n));
+    likeServerLiked = likeLiked;
+    likeCacheSet(likeServer);
+    if (likeWrap) likeWrap.classList.remove('is-off');
+    likePaint();
+  }
+
+  /* 대기 중인 delta를 한 묶음으로 보냅니다. 연타하면 하나로 합쳐 보냅니다. */
+  function likeFlush() {
+    if (likeSending || likePending === 0) return;
+    var batch = likePending;
+    var intent = likeLiked;
+    likePending = 0;
+    likeSending = true;
+    gbRequest(GB_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'like_page', delta: batch })
+    }).then(function (data) {
+      if (!data || !data.ok || typeof data.pageLikes !== 'number') {
+        throw new Error((data && data.error) || 'like');
+      }
+      likeServer = Math.max(0, Math.round(data.pageLikes));
+      likeServerLiked = intent;
+      likeCacheSet(likeServer);
+      likePaint();
+    }).catch(function () {
+      /* 실제로 저장에 실패했을 때만 서버에 저장된 상태로 되돌립니다 */
+      likePending = 0;
+      likeLiked = likeServerLiked;
+      likeStore(likeLiked);
+      likePaint();
+      toast('좋아요를 저장하지 못했어요. 잠시 후 다시 시도해 주세요');
+    }).then(function () {
+      likeSending = false;
+      if (likePending !== 0) likeFlush();
+    });
+  }
+
+  function likeToggle() {
+    if (!likeBtn) return;
+    /* 즉시 반응: 서버 응답(1.5~2초)을 기다리지 않고 바로 반영합니다 */
+    likeLiked = !likeLiked;
+    likeStore(likeLiked);
+    likePending += likeLiked ? 1 : -1;
+    likePaint();
+    if (likeLiked) {
+      if (likeHeart) {
+        likeHeart.classList.remove('pulse');
+        void likeHeart.offsetWidth;
+        likeHeart.classList.add('pulse');
+      }
+      toast('따뜻한 축하 감사합니다');
+    } else {
+      toast('축하를 잠시 내려놓았습니다');
+    }
+    likeFlush();
+  }
+
+  if (likeBtn) {
+    likeLiked = likeStored();
+    /* 서버 응답 전에도 자리가 비어 보이지 않게 마지막 값을 바로 그립니다 */
+    var cachedLikes = likeCacheGet();
+    if (cachedLikes !== null) likeServer = cachedLikes;
+    likePaint();
+    likeBtn.addEventListener('click', likeToggle);
+    if (likeHeart) {
+      likeHeart.addEventListener('animationend', function () {
+        likeHeart.classList.remove('pulse');
+      });
+    }
+  }
+
+  if (gbForm) gbLoad();
+
+  /* ── 스크롤 등장 효과 ── */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+
+<!-- 봉투 다시 보기 -->
+<button class="env-replay" id="envReplay" type="button" aria-label="초대 봉투 다시 보기">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 7.2h17v11.3h-17z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.8 7.6 12 13.4l8.2-5.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+  다시 보기
+</button>
+
+<script>
+/* 개인화 봉투 오프닝 동작 (?to=이름 / ?name=이름)
+   · 기존 배경음악 스크립트의 "첫 사용자 제스처" 처리와 자연스럽게 맞물립니다:
+     봉투를 누르는 pointerdown/touchstart 가 첫 제스처가 되어 BGM이 켜지고,
+     기존 BGM 토글 버튼 로직은 그대로 유지됩니다. */
+(function () {
+  'use strict';
+  var overlay = document.getElementById('envOverlay');
+  if (!overlay) return;
+  var html = document.documentElement;
+  var btn = document.getElementById('envOpen');
+  var inner = document.getElementById('envInner');
+  var nameEl = document.getElementById('envName');
+  var replay = document.getElementById('envReplay');
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var timers = [];
+  var busy = false;
+
+  function clearTimers() {
+    for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+    timers = [];
+  }
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function lock(on) { html.classList.toggle('env-lock', !!on); }
+
+  /* ── 받는 사람 이름 읽기 ── */
+  var raw = '';
+  try {
+    var q = new URLSearchParams(window.location.search);
+    raw = q.get('to') || q.get('name') || '';
+  } catch (e) {
+    var m = /[?&](?:to|name)=([^&#]*)/.exec(window.location.search);
+    if (m) { try { raw = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e2) {} }
+  }
+  var name = String(raw).replace(/[\u0000-\u001F\u007F-\u009F]/g, '').replace(/\s+/g, ' ').trim();
+  if (name.length > 20) name = name.slice(0, 20).trim();
+  if (name) {
+    nameEl.textContent = /[,，]$/.test(name) ? name : name + ',';
+    overlay.classList.remove('no-name');
+    if (name.length >= 14) overlay.classList.add('name-xlong');
+    else if (name.length >= 9) overlay.classList.add('name-long');
+    btn.setAttribute('aria-label', '초대 봉투 열기 · ' + name);
+    try { document.title = name + '님께 · 김민규 ♥ 조성은 결혼합니다'; } catch (e3) {}
+  } else {
+    nameEl.textContent = '초대합니다';
+    overlay.classList.add('no-name');
+  }
+
+  function resetEnvelope() {
+    clearTimers();
+    busy = false;
+    inner.classList.remove('open', 'flap-back');
+    overlay.classList.remove('opening', 'leaving', 'is-hidden');
+  }
+
+  function hideOverlay() {
+    overlay.classList.add('is-hidden');
+    overlay.classList.remove('leaving');
+    lock(false);
+    if (replay) replay.classList.add('show');
+    busy = false;
+  }
+
+  function openEnvelope() {
+    if (busy || overlay.classList.contains('is-hidden')) return;
+    busy = true;
+    overlay.classList.add('opening');
+    if (reduce) {
+      overlay.classList.add('leaving');
+      later(hideOverlay, 380);
+      return;
+    }
+    /* 1) 씰이 떨어지며 덮개가 열림 → 2) 안쪽 사진 카드가 올라옴 → 3) 본문으로 페이드 아웃 */
+    inner.classList.add('open');
+    later(function () { inner.classList.add('flap-back'); }, 420);
+    later(function () { overlay.classList.add('leaving'); }, 1950);
+    later(hideOverlay, 2820);
+  }
+
+  btn.addEventListener('click', openEnvelope);
+
+  if (replay) {
+    replay.addEventListener('click', function () {
+      lock(true);
+      resetEnvelope();
+      try { window.scrollTo(0, 0); } catch (e) {}
+      replay.classList.remove('show');
+      if (btn.focus) { try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); } }
+    });
+  }
+
+  lock(true);
+})();
+</script>
+</body>
+</html>
