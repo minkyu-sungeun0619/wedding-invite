@@ -1532,10 +1532,14 @@
   }
 
   /* ═══════════════════════════════════════════════
-     개인화 봉투 오프닝 (?to=이름)
-     · 표지 위에 전체 화면 오버레이로 먼저 나타나고,
-       봉투를 탭하면 씰이 떨어지며 덮개가 열리고 안쪽 사진 카드가
-       올라온 뒤, 부드럽게 페이드 아웃하며 청첩장 본문으로 이어집니다.
+     개인화 봉투 오프닝 (?to=이름) — 60fps 경량 버전
+     · 표지 위에 전체 화면 오버레이로 먼저 나타납니다.
+     · 봉투를 탭하면 리본 띠·매듭이 좌우로 풀려 사라지고,
+       봉투 카드가 살짝 내려가며, 오버레이가 크로스페이드로 걷히며
+       청첩장 본문 첫 화면이 자연스럽게 드러납니다. (총 ~0.75초)
+     · 움직임은 transform(translate3d·scale)과 opacity만 사용합니다.
+       3D transform(preserve-3d/rotateX), backdrop-filter, filter,
+       box-shadow 전환, 레이아웃(top/height) 전환은 쓰지 않습니다.
      · 기존 본문·스타일·스크립트는 건드리지 않습니다.
      ═══════════════════════════════════════════════ */
   html.env-lock, html.env-lock body { overflow: hidden !important; }
@@ -1557,10 +1561,11 @@
     user-select: none;
     opacity: 1;
     visibility: visible;
-    transition: opacity 0.85s ease, visibility 0s linear 0s;
+    will-change: opacity;
+    transition: opacity 0.3s ease, visibility 0s linear 0s;
   }
   .env-overlay::before {
-    /* 종이 미세 결 */
+    /* 종이 미세 결 (정적) */
     content: '';
     position: absolute;
     inset: 0;
@@ -1569,19 +1574,24 @@
     opacity: 0.55;
   }
   .env-overlay::after {
-    /* 은은한 비네트 */
+    /* 은은한 비네트 (정적) */
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
     background: radial-gradient(92% 72% at 50% 44%, transparent 52%, rgba(120, 86, 62, 0.13) 100%);
   }
-  .env-overlay.leaving { opacity: 0; pointer-events: none; }
+  /* 여는 동안: 오버레이 전체가 크로스페이드 아웃 (리본 뒤에 시작) */
+  .env-overlay.opening {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, visibility 0s linear 0s;
+  }
   .env-overlay.is-hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.85s ease, visibility 0s linear 0.85s;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
   }
 
   .env-stage {
@@ -1591,6 +1601,16 @@
     flex-direction: column;
     align-items: center;
     margin-top: -5vh;
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+    will-change: transform, opacity;
+  }
+  /* 봉투 카드 전체가 살짝 커지며 아래로 내려가 사라짐 */
+  .env-overlay.opening .env-stage {
+    transform: translate3d(0, 40px, 0) scale(1.04);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+                opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
   }
 
   /* ── 봉투 버튼 ── */
@@ -1606,7 +1626,6 @@
     font: inherit;
     color: inherit;
     cursor: pointer;
-    perspective: 1100px;
     -webkit-tap-highlight-color: transparent;
     outline: none;
   }
@@ -1618,11 +1637,10 @@
     position: absolute;
     inset: 0;
     display: block;
-    transform-style: preserve-3d;
     border-radius: 8px;
   }
 
-  /* 봉투 뒤판 = 안쪽 (아이보리 톤 종이 + 위쪽 그늘) */
+  /* 봉투 뒤판 (아이보리 톤 종이 + 위쪽 그늘, 정적) */
   .env-back {
     position: absolute;
     inset: 0;
@@ -1633,61 +1651,11 @@
       linear-gradient(180deg, rgba(120, 88, 58, 0.22) 0%, rgba(120, 88, 58, 0.06) 14%, transparent 30%),
       linear-gradient(168deg, #EFE4D3 0%, #E9DBC7 52%, #E1D0B8 100%);
     box-shadow:
-      0 26px 48px -22px rgba(66, 40, 28, 0.45),
-      0 8px 18px -10px rgba(66, 40, 28, 0.28);
+      0 22px 40px -24px rgba(66, 40, 28, 0.42),
+      0 6px 14px -10px rgba(66, 40, 28, 0.24);
   }
 
-  /* 꽂혀 있는 사진 카드 */
-  .env-card {
-    position: absolute;
-    left: 50%;
-    bottom: 3%;
-    width: 68%;
-    height: 92%;
-    margin-left: -34%;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    padding: 2.2% 2.2% 0;
-    background: #FFFDF9;
-    border-radius: 3px;
-    box-shadow: 0 10px 22px -12px rgba(60, 38, 26, 0.45);
-    transform: translateY(0) rotate(0deg);
-    transition: transform 1.05s cubic-bezier(0.16, 0.84, 0.3, 1) 0s;
-    will-change: transform;
-  }
-  .env-card-mat {
-    display: block;
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: hidden;
-    border-radius: 1px;
-  }
-  .env-card-mat img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 30%;
-  }
-  .env-card-cap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 22px;
-    flex: 0 0 22px;
-    font-family: var(--serif-en);
-    font-size: 8px;
-    letter-spacing: 0.28em;
-    color: #9C896B;
-    white-space: nowrap;
-  }
-  .env-inner.open .env-card {
-    transform: translateY(-110%) rotate(-1.4deg);
-    transition-delay: 0.48s;
-  }
-
-  /* 봉투 앞판 (V자로 열린 주머니) */
+  /* 봉투 앞판 (V자형 주머니, 정적) */
   .env-front {
     position: absolute;
     inset: 0;
@@ -1707,7 +1675,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    box-shadow: inset 0 0 0 1px rgba(156, 137, 107, 0.30), inset 0 -18px 24px -18px rgba(120, 84, 52, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(156, 137, 107, 0.30), inset 0 -18px 24px -18px rgba(120, 84, 52, 0.16);
   }
   .env-front-inner {
     position: absolute;
@@ -1763,34 +1731,7 @@
   .env-overlay.name-long .env-name { font-size: 25px; }
   .env-overlay.name-xlong .env-name { font-size: 20px; }
 
-  /* 작은 스탬프 */
-  .env-stamp {
-    position: absolute;
-    right: 4.5%;
-    bottom: 5.5%;
-    z-index: 4;
-    width: 32px;
-    height: 38px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1px;
-    border: 1px solid rgba(156, 137, 107, 0.5);
-    outline: 1px solid rgba(156, 137, 107, 0.22);
-    outline-offset: 2px;
-    background: linear-gradient(160deg, #FDF9F2, #F4EADC);
-    color: #9C896B;
-    font-family: var(--serif-en);
-    font-size: 6.5px;
-    letter-spacing: 0.12em;
-    line-height: 1;
-    transform: rotate(2.5deg);
-    pointer-events: none;
-  }
-  .env-stamp b { font-weight: 400; font-size: 12px; font-family: Georgia, serif; color: #B06A62; line-height: 1; }
-
-  /* 봉투 덮개 (삼각형) */
+  /* 봉투 덮개 (삼각형, 정적 — 회전·필터 없음) */
   .env-flap {
     position: absolute;
     top: 0;
@@ -1806,11 +1747,7 @@
     background-size: 180px 180px, 100% 100%;
     -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
-    transform-origin: 50% 0%;
-    transform: rotateX(0deg);
-    transition: transform 0.95s cubic-bezier(0.62, 0, 0.24, 1);
-    filter: drop-shadow(0 2px 2px rgba(92, 62, 40, 0.22));
-    will-change: transform;
+    pointer-events: none;
   }
   .env-flap::after {
     /* 덮개 가장자리 실선 */
@@ -1821,21 +1758,16 @@
     background-size: 100% 100%;
     pointer-events: none;
   }
-  .env-inner.open .env-flap { transform: rotateX(-179deg); }
-  .env-inner.flap-back .env-flap { z-index: 0; }
 
-  /* 실크 리본 (씰 대신: 가로 새틴 띠 + 가운데 리본 매듭, 탭하면 풀림) */
+  /* 실크 리본 (가로 띠 좌우 두 조각 + 가운데 매듭): 탭하면 좌우로 풀려 사라짐 */
   .env-ribbon {
     position: absolute;
     inset: 0;
     z-index: 6;
     pointer-events: none;
-    transition: opacity 0.42s ease 0.14s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .env-ribbon-band {
     position: absolute;
-    left: -1px;
-    right: -1px;
     top: 50%;
     height: 14px;
     margin-top: -7px;
@@ -1845,12 +1777,20 @@
       rgba(182, 152, 124, 0.98) 54%,
       rgba(202, 175, 148, 0.96) 82%,
       rgba(164, 134, 106, 0.94) 100%);
-    box-shadow:
-      0 2px 6px rgba(80, 56, 36, 0.18),
-      0 -1px 2px rgba(255, 252, 246, 0.5) inset,
-      0 -1px 3px rgba(80, 56, 36, 0.14) inset;
-    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.38s ease 0.12s;
+    box-shadow: 0 2px 5px rgba(80, 56, 36, 0.16);
+    will-change: transform, opacity;
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
   }
+  .env-ribbon-band.l { left: -1px; width: calc(50% + 1px); }
+  .env-ribbon-band.r { left: 50%; right: -1px; }
+  .env-inner.open .env-ribbon-band {
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease-out 0.04s;
+  }
+  .env-inner.open .env-ribbon-band.l { transform: translate3d(-72%, 0, 0) scale(0.94); }
+  .env-inner.open .env-ribbon-band.r { transform: translate3d(72%, 0, 0) scale(0.94); }
+
   .env-ribbon-bow {
     position: absolute;
     left: 50%;
@@ -1858,20 +1798,15 @@
     width: 112px;
     height: 68px;
     margin: -26px 0 0 -56px;
-    filter: drop-shadow(0 4px 6px rgba(76, 52, 32, 0.22));
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease 0.08s;
+    will-change: transform, opacity;
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
   }
   .env-ribbon-bow svg { display: block; width: 100%; height: 100%; }
-  .env-inner.open .env-ribbon-band {
-    transform: scaleX(1.08);
-    opacity: 0;
-  }
   .env-inner.open .env-ribbon-bow {
-    transform: scale(1.18) translateY(10px);
+    transform: translate3d(0, -16px, 0) scale(0.55);
     opacity: 0;
-  }
-  .env-inner.open .env-ribbon {
-    opacity: 0;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease-out 0.04s;
   }
 
   /* 안내 문구 */
@@ -1884,7 +1819,7 @@
     font-size: 12.5px;
     letter-spacing: 0.06em;
     color: #7F6C4E;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.2s ease;
   }
   .env-hint::before {
     content: '';
@@ -1892,15 +1827,17 @@
     height: 6px;
     border-radius: 50%;
     background: #B06A62;
-    box-shadow: 0 0 0 0 rgba(176, 106, 98, 0.5);
-    animation: envPulse 2.2s ease-out infinite;
+    box-shadow: 0 0 0 3px rgba(176, 106, 98, 0.16);
+    will-change: transform, opacity;
+    animation: envPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
   @keyframes envPulse {
-    0%   { box-shadow: 0 0 0 0 rgba(176, 106, 98, 0.5); }
-    70%  { box-shadow: 0 0 0 8px rgba(176, 106, 98, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(176, 106, 98, 0); }
+    0%   { transform: scale(1); opacity: 1; }
+    70%  { transform: scale(2.4); opacity: 0; }
+    100% { transform: scale(2.4); opacity: 0; }
   }
-  .env-overlay.opening .env-hint { opacity: 0; }
+  .env-overlay.opening .env-hint,
+  .env-overlay.opening .env-foot { opacity: 0; }
 
   .env-foot {
     position: absolute;
@@ -1915,6 +1852,7 @@
     letter-spacing: 0.24em;
     color: #9C896B;
     pointer-events: none;
+    transition: opacity 0.2s ease;
   }
 
   /* 다시 보기 버튼 (첫 오픈 이후에만 보임) */
@@ -1929,32 +1867,33 @@
     padding: 8px 12px 8px 10px;
     border: 1px solid var(--line-gold);
     border-radius: 999px;
-    background: rgba(253, 252, 249, 0.92);
+    background: rgba(253, 252, 249, 0.97);
     color: var(--gold-ink);
     font-family: var(--sans);
     font-size: 11px;
     letter-spacing: 0.04em;
     line-height: 1;
     cursor: pointer;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    box-shadow: 0 6px 18px rgba(26, 22, 16, 0.08);
+    box-shadow: 0 4px 12px rgba(26, 22, 16, 0.07);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(6px);
+    transform: translate3d(0, 6px, 0);
     transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
   }
   .env-replay svg { width: 13px; height: 13px; display: block; }
   .env-replay.show {
     opacity: 1;
     visibility: visible;
-    transform: none;
+    transform: translate3d(0, 0, 0);
     transition: opacity 0.4s ease 0.25s, transform 0.4s ease 0.25s, visibility 0s linear 0.25s;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .env-overlay, .env-overlay.is-hidden { transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
-    .env-card, .env-flap, .env-seal, .env-hint::before { transition: none !important; animation: none !important; }
+    .env-overlay { transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
+    .env-overlay.opening { transition: opacity 0.25s ease, visibility 0s linear 0s; }
+    .env-overlay.is-hidden { transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
+    .env-stage, .env-ribbon-band, .env-ribbon-bow { transition: none !important; }
+    .env-hint::before { animation: none !important; }
   }
 </style>
 </head>
@@ -1966,10 +1905,6 @@
     <button class="env-btn" id="envOpen" type="button" aria-label="초대 봉투 열기">
       <span class="env-inner" id="envInner" aria-hidden="true">
         <span class="env-back"></span>
-        <span class="env-card" id="envCard">
-          <span class="env-card-mat"><img draggable="false" src="hero.jpg" alt="" decoding="async"></span>
-          <span class="env-card-cap">MINKYU &amp; SUNGEUN</span>
-        </span>
         <span class="env-front">
           <span class="env-front-inner">
             <span class="env-to">TO</span>
@@ -1979,7 +1914,8 @@
         </span>
         <span class="env-flap"></span>
         <span class="env-ribbon" aria-hidden="true">
-          <span class="env-ribbon-band"></span>
+          <span class="env-ribbon-band l"></span>
+          <span class="env-ribbon-band r"></span>
           <span class="env-ribbon-bow">
             <svg viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -3407,7 +3343,8 @@
 /* 개인화 봉투 오프닝 동작 (?to=이름 / ?name=이름)
    · 기존 배경음악 스크립트의 "첫 사용자 제스처" 처리와 자연스럽게 맞물립니다:
      봉투를 누르는 pointerdown/touchstart 가 첫 제스처가 되어 BGM이 켜지고,
-     기존 BGM 토글 버튼 로직은 그대로 유지됩니다. */
+     기존 BGM 토글 버튼 로직은 그대로 유지됩니다.
+   · 여는 모션(약 0.75초): 리본 풀림(0~0.3s) → 봉투 카드 하강(0.12~0.62s) → 오버레이 크로스페이드(0.3~0.75s) */
 (function () {
   'use strict';
   var overlay = document.getElementById('envOverlay');
@@ -3427,6 +3364,10 @@
   }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function lock(on) { html.classList.toggle('env-lock', !!on); }
+  function raf(fn) {
+    if (window.requestAnimationFrame) window.requestAnimationFrame(function () { window.requestAnimationFrame(fn); });
+    else setTimeout(fn, 16);
+  }
 
   /* ── 받는 사람 이름 읽기 ── */
   var raw = '';
@@ -3435,9 +3376,17 @@
     raw = q.get('to') || q.get('name') || '';
   } catch (e) {
     var m = /[?&](?:to|name)=([^&#]*)/.exec(window.location.search);
-    if (m) { try { raw = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e2) {} }
+    if (m) { try { raw = decodeURIComponent(m[1].replace(/[+]/g, ' ')); } catch (e2) {} }
   }
-  var name = String(raw).replace(/[\u0000-\u001F\u007F-\u009F]/g, '').replace(/\s+/g, ' ').trim();
+  var clean = '';
+  var rawStr = String(raw);
+  for (var ci = 0; ci < rawStr.length; ci++) {
+    var cc = rawStr.charCodeAt(ci);
+    if (cc === 9 || cc === 10 || cc === 13) { clean += ' '; continue; }
+    if (cc < 32 || cc === 127 || (cc >= 128 && cc <= 159)) continue;
+    clean += rawStr.charAt(ci);
+  }
+  var name = clean.replace(/ +/g, ' ').trim();
   if (name.length > 20) name = name.slice(0, 20).trim();
   if (name) {
     nameEl.textContent = /[,，]$/.test(name) ? name : name + ',';
@@ -3454,13 +3403,13 @@
   function resetEnvelope() {
     clearTimers();
     busy = false;
-    inner.classList.remove('open', 'flap-back');
-    overlay.classList.remove('opening', 'leaving', 'is-hidden');
+    inner.classList.remove('open');
+    overlay.classList.remove('opening', 'is-hidden');
   }
 
   function hideOverlay() {
     overlay.classList.add('is-hidden');
-    overlay.classList.remove('leaving');
+    overlay.classList.remove('opening');
     lock(false);
     if (replay) replay.classList.add('show');
     busy = false;
@@ -3470,16 +3419,8 @@
     if (busy || overlay.classList.contains('is-hidden')) return;
     busy = true;
     overlay.classList.add('opening');
-    if (reduce) {
-      overlay.classList.add('leaving');
-      later(hideOverlay, 380);
-      return;
-    }
-    /* 1) 씰이 떨어지며 덮개가 열림 → 2) 안쪽 사진 카드가 올라옴 → 3) 본문으로 페이드 아웃 */
-    inner.classList.add('open');
-    later(function () { inner.classList.add('flap-back'); }, 420);
-    later(function () { overlay.classList.add('leaving'); }, 1950);
-    later(hideOverlay, 2820);
+    raf(function () { inner.classList.add('open'); });
+    later(hideOverlay, reduce ? 280 : 760);
   }
 
   btn.addEventListener('click', openEnvelope);
