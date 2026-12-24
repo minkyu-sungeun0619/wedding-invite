@@ -425,7 +425,7 @@
   function shareKakao(name) {
     var base = normBase(baseInput.value) || INVITE_BASE;
     var targetUrl = name ? buildUrl(base, name) : base;
-    sendKakao(targetUrl, name ? 'To. ' + name + ' · ' + SHARE_TITLE : SHARE_TITLE);
+    sendKakao(targetUrl, name ? 'To. ' + name + ' | ' + SHARE_TITLE : SHARE_TITLE);
   }
 
   /* ── 복사 ── */
