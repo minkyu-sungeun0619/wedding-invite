@@ -1705,6 +1705,18 @@
     overflow-wrap: anywhere;
     word-break: keep-all;
   }
+  /* 'To.' 는 작고 얇은 세리프 이탤릭으로, 받는 이름은 본문 명조 그대로 */
+  .env-to {
+    display: inline-block;
+    margin-right: 0.3em;
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.86em;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: #7C6F61;
+  }
   .env-overlay.name-long .env-name { font-size: 20px; }
   .env-overlay.name-xlong .env-name { font-size: 17px; }
 
@@ -1836,7 +1848,7 @@
   <button class="env-card" id="envOpen" type="button" aria-label="초대장 열기">
     <span class="env-card-frame" id="envCard">
       <span class="env-eyebrow">YOU ARE INVITED</span>
-      <span class="env-name" id="envName">소중한 분께</span>
+      <span class="env-name" id="envName"><span class="env-to">To.</span>소중한 분</span>
       <span class="env-greeting">저희의 새로운 시작에 초대합니다.</span>
       <span class="env-divider" aria-hidden="true"></span>
       <span class="env-date">2027. 06. 19 SAT · 17:40</span>
@@ -3273,16 +3285,24 @@
   }
   var name = clean.replace(/ +/g, ' ').trim();
   if (name.length > 20) name = name.slice(0, 20).trim();
+  function renderName(who) {
+    nameEl.textContent = '';
+    var to = document.createElement('span');
+    to.className = 'env-to';
+    to.textContent = 'To.';
+    nameEl.appendChild(to);
+    nameEl.appendChild(document.createTextNode(who));
+  }
   if (name) {
-    var label = name + ' 님께';
-    nameEl.textContent = label;
+    var label = 'To. ' + name;
+    renderName(name);
     overlay.classList.remove('no-name');
     if (name.length >= 14) overlay.classList.add('name-xlong');
     else if (name.length >= 9) overlay.classList.add('name-long');
     btn.setAttribute('aria-label', '초대장 열기 · ' + label);
     try { document.title = label + ' · 김민규 ♥ 조성은 결혼합니다'; } catch (e3) {}
   } else {
-    nameEl.textContent = '소중한 분께';
+    renderName('소중한 분');
     overlay.classList.add('no-name');
   }
 
