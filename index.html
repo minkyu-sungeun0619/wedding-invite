@@ -66,7 +66,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Great+Vibes&family=Noto+Serif+KR:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
 
 <style>
   :root {
@@ -1532,14 +1531,13 @@
   }
 
   /* ═══════════════════════════════════════════════
-     개인화 봉투 오프닝 (?to=이름) — 60fps 경량 버전
-     · 표지 위에 전체 화면 오버레이로 먼저 나타납니다.
-     · 봉투를 탭하면 리본 띠·매듭이 좌우로 풀려 사라지고,
-       봉투 카드가 살짝 내려가며, 오버레이가 크로스페이드로 걷히며
-       청첩장 본문 첫 화면이 자연스럽게 드러납니다. (총 ~0.75초)
-     · 움직임은 transform(translate3d·scale)과 opacity만 사용합니다.
-       3D transform(preserve-3d/rotateX), backdrop-filter, filter,
-       box-shadow 전환, 레이아웃(top/height) 전환은 쓰지 않습니다.
+     트레싱지 초대장 오프닝 (?to=이름) — 60fps 경량 버전
+     · 웨딩 대표 사진(hero.jpg)을 전체 화면에 cover로 깔고 웜 톤 딤을 올린 위에
+       반투명 트레싱지 초대 카드를 중앙보다 살짝 아래에 놓습니다.
+     · 카드(또는 '초대장 열기')를 탭하면 카드가 살짝 위로 뜨며 투명해지고,
+       오버레이가 크로스페이드로 걷히며 청첩장 본문이 드러납니다. (총 ~0.7초)
+     · 움직임은 transform(translate3d)과 opacity만 사용합니다.
+       backdrop-filter, filter, box-shadow 전환, 레이아웃(top/height) 전환은 쓰지 않습니다.
      · 기존 본문·스타일·스크립트는 건드리지 않습니다.
      ═══════════════════════════════════════════════ */
   html.env-lock, html.env-lock body { overflow: hidden !important; }
@@ -1551,9 +1549,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
-    background: radial-gradient(120% 82% at 50% 40%, #FCF8F2 0%, #F5EEE3 46%, #EADFD1 100%);
+    justify-content: flex-start;
+    padding: 34.5vh 20px calc(64px + env(safe-area-inset-bottom));
+    background: #231D18;
     overflow: hidden;
     touch-action: none;
     overscroll-behavior: contain;
@@ -1562,30 +1560,13 @@
     opacity: 1;
     visibility: visible;
     will-change: opacity;
-    transition: opacity 0.3s ease, visibility 0s linear 0s;
+    transition: opacity 0.35s ease, visibility 0s linear 0s;
   }
-  .env-overlay::before {
-    /* 종이 미세 결 (정적) */
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .32  0 0 0 0 .24  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: 0.55;
-  }
-  .env-overlay::after {
-    /* 은은한 비네트 (정적) */
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(92% 72% at 50% 44%, transparent 52%, rgba(120, 86, 62, 0.13) 100%);
-  }
-  /* 여는 동안: 오버레이 전체가 크로스페이드 아웃 (리본 뒤에 시작) */
+  /* 여는 동안: 오버레이 전체가 크로스페이드 아웃 */
   .env-overlay.opening {
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, visibility 0s linear 0s;
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s, visibility 0s linear 0s;
   }
   .env-overlay.is-hidden {
     opacity: 0;
@@ -1594,266 +1575,184 @@
     transition: opacity 0.3s ease, visibility 0s linear 0.3s;
   }
 
-  .env-stage {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: -5vh;
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
-    will-change: transform, opacity;
+  /* ── 배경 사진 + 웜 톤 딤 ── */
+  .env-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: #2A231D;
+    pointer-events: none;
   }
-  /* 봉투 카드 전체가 살짝 커지며 아래로 내려가 사라짐 */
-  .env-overlay.opening .env-stage {
-    transform: translate3d(0, 40px, 0) scale(1.04);
-    opacity: 0;
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
-                opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+  .env-bg-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+  .env-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 24, 20, 0.28);
+    pointer-events: none;
   }
 
-  /* ── 봉투 버튼 ── */
-  .env-btn {
-    display: block;
+  /* ── 반투명 트레싱지 초대 카드 (카드 전체가 버튼) ── */
+  .env-card {
     position: relative;
-    width: min(84vw, 336px);
-    aspect-ratio: 336 / 240;
+    z-index: 1;
+    display: block;
+    width: min(82vw, 328px);
     margin: 0;
     padding: 0;
-    border: 0;
-    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 2px;
+    background: rgba(252, 249, 244, 0.84);
+    box-shadow: 0 26px 56px -30px rgba(18, 14, 11, 0.55);
     font: inherit;
     color: inherit;
+    text-align: center;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     outline: none;
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    will-change: transform, opacity;
   }
-  .env-btn:focus-visible .env-inner {
-    box-shadow: 0 0 0 2px rgba(156, 137, 107, 0.55);
-    border-radius: 8px;
-  }
-  .env-inner {
-    position: absolute;
-    inset: 0;
-    display: block;
-    border-radius: 8px;
-  }
-
-  /* 봉투 뒤판 (아이보리 톤 종이 + 위쪽 그늘, 정적) */
-  .env-back {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    display: block;
-    border-radius: 7px;
-    background:
-      linear-gradient(180deg, rgba(120, 88, 58, 0.22) 0%, rgba(120, 88, 58, 0.06) 14%, transparent 30%),
-      linear-gradient(168deg, #EFE4D3 0%, #E9DBC7 52%, #E1D0B8 100%);
-    box-shadow:
-      0 22px 40px -24px rgba(66, 40, 28, 0.42),
-      0 6px 14px -10px rgba(66, 40, 28, 0.24);
-  }
-
-  /* 봉투 앞판 (V자형 주머니, 정적) */
-  .env-front {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    display: block;
-    border-radius: 7px;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 336 240' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L168 105.6 L336 0' fill='none' stroke='%23FFFFFF' stroke-opacity='.7' stroke-width='1.4' transform='translate(0 1.4)'/%3E%3Cpath d='M0 0 L168 105.6 L336 0' fill='none' stroke='%239C896B' stroke-opacity='.5' stroke-width='1'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .32  0 0 0 0 .24  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
-      linear-gradient(168deg, #FCF8F1 0%, #F7EFE3 55%, #F1E6D5 100%);
-    background-size: 100% 100%, 180px 180px, 100% 100%;
-    -webkit-clip-path: polygon(0 0, 50% 44%, 100% 0, 100% 100%, 0 100%);
-    clip-path: polygon(0 0, 50% 44%, 100% 0, 100% 100%, 0 100%);
-  }
-  .env-front::after {
+  .env-card::before {
+    /* 미세한 종이 결 (정적) */
     content: '';
     position: absolute;
     inset: 0;
+    border-radius: 2px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .32  0 0 0 0 .24  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.55;
     pointer-events: none;
-    box-shadow: inset 0 0 0 1px rgba(156, 137, 107, 0.30), inset 0 -18px 24px -18px rgba(120, 84, 52, 0.16);
   }
-  .env-front-inner {
-    position: absolute;
-    left: 9%;
-    right: 9%;
-    top: 63%;
-    bottom: 4%;
-    z-index: 4;
+  .env-card:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.9);
+    outline-offset: 4px;
+  }
+  .env-overlay.opening .env-card {
+    transform: translate3d(0, -18px, 0);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 얇은 이중선 프레임 + 넉넉한 여백 */
+  .env-card-frame {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    pointer-events: none;
+    margin: 8px;
+    padding: 36px 22px 30px;
+    border: 1px solid rgba(43, 37, 32, 0.13);
   }
-  .env-to {
+
+  .env-eyebrow {
+    display: block;
     font-family: var(--serif-en);
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 500;
-    letter-spacing: 0.42em;
-    margin-right: -0.42em;
-    line-height: 1;
-    color: var(--gold-ink);
-    opacity: 0.82;
-    margin-bottom: 4px;
+    letter-spacing: 0.24em;
+    margin-right: -0.24em;
+    line-height: 1.2;
+    color: #7C6F61;
   }
   .env-name {
-    font-family: 'Nanum Pen Script', var(--serif-ko);
-    font-weight: 400;
-    font-size: 31px;
-    line-height: 1.0;
-    color: #3B3029;
+    display: block;
+    margin-top: 20px;
     max-width: 100%;
+    font-family: var(--serif-ko);
+    font-weight: 400;
+    font-size: 23px;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+    color: #2B2520;
     overflow-wrap: anywhere;
     word-break: keep-all;
   }
-  .env-script {
-    font-family: var(--script);
-    font-size: 20px;
-    line-height: 1.12;
-    color: #A16A63;
-    margin-top: 1px;
-  }
-  .env-overlay.no-name .env-to { display: none; }
-  .env-overlay.no-name .env-name {
+  .env-overlay.name-long .env-name { font-size: 20px; }
+  .env-overlay.name-xlong .env-name { font-size: 17px; }
+
+  .env-greeting {
+    display: block;
+    margin-top: 12px;
     font-family: var(--serif-ko);
     font-weight: 400;
-    font-size: 22px;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    line-height: 1.6;
+    color: #5E544C;
+  }
+  .env-divider {
+    display: block;
+    width: 26px;
+    height: 1px;
+    margin: 22px auto 20px;
+    background: rgba(43, 37, 32, 0.22);
+  }
+  .env-date {
+    display: block;
+    font-family: var(--serif-en);
+    font-size: 14px;
+    font-weight: 500;
     letter-spacing: 0.14em;
     margin-right: -0.14em;
     line-height: 1.3;
+    color: #3D352E;
   }
-  .env-overlay.name-long .env-name { font-size: 25px; }
-  .env-overlay.name-xlong .env-name { font-size: 20px; }
-
-  /* 봉투 덮개 (삼각형, 정적 — 회전·필터 없음) */
-  .env-flap {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 54%;
-    z-index: 5;
+  .env-venue {
     display: block;
-    border-radius: 7px 7px 0 0;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .32  0 0 0 0 .24  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
-      linear-gradient(178deg, #FAF4EA 0%, #F4EBDD 55%, #ECDFCC 100%);
-    background-size: 180px 180px, 100% 100%;
-    -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    pointer-events: none;
+    margin-top: 6px;
+    font-family: var(--serif-ko);
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    color: #5E544C;
   }
-  .env-flap::after {
-    /* 덮개 가장자리 실선 */
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 336 130' preserveAspectRatio='none'%3E%3Cpath d='M1 1 L168 128.5 L335 1' fill='none' stroke='%239C896B' stroke-opacity='.42' stroke-width='1.2'/%3E%3Cpath d='M1 3 L168 130 L335 3' fill='none' stroke='%23FFFFFF' stroke-opacity='.75' stroke-width='1.2'/%3E%3C/svg%3E");
-    background-size: 100% 100%;
-    pointer-events: none;
-  }
-
-  /* 실크 리본 (가로 띠 좌우 두 조각 + 가운데 매듭): 탭하면 좌우로 풀려 사라짐 */
-  .env-ribbon {
-    position: absolute;
-    inset: 0;
-    z-index: 6;
-    pointer-events: none;
-  }
-  .env-ribbon-band {
-    position: absolute;
-    top: 50%;
-    height: 14px;
-    margin-top: -7px;
-    background: linear-gradient(180deg,
-      rgba(220, 198, 174, 0.92) 0%,
-      rgba(205, 179, 152, 0.96) 28%,
-      rgba(182, 152, 124, 0.98) 54%,
-      rgba(202, 175, 148, 0.96) 82%,
-      rgba(164, 134, 106, 0.94) 100%);
-    box-shadow: 0 2px 5px rgba(80, 56, 36, 0.16);
-    will-change: transform, opacity;
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
-  }
-  .env-ribbon-band.l { left: -1px; width: calc(50% + 1px); }
-  .env-ribbon-band.r { left: 50%; right: -1px; }
-  .env-inner.open .env-ribbon-band {
-    opacity: 0;
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease-out 0.04s;
-  }
-  .env-inner.open .env-ribbon-band.l { transform: translate3d(-72%, 0, 0) scale(0.94); }
-  .env-inner.open .env-ribbon-band.r { transform: translate3d(72%, 0, 0) scale(0.94); }
-
-  .env-ribbon-bow {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 112px;
-    height: 68px;
-    margin: -26px 0 0 -56px;
-    will-change: transform, opacity;
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
-  }
-  .env-ribbon-bow svg { display: block; width: 100%; height: 100%; }
-  .env-inner.open .env-ribbon-bow {
-    transform: translate3d(0, -16px, 0) scale(0.55);
-    opacity: 0;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease-out 0.04s;
-  }
-
-  /* 안내 문구 */
-  .env-hint {
-    margin: 42px 0 0;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-family: var(--sans);
+  .env-cta {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 12px 22px 11px 24px;
+    border: 1px solid rgba(43, 37, 32, 0.45);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.16);
+    font-family: var(--serif-ko);
     font-size: 12.5px;
-    letter-spacing: 0.06em;
-    color: #7F6C4E;
-    transition: opacity 0.2s ease;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    line-height: 1;
+    color: #2B2520;
   }
-  .env-hint::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #B06A62;
-    box-shadow: 0 0 0 3px rgba(176, 106, 98, 0.16);
-    will-change: transform, opacity;
-    animation: envPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  }
-  @keyframes envPulse {
-    0%   { transform: scale(1); opacity: 1; }
-    70%  { transform: scale(2.4); opacity: 0; }
-    100% { transform: scale(2.4); opacity: 0; }
-  }
-  .env-overlay.opening .env-hint,
-  .env-overlay.opening .env-foot { opacity: 0; }
+  .env-card:active .env-cta { background: rgba(43, 37, 32, 0.07); }
 
+  /* 하단 이름 (사진 위) */
   .env-foot {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: calc(22px + env(safe-area-inset-bottom));
+    bottom: calc(24px + env(safe-area-inset-bottom));
     z-index: 1;
     margin: 0;
     text-align: center;
-    font-family: var(--serif-en);
+    font-family: var(--serif-ko);
     font-size: 11px;
+    font-weight: 400;
     letter-spacing: 0.24em;
-    color: #9C896B;
+    margin-right: -0.24em;
+    color: rgba(255, 252, 247, 0.86);
+    text-shadow: 0 1px 8px rgba(20, 16, 12, 0.35);
     pointer-events: none;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.3s ease;
   }
+  .env-overlay.opening .env-foot { opacity: 0; }
 
   /* 다시 보기 버튼 (첫 오픈 이후에만 보임) */
   .env-replay {
@@ -1892,72 +1791,31 @@
     .env-overlay { transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
     .env-overlay.opening { transition: opacity 0.25s ease, visibility 0s linear 0s; }
     .env-overlay.is-hidden { transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
-    .env-stage, .env-ribbon-band, .env-ribbon-bow { transition: none !important; }
-    .env-hint::before { animation: none !important; }
+    .env-card, .env-overlay.opening .env-card { transition: none !important; }
+    .env-overlay.opening .env-card { transform: none; opacity: 0; }
+    .env-foot { transition: none !important; }
   }
 </style>
 </head>
 <body>
 
-<!-- 개인화 봉투 오프닝 (첫 화면) -->
-<div class="env-overlay" id="envOverlay" role="dialog" aria-modal="true" aria-label="결혼식 초대 봉투">
-  <div class="env-stage" id="envStage">
-    <button class="env-btn" id="envOpen" type="button" aria-label="초대 봉투 열기">
-      <span class="env-inner" id="envInner" aria-hidden="true">
-        <span class="env-back"></span>
-        <span class="env-front">
-          <span class="env-front-inner">
-            <span class="env-to">TO</span>
-            <span class="env-name" id="envName">초대합니다</span>
-            <span class="env-script" lang="en">you're invited</span>
-          </span>
-        </span>
-        <span class="env-flap"></span>
-        <span class="env-ribbon" aria-hidden="true">
-          <span class="env-ribbon-band l"></span>
-          <span class="env-ribbon-band r"></span>
-          <span class="env-ribbon-bow">
-            <svg viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="ribL" x1="12" y1="8" x2="58" y2="34" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#DFCBB5"/>
-                  <stop offset="55%" stop-color="#C7AD91"/>
-                  <stop offset="100%" stop-color="#AE9173"/>
-                </linearGradient>
-                <linearGradient id="ribR" x1="108" y1="8" x2="62" y2="34" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#E5D3BE"/>
-                  <stop offset="55%" stop-color="#CBB195"/>
-                  <stop offset="100%" stop-color="#AE9173"/>
-                </linearGradient>
-                <linearGradient id="ribT" x1="60" y1="28" x2="60" y2="70" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#B6997B"/>
-                  <stop offset="50%" stop-color="#CEB59A"/>
-                  <stop offset="100%" stop-color="#DECAB4"/>
-                </linearGradient>
-                <linearGradient id="ribK" x1="52" y1="18" x2="68" y2="34" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#E8D7C3"/>
-                  <stop offset="100%" stop-color="#B89B7D"/>
-                </linearGradient>
-              </defs>
-              <!-- 리본 꼬리 두 가닥 -->
-              <path d="M56 30 C49 44, 41 56, 33 67 L41 64 L44 70 C50 57, 56 44, 59 32 Z" fill="url(#ribT)"/>
-              <path d="M64 30 C71 44, 79 56, 87 67 L79 64 L76 70 C70 57, 64 44, 61 32 Z" fill="url(#ribT)"/>
-              <!-- 왼쪽 루프 -->
-              <path d="M57 25 C43 7, 16 6, 13 21 C11 33, 35 35, 57 28 Z" fill="url(#ribL)"/>
-              <path d="M54 25 C42 13, 22 14, 19 22 C23 26, 40 28, 54 26 Z" fill="#8C6E52" opacity="0.22"/>
-              <!-- 오른쪽 루프 -->
-              <path d="M63 25 C77 7, 104 6, 107 21 C109 33, 85 35, 63 28 Z" fill="url(#ribR)"/>
-              <path d="M66 25 C78 13, 98 14, 101 22 C97 26, 80 28, 66 26 Z" fill="#8C6E52" opacity="0.22"/>
-              <!-- 중앙 매듭 -->
-              <rect x="53" y="18" width="14" height="14" rx="5.5" fill="url(#ribK)"/>
-            </svg>
-          </span>
-        </span>
-      </span>
-    </button>
-    <p class="env-hint" id="envHint">봉투를 눌러 열어주세요</p>
+<!-- 트레싱지 초대장 오프닝 (첫 화면) -->
+<div class="env-overlay" id="envOverlay" role="dialog" aria-modal="true" aria-label="결혼식 초대장">
+  <div class="env-bg" aria-hidden="true">
+    <img class="env-bg-img" src="hero.jpg" alt="" draggable="false">
   </div>
-  <p class="env-foot">2027 . 06 . 19 &nbsp;·&nbsp; SATURDAY 5:40 PM</p>
+  <button class="env-card" id="envOpen" type="button" aria-label="초대장 열기">
+    <span class="env-card-frame" id="envCard">
+      <span class="env-eyebrow">YOU ARE INVITED</span>
+      <span class="env-name" id="envName">소중한 분께</span>
+      <span class="env-greeting">두 사람의 새로운 시작에 초대합니다.</span>
+      <span class="env-divider" aria-hidden="true"></span>
+      <span class="env-date">2027. 06. 19 SAT · 17:40</span>
+      <span class="env-venue">웨딩시그니처 2층 트리니티홀</span>
+      <span class="env-cta">초대장 열기</span>
+    </span>
+  </button>
+  <p class="env-foot">김민규 · 조성은</p>
 </div>
 <div class="wrap">
 
@@ -3333,25 +3191,24 @@
 })();
 </script>
 
-<!-- 봉투 다시 보기 -->
-<button class="env-replay" id="envReplay" type="button" aria-label="초대 봉투 다시 보기">
-  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 7.2h17v11.3h-17z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.8 7.6 12 13.4l8.2-5.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+<!-- 초대장 다시 보기 -->
+<button class="env-replay" id="envReplay" type="button" aria-label="초대장 다시 보기">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="3.5" width="15" height="17" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 9h8M8 12.5h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
   다시 보기
 </button>
 
 <script>
-/* 개인화 봉투 오프닝 동작 (?to=이름 / ?name=이름)
+/* 트레싱지 초대장 오프닝 동작 (?to=이름 / ?name=이름)
    · 기존 배경음악 스크립트의 "첫 사용자 제스처" 처리와 자연스럽게 맞물립니다:
-     봉투를 누르는 pointerdown/touchstart 가 첫 제스처가 되어 BGM이 켜지고,
+     카드를 누르는 pointerdown/touchstart 가 첫 제스처가 되어 BGM이 켜지고,
      기존 BGM 토글 버튼 로직은 그대로 유지됩니다.
-   · 여는 모션(약 0.75초): 리본 풀림(0~0.3s) → 봉투 카드 하강(0.12~0.62s) → 오버레이 크로스페이드(0.3~0.75s) */
+   · 여는 모션(약 0.7초): 카드 상승·투명화(0~0.5s) + 오버레이 크로스페이드(0.06~0.61s) → 숨김 */
 (function () {
   'use strict';
   var overlay = document.getElementById('envOverlay');
   if (!overlay) return;
   var html = document.documentElement;
   var btn = document.getElementById('envOpen');
-  var inner = document.getElementById('envInner');
   var nameEl = document.getElementById('envName');
   var replay = document.getElementById('envReplay');
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -3364,10 +3221,6 @@
   }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function lock(on) { html.classList.toggle('env-lock', !!on); }
-  function raf(fn) {
-    if (window.requestAnimationFrame) window.requestAnimationFrame(function () { window.requestAnimationFrame(fn); });
-    else setTimeout(fn, 16);
-  }
 
   /* ── 받는 사람 이름 읽기 ── */
   var raw = '';
@@ -3389,21 +3242,21 @@
   var name = clean.replace(/ +/g, ' ').trim();
   if (name.length > 20) name = name.slice(0, 20).trim();
   if (name) {
-    nameEl.textContent = /[,，]$/.test(name) ? name : name + ',';
+    var label = name + ' 님께';
+    nameEl.textContent = label;
     overlay.classList.remove('no-name');
     if (name.length >= 14) overlay.classList.add('name-xlong');
     else if (name.length >= 9) overlay.classList.add('name-long');
-    btn.setAttribute('aria-label', '초대 봉투 열기 · ' + name);
-    try { document.title = name + '님께 · 김민규 ♥ 조성은 결혼합니다'; } catch (e3) {}
+    btn.setAttribute('aria-label', '초대장 열기 · ' + label);
+    try { document.title = label + ' · 김민규 ♥ 조성은 결혼합니다'; } catch (e3) {}
   } else {
-    nameEl.textContent = '초대합니다';
+    nameEl.textContent = '소중한 분께';
     overlay.classList.add('no-name');
   }
 
-  function resetEnvelope() {
+  function resetOverlay() {
     clearTimers();
     busy = false;
-    inner.classList.remove('open');
     overlay.classList.remove('opening', 'is-hidden');
   }
 
@@ -3415,20 +3268,19 @@
     busy = false;
   }
 
-  function openEnvelope() {
+  function openInvite() {
     if (busy || overlay.classList.contains('is-hidden')) return;
     busy = true;
     overlay.classList.add('opening');
-    raf(function () { inner.classList.add('open'); });
-    later(hideOverlay, reduce ? 280 : 760);
+    later(hideOverlay, reduce ? 260 : 720);
   }
 
-  btn.addEventListener('click', openEnvelope);
+  btn.addEventListener('click', openInvite);
 
   if (replay) {
     replay.addEventListener('click', function () {
       lock(true);
-      resetEnvelope();
+      resetOverlay();
       try { window.scrollTo(0, 0); } catch (e) {}
       replay.classList.remove('show');
       if (btn.focus) { try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); } }
