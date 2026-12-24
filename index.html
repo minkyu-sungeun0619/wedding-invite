@@ -1534,8 +1534,9 @@
      트레싱지 초대장 오프닝 (?to=이름) — 60fps 경량 버전
      · 웨딩 대표 사진(hero.jpg)을 전체 화면에 cover로 깔고 웜 톤 딤을 올린 위에
        반투명 트레싱지 초대 카드를 중앙보다 살짝 아래에 놓습니다.
-     · 카드(또는 '초대장 열기')를 탭하면 카드가 살짝 위로 뜨며 투명해지고,
-       오버레이가 크로스페이드로 걷히며 청첩장 본문이 드러납니다. (총 ~0.7초)
+     · 카드(또는 '초대장 열기')를 탭하면 카드가 안쪽 깊이로 쏙 빨려 들어가듯 축소·소멸하고,
+       오버레이가 크로스페이드로 걷히며, 물러나 있던 청첩장 본문(.wrap)이 줌-인으로
+       앞으로 다가오며 드러납니다. (총 ~0.75초)
      · 움직임은 transform(translate3d)과 opacity만 사용합니다.
        backdrop-filter, filter, box-shadow 전환, 레이아웃(top/height) 전환은 쓰지 않습니다.
      · 기존 본문·스타일·스크립트는 건드리지 않습니다.
@@ -1566,13 +1567,28 @@
   .env-overlay.opening {
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s, visibility 0s linear 0s;
+    transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.08s, visibility 0s linear 0s;
   }
   .env-overlay.is-hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+
+  /* ── 본문(.wrap) 줌-인 리빌 ──
+     오버레이가 떠 있는 동안(html.env-lock)은 살짝 물러나(scale 0.965) 있고,
+     초대장이 빨려 들어가기 시작하면(open) scale 1로 부드럽게 앞으로 다가옵니다.
+     전환(0.7s) 종료 후 750ms에 JS가 transform·will-change를 해제합니다.
+     (해제하지 않으면 내부 position: fixed 요소의 기준이 .wrap으로 바뀔 수 있음) */
+  html.env-lock .wrap {
+    transform: translate3d(0, 0, 0) scale(0.965);
+    transform-origin: 50% 0;
+  }
+  .env-overlay.opening ~ .wrap {
+    transform: translate3d(0, 0, 0) scale(1);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
   }
 
   /* ── 배경 사진 + 웜 톤 딤 ── */
@@ -1635,11 +1651,12 @@
     outline: 2px solid rgba(255, 255, 255, 0.9);
     outline-offset: 4px;
   }
+  /* 카드가 위로 뜨는 대신 안쪽 깊이로 쏙 빨려 들어가듯 축소·소멸 */
   .env-overlay.opening .env-card {
-    transform: translate3d(0, -18px, 0);
+    transform: translate3d(0, -8px, 0) scale(0.90);
     opacity: 0;
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* 얇은 이중선 프레임 + 넉넉한 여백 */
@@ -1793,6 +1810,7 @@
     .env-overlay.is-hidden { transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
     .env-card, .env-overlay.opening .env-card { transition: none !important; }
     .env-overlay.opening .env-card { transform: none; opacity: 0; }
+    html.env-lock .wrap, .env-overlay.opening ~ .wrap { transform: none !important; transition: none !important; will-change: auto !important; }
     .env-foot { transition: none !important; }
   }
 </style>
@@ -3202,7 +3220,8 @@
    · 기존 배경음악 스크립트의 "첫 사용자 제스처" 처리와 자연스럽게 맞물립니다:
      카드를 누르는 pointerdown/touchstart 가 첫 제스처가 되어 BGM이 켜지고,
      기존 BGM 토글 버튼 로직은 그대로 유지됩니다.
-   · 여는 모션(약 0.7초): 카드 상승·투명화(0~0.5s) + 오버레이 크로스페이드(0.06~0.61s) → 숨김 */
+   · 여는 모션(약 0.75초): 카드가 안쪽으로 빨려 들어가듯 축소·투명화(0~0.58s)
+     + 오버레이 페이드(0.08~0.70s) + 본문 줌-인 리빌(0~0.70s) → 750ms에 숨김·transform 해제 */
 (function () {
   'use strict';
   var overlay = document.getElementById('envOverlay');
@@ -3211,6 +3230,7 @@
   var btn = document.getElementById('envOpen');
   var nameEl = document.getElementById('envName');
   var replay = document.getElementById('envReplay');
+  var wrap = document.querySelector('.wrap');
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var timers = [];
   var busy = false;
@@ -3254,8 +3274,16 @@
     overlay.classList.add('no-name');
   }
 
+  function releaseWrap() {
+    /* 전환 종료 후 .wrap에 남은 transform·will-change 해제 (내부 fixed 요소 보호) */
+    if (!wrap) return;
+    wrap.style.transform = '';
+    wrap.style.willChange = '';
+  }
+
   function resetOverlay() {
     clearTimers();
+    releaseWrap();
     busy = false;
     overlay.classList.remove('opening', 'is-hidden');
   }
@@ -3264,6 +3292,7 @@
     overlay.classList.add('is-hidden');
     overlay.classList.remove('opening');
     lock(false);
+    releaseWrap();
     if (replay) replay.classList.add('show');
     busy = false;
   }
@@ -3271,8 +3300,10 @@
   function openInvite() {
     if (busy || overlay.classList.contains('is-hidden')) return;
     busy = true;
+    if (wrap && !reduce) wrap.style.willChange = 'transform';
     overlay.classList.add('opening');
-    later(hideOverlay, reduce ? 260 : 720);
+    /* 0.75초 뒤(전환 완료) 오버레이 숨김 + .wrap transform·will-change 해제 */
+    later(hideOverlay, reduce ? 260 : 750);
   }
 
   btn.addEventListener('click', openInvite);
