@@ -7,10 +7,12 @@
 (function () {
   if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
   /* 청첩장의 '우리의 러브 스토리' 버튼(#storyBtn)으로 바로 돌아온 경우:
-     등장 애니메이션을 건너뛰고 버튼을 바로 보이게 한다 */
-  if (location.hash === '#storyBtn') { document.documentElement.classList.add('return-story'); }
+     등장 애니메이션을 건너뛰고 버튼을 바로 보이게 한다.
+     해시는 착지 후 URL에서 제거되므로, 이 진입 여부는 최초 값으로 기억해 둔다. */
+  var viaStory = (location.hash === '#storyBtn');
+  if (viaStory) { document.documentElement.classList.add('return-story'); }
   function toTop() {
-    if (location.hash) return;
+    if (viaStory || location.hash) return;
     window.scrollTo(0, 0);
     if (document.documentElement) document.documentElement.scrollTop = 0;
     if (document.body) document.body.scrollTop = 0;
@@ -3473,6 +3475,14 @@
       document.fonts.ready.then(function () { setTimeout(landStory, 60); });
     }
     [150, 420, 900].forEach(function (ms) { setTimeout(landStory, ms); });
+    /* 착지 보정이 끝난 뒤 URL에서 #storyBtn 해시를 제거한다.
+       replaceState는 스크롤을 건드리지 않으므로 착지 위치는 그대로이고,
+       이후 새로고침하면 해시가 없어 트레싱지 오프닝 + 최상단(표지)부터 다시 시작한다. */
+    setTimeout(function () {
+      try {
+        if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      } catch (e) {}
+    }, 950);
   } else {
     lock(true);
   }
