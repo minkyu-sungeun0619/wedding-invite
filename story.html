@@ -430,7 +430,7 @@
   </div>
 
   <div class="back-wrap">
-    <a class="back-btn" id="backBtn" href="./index.html">← 청첩장으로 돌아가기</a>
+    <a class="back-btn" id="backBtn" href="./index.html#storyBtn">← 청첩장으로 돌아가기</a>
   </div>
 </div>
 
@@ -438,21 +438,22 @@
 (function () {
   'use strict';
 
-  /* 청첩장에서 들어온 경우엔 보던 상태 그대로 돌아가도록 뒤로가기,
-     링크를 직접 열어 들어온 경우엔 청첩장 첫 화면(index.html)으로 이동 */
+  /* '청첩장으로 돌아가기' → 청첩장 첫 화면이 아니라 '우리의 러브 스토리' 버튼(#storyBtn) 위치로 돌아간다.
+     개인화 모청에서 ?to=이름 으로 들어온 경우엔 그 이름을 유지해 index.html?to=이름#storyBtn 으로 돌려보낸다. */
   var back = document.getElementById('backBtn');
   if (back) {
-    back.addEventListener('click', function (e) {
-      try {
-        if (document.referrer) {
-          var ref = new URL(document.referrer);
-          if (ref.origin === location.origin && ref.pathname !== location.pathname) {
-            e.preventDefault();
-            history.back();
-          }
-        }
-      } catch (err) {}
-    });
+    var href = './index.html';
+    var who = '';
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('to')) { who = q.get('to'); }
+      else if (q.get('name')) { who = q.get('name'); }
+    } catch (err) {
+      var m = /[?&](?:to|name)=([^&#]*)/.exec(location.search);
+      if (m) { try { who = decodeURIComponent(m[1].replace(/[+]/g, ' ')); } catch (e2) {} }
+    }
+    if (who) href += '?to=' + encodeURIComponent(who);
+    back.setAttribute('href', href + '#storyBtn');
   }
 
   /* 우클릭·드래그·길게 누르기 저장 방지 (CSS 차단의 보완) */

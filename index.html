@@ -6,6 +6,9 @@
 /* 새로고침·뒤로가기에서 이전 스크롤 위치가 복원되지 않도록 → 항상 맨 위(표지)부터 */
 (function () {
   if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  /* 청첩장의 '우리의 러브 스토리' 버튼(#storyBtn)으로 바로 돌아온 경우:
+     등장 애니메이션을 건너뛰고 버튼을 바로 보이게 한다 */
+  if (location.hash === '#storyBtn') { document.documentElement.classList.add('return-story'); }
   function toTop() {
     if (location.hash) return;
     window.scrollTo(0, 0);
@@ -1850,12 +1853,17 @@
   .section.story-entry {
     padding: 30px 26px 32px;
   }
+  /* #storyBtn 해시로 돌아온 경우엔 등장 애니메이션 없이 바로 표시 */
+  html.return-story .section.story-entry { opacity: 1; transform: none; transition: none; }
+  /* #storyBtn 해시로 돌아온 진입에선 첫 페인트 전부터 트레싱지 오프닝을 감춘다 */
+  html.return-story .env-overlay { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
   .story-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     max-width: 100%;
+    scroll-margin-top: 24px;
     padding: 15px 26px 15px 22px;
     border: 1px solid rgba(156, 137, 107, 0.42);
     border-radius: 999px;
@@ -3385,6 +3393,14 @@
     overlay.classList.add('no-name');
   }
 
+  /* 러브 스토리 버튼: 받는 사람 이름(?to=)을 story.html로도 그대로 넘긴다 */
+  var storyBtn = document.getElementById('storyBtn');
+  if (storyBtn && name) storyBtn.setAttribute('href', 'story.html?to=' + encodeURIComponent(name));
+
+  /* 청첩장의 '우리의 러브 스토리' 버튼(#storyBtn)으로 바로 돌아온 경우
+     트레싱지 오프닝을 건너뛰고 그 버튼 위치로 바로 착지한다. */
+  var viaStory = (location.hash === '#storyBtn');
+
   function releaseWrap() {
     /* 전환 종료 후 .wrap에 남은 transform·will-change 해제 (내부 fixed 요소 보호) */
     if (!wrap) return;
@@ -3425,6 +3441,8 @@
 
   if (replay) {
     replay.addEventListener('click', function () {
+      html.classList.remove('return-story');
+      try { if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); } catch (e0) {}
       lock(true);
       resetOverlay();
       try { window.scrollTo(0, 0); } catch (e) {}
@@ -3433,7 +3451,31 @@
     });
   }
 
-  lock(true);
+  if (viaStory) {
+    /* 오프닝 없이 본문으로 바로: 오버레이만 숨기고 배경음악·본문 스크롤은 정상 동작 */
+    overlay.classList.add('is-hidden');
+    if (replay) replay.classList.add('show');
+    releaseWrap();
+    html.classList.remove('env-lock');
+    var userMoved = false;
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { userMoved = true; }, { passive: true, capture: true });
+    });
+    function landStory() {
+      if (userMoved) return;
+      var el = document.getElementById('storyBtn');
+      if (!el) return;
+      try { el.scrollIntoView({ block: 'start' }); } catch (e) { el.scrollIntoView(); }
+    }
+    landStory();
+    window.addEventListener('load', landStory);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { setTimeout(landStory, 60); });
+    }
+    [150, 420, 900].forEach(function (ms) { setTimeout(landStory, ms); });
+  } else {
+    lock(true);
+  }
 })();
 </script>
 </body>
