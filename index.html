@@ -3551,85 +3551,158 @@
   }
   measure();
 
-  /* ── 팔레트: 아이보리 화이트 ~ 아주 옅은 블러쉬 ~ 은은한 로즈 ── */
+  /* ── 팔레트: 밑동은 크림/연분홍 기운, 끝은 맑고 여리게 투명한 생화 톤 ── */
   var PALETTES = [
-    { tip: [255, 245, 241], base: [255, 255, 255], shade: [222, 204, 198], edge: [209, 186, 180] },  /* 아이보리 화이트 */
-    { tip: [246, 209, 219], base: [255, 240, 244], shade: [223, 177, 191], edge: [206, 154, 171] },  /* 옅은 블러쉬 */
-    { tip: [240, 195, 208], base: [253, 227, 235], shade: [210, 150, 169], edge: [193, 131, 150] }   /* 로즈 블러쉬 */
+    { /* 아이보리 화이트 */
+      sheer: [255, 252, 250], tip: [255, 246, 242], mid: [255, 251, 249], base: [255, 247, 240], claw: [250, 235, 224],
+      shade: [210, 184, 172], vein: [196, 168, 158] },
+    { /* 옅은 블러쉬 */
+      sheer: [253, 244, 247], tip: [247, 212, 222], mid: [254, 238, 242], base: [255, 245, 247], claw: [247, 210, 221],
+      shade: [206, 150, 168], vein: [190, 132, 152] },
+    { /* 로즈 블러쉬 */
+      sheer: [252, 233, 239], tip: [240, 194, 208], mid: [251, 219, 229], base: [253, 231, 237], claw: [242, 193, 207],
+      shade: [196, 132, 153], vein: [178, 114, 136] }
   ];
 
-  /* ── 꽃잎 스프라이트: 끝이 살짝 오목한 벚꽃/부케 꽃잎 실루엣 ── */
-  function makeSprite(pal, seed) {
-    var size = 128;
-    var c = document.createElement('canvas');
-    c.width = c.height = size;
-    var g = c.getContext('2d');
-    var rng = makeRng(seed);
-    var bend = (rng() - 0.5) * 0.22;
-    var wide = 0.40 + rng() * 0.10;
-    var notch = 0.32 + rng() * 0.12;
-    var S = size * 0.42;
-    g.translate(size / 2, size / 2);
-    g.scale(S, S);
+  var SPR = 160;
 
-    function path() {
+  /* ── 생화 꽃잎 스프라이트 (4가지 비대칭 실루엣) ──
+     · 밑동(꼬리표)에서 시작해 둥글게 부푼 끝까지 이어지는 유기적 곡선 실루엣
+     · 끝 가장자리 미세한 물결(주름)·약한 오목 노치(벚꽃)·좌우 비대칭·휘어진 중심축으로 매번 다른 형태
+     · 밑동은 크림/연분홍, 끝은 맑고 반투명한 그라데이션 + 안쪽 입체 음영·광택 + 은은한 잎맥 2~3줄
+     · 2배 해상도로 그린 뒤 다운샘플 + 소프트 블러 헤일로로 여린 테두리 */
+  function makeSprite(pal, seed) {
+    var rng = makeRng(seed);
+    var cx = SPR / 2, cy = SPR / 2;
+    var Rx = SPR * (0.150 + rng() * 0.035);   /* 반폭 */
+    var Ry = SPR * (0.225 + rng() * 0.030);   /* 반장(밑동~끝) */
+    var asym = (rng() * 2 - 1) * 0.22;        /* 좌우 비대칭 */
+    var lean = (rng() * 2 - 1) * 0.18;        /* 중심축 휘어짐 */
+    var notch = rng() < 0.8 ? 0.05 + rng() * 0.11 : 0;  /* 끝 오목(벚꽃) */
+    var notchW = 0.20 + rng() * 0.14;
+    var waveAmp = 0.018 + rng() * 0.032;      /* 가장자리 물결 */
+    var waveN = 2.0 + rng() * 2.4;
+    var wavePh = rng() * TAU;
+    var waveAmp2 = 0.010 + rng() * 0.020;
+    var waveN2 = 4.5 + rng() * 2.5;
+    var wavePh2 = rng() * TAU;
+    var topBroad = 0.90 + rng() * 0.22;       /* 끝부분이 풍성하게 퍼지는 정도 */
+    var pinch = 0.68 + rng() * 0.18;          /* 밑동이 오므라드는 정도 */
+
+    var SS = 2;
+    var tmp = document.createElement('canvas');
+    tmp.width = tmp.height = SPR * SS;
+    var g = tmp.getContext('2d');
+    g.scale(SS, SS);
+    g.translate(cx, cy);
+
+    function tracePath() {
+      var N = 200;
       g.beginPath();
-      g.moveTo(bend * 0.30, 0.50);
-      g.bezierCurveTo(-wide * 0.60, 0.40, -wide * 1.08 + bend, 0.10, -wide + bend, -0.22);
-      g.bezierCurveTo(-wide * 1.04 + bend, -0.52, -wide * 0.42 + bend, -0.66, -wide * 0.20 + bend * 0.7, -0.44);
-      g.bezierCurveTo(-wide * 0.11 + bend * 0.5, -0.34, -wide * 0.04, -0.26, bend * 0.4, -0.74 + notch * 0.32);
-      g.bezierCurveTo(wide * 0.04, -0.26, wide * 0.11 + bend * 0.5, -0.34, wide * 0.20 + bend * 0.7, -0.44);
-      g.bezierCurveTo(wide * 0.42 + bend, -0.66, wide * 1.04 + bend, -0.52, wide + bend, -0.22);
-      g.bezierCurveTo(wide * 1.08 + bend, 0.10, wide * 0.60, 0.40, bend * 0.30, 0.50);
+      for (var i = 0; i <= N; i++) {
+        var th = (i / N) * TAU;            /* 0 = 끝 중앙, π = 밑동 중앙 */
+        var sx = Math.sin(th), cyv = Math.cos(th);
+        var top = (1 + cyv) * 0.5;          /* 끝 1 → 밑동 0 */
+        var rim = 0.25 + 0.75 * top;        /* 물결은 가장자리·끝에서 */
+        var w = 1 + (waveAmp * Math.sin(waveN * th + wavePh) + waveAmp2 * Math.sin(waveN2 * th + wavePh2)) * rim;
+        var x = Rx * sx * w;
+        var y = -Ry * cyv * (0.93 + 0.07 * w);
+        x *= 1 + (topBroad - 1) * Math.pow(top, 1.5);          /* 끝 풍성 */
+        x *= 1 + asym * sx * (0.35 + 0.65 * top);              /* 좌우 비대칭 */
+        var claw = Math.pow(Math.max(0, -cyv), 1.9);           /* 밑동 오므림 */
+        x *= 1 - (1 - pinch) * claw;
+        x += lean * Rx * (y / Ry) * 0.9;                        /* 중심축 휘어짐 */
+        if (notch > 0 && top > 0.3) {
+          var nx = x / (Rx * notchW);
+          y += Ry * notch * Math.exp(-nx * nx) * Math.pow(top, 2);
+        }
+        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
       g.closePath();
     }
 
-    var baseMix = mix(pal.base, pal.shade, 0.22);
-    var grad = g.createLinearGradient(0, -0.72, 0, 0.5);
-    grad.addColorStop(0, rgba(pal.tip, 1));
-    grad.addColorStop(0.48, rgba(pal.base, 1));
-    grad.addColorStop(1, rgba(baseMix, 0.94));
+    /* 몸통: 끝은 맑고 여리게 반투명, 밑동으로 갈수록 크림/연분홍 기운 */
+    var grad = g.createLinearGradient(0, -Ry * 1.02, Rx * 0.25, Ry * 0.98);
+    grad.addColorStop(0, rgba(pal.sheer, 0.70));
+    grad.addColorStop(0.26, rgba(pal.tip, 0.88));
+    grad.addColorStop(0.55, rgba(pal.mid, 0.96));
+    grad.addColorStop(0.82, rgba(pal.base, 1));
+    grad.addColorStop(1, rgba(pal.claw, 1));
+
     g.save();
-    g.shadowColor = 'rgba(118, 92, 82, 0.22)';
+    g.shadowColor = 'rgba(96, 74, 66, 0.24)';
     g.shadowBlur = 6;
+    g.shadowOffsetX = 1;
     g.shadowOffsetY = 2;
     g.fillStyle = grad;
-    path();
+    tracePath();
     g.fill();
     g.restore();
 
     g.save();
-    path();
+    tracePath();
     g.clip();
-    var rg = g.createRadialGradient(wide * 0.38, -0.02, 0.02, wide * 0.24, 0.04, 0.9);
-    rg.addColorStop(0, rgba(pal.shade, 0.30));
-    rg.addColorStop(0.55, rgba(pal.shade, 0));
-    g.fillStyle = rg;
-    g.fillRect(-1.2, -1.2, 2.4, 2.4);
-    var hg = g.createRadialGradient(-wide * 0.28, -0.14, 0, -wide * 0.24, -0.1, 0.62);
-    hg.addColorStop(0, 'rgba(255,255,255,0.6)');
+
+    /* 입체감: 한쪽은 살짝 그늘지고 반대쪽은 빛을 머금은 듯한 가로 그라데이션 */
+    var cg = g.createLinearGradient(-Rx * 1.05, -Ry * 0.2, Rx * 1.05, -Ry * 0.25);
+    cg.addColorStop(0, rgba(pal.shade, 0.20));
+    cg.addColorStop(0.42, rgba(pal.shade, 0));
+    cg.addColorStop(0.72, 'rgba(255,255,255,0.30)');
+    cg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = cg;
+    g.fillRect(-Rx * 2, -Ry * 1.6, Rx * 4, Ry * 3.2);
+
+    /* 끝부분의 맑은 광택 */
+    var hg = g.createRadialGradient(-Rx * 0.22, -Ry * 0.42, 0, -Rx * 0.18, -Ry * 0.36, Ry * 0.95);
+    hg.addColorStop(0, 'rgba(255,255,255,0.42)');
+    hg.addColorStop(0.6, 'rgba(255,255,255,0.08)');
     hg.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = hg;
-    g.fillRect(-1.2, -1.2, 2.4, 2.4);
-    /* 은은한 잎맥 결 */
+    g.fillRect(-Rx * 2, -Ry * 1.6, Rx * 4, Ry * 3.2);
+
+    /* 밑동의 은은한 크림/블러쉬 농도 */
+    var bg = g.createRadialGradient(0, Ry * 0.92, 0, 0, Ry * 0.88, Ry * 0.72);
+    bg.addColorStop(0, rgba(pal.claw, 0.55));
+    bg.addColorStop(0.55, rgba(pal.claw, 0.12));
+    bg.addColorStop(1, rgba(pal.claw, 0));
+    g.fillStyle = bg;
+    g.fillRect(-Rx * 2, -Ry * 1.6, Rx * 4, Ry * 3.2);
+
+    /* 아주 은은한 미세 잎맥 2줄 (+ 가운데 결 1줄) */
     g.lineCap = 'round';
-    g.strokeStyle = rgba(pal.shade, 0.24);
-    g.lineWidth = 0.028;
+    var vg = g.createLinearGradient(0, Ry * 0.85, 0, -Ry * 0.75);
+    vg.addColorStop(0, rgba(pal.vein, 0.30));
+    vg.addColorStop(0.5, rgba(pal.vein, 0.18));
+    vg.addColorStop(1, rgba(pal.vein, 0));
+    g.strokeStyle = vg;
+    g.lineWidth = 0.9;
     g.beginPath();
-    g.moveTo(bend * 0.22, 0.42);
-    g.quadraticCurveTo(-wide * 0.10 + bend * 0.4, 0.0, bend * 0.5, -0.42);
-    g.moveTo(bend * 0.16, 0.34);
-    g.quadraticCurveTo(wide * 0.34 + bend * 0.5, -0.02, wide * 0.30 + bend * 0.7, -0.34);
-    g.moveTo(bend * 0.12, 0.30);
-    g.quadraticCurveTo(-wide * 0.40 + bend * 0.5, 0.02, -wide * 0.34 + bend * 0.7, -0.30);
+    g.moveTo(0, Ry * 0.86);
+    g.quadraticCurveTo(-Rx * 0.20, -Ry * 0.05, -Rx * 0.42 + lean * Rx * 0.3, -Ry * 0.48);
+    g.moveTo(0, Ry * 0.86);
+    g.quadraticCurveTo(Rx * 0.24, 0, Rx * 0.40 + lean * Rx * 0.3, -Ry * 0.40);
+    g.stroke();
+    g.strokeStyle = rgba(pal.vein, 0.12);
+    g.lineWidth = 0.7;
+    g.beginPath();
+    g.moveTo(0, Ry * 0.82);
+    g.quadraticCurveTo(Rx * 0.02, 0, lean * Rx * 0.4, -Ry * 0.55);
     g.stroke();
     g.restore();
 
-    /* 아주 얇은 테두리 */
-    g.strokeStyle = rgba(pal.edge, 0.5);
-    g.lineWidth = 0.026;
-    path();
-    g.stroke();
+    /* 최종 스프라이트: 2배 해상도를 다운샘플 + 소프트 엣지 헤일로 */
+    var c = document.createElement('canvas');
+    c.width = c.height = SPR;
+    var f = c.getContext('2d');
+    f.imageSmoothingEnabled = true;
+    if ('filter' in f) {
+      f.filter = 'blur(1px)';
+      f.globalAlpha = 0.5;
+      f.drawImage(tmp, 0, 0, SPR, SPR);
+      f.filter = 'none';
+      f.globalAlpha = 1;
+    }
+    f.drawImage(tmp, 0, 0, SPR, SPR);
     return c;
   }
 
@@ -3643,9 +3716,9 @@
   /* 원근 3레이어: 멀수록 작고 느리고 흐릿하게, 가까울수록 크고 또렷하게
      vy 는 "한 번 흩날려 전체 3~4.5초 안에 다 내려가거나 사르르 사라지는" 속도 */
   var LAYERS = [
-    { min: 22, max: 32, vy: [112, 150], sway: [8, 18],  alpha: [0.48, 0.64], flip: [0.8, 1.6], rot: [0.3, 0.7],  wind: [0.5, 0.9] },
-    { min: 32, max: 46, vy: [150, 205], sway: [16, 34], alpha: [0.64, 0.84], flip: [0.9, 2.0], rot: [0.35, 0.85], wind: [0.8, 1.15] },
-    { min: 46, max: 62, vy: [195, 270], sway: [24, 52], alpha: [0.86, 1.0],  flip: [1.0, 2.2], rot: [0.4, 0.95], wind: [1.0, 1.4] }
+    { min: 24, max: 34, vy: [112, 150], sway: [8, 18],  alpha: [0.48, 0.64], flip: [0.8, 1.6], rot: [0.3, 0.7],  wind: [0.5, 0.9] },
+    { min: 34, max: 48, vy: [150, 205], sway: [16, 34], alpha: [0.64, 0.84], flip: [0.9, 2.0], rot: [0.35, 0.85], wind: [0.8, 1.15] },
+    { min: 48, max: 64, vy: [195, 270], sway: [24, 52], alpha: [0.86, 1.0],  flip: [1.0, 2.2], rot: [0.4, 0.95], wind: [1.0, 1.4] }
   ];
 
   /* 전체 흩날림 시간 예산: 첫 꽃잎이 나타난 순간(0)부터 모든 꽃잎이 사라지기까지 3~4.5초 */
