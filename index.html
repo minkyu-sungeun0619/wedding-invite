@@ -3728,7 +3728,8 @@
     ctx.clearRect(0, 0, W, H);
 
     /* 산들바람: 아주 느린 큰 흐름 + 잔잔한 변동 (돌풍 없음) */
-    var wind = 11 + 11 * Math.sin(T * 0.16 + 0.4) + 5.5 * Math.sin(T * 0.37 + 1.7) + 2.5 * Math.sin(T * 0.83 + 0.2);
+    /* 평균 0의 산들바람: 좌우로 천천히 오가는 세기 변화 (한쪽으로 쏠리지 않음) */
+    var wind = 12.5 * Math.sin(T * 0.13 + 0.3) + 6.5 * Math.sin(T * 0.29 + 1.2) + 3 * Math.sin(T * 0.61 + 0.4);
     var eff = globalFade * globalDim;
 
     for (var i = 0; i < particles.length; i++) {
