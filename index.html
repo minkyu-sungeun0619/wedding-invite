@@ -3809,8 +3809,8 @@
     var dimTarget = calcDim();
     globalDim += (dimTarget - globalDim) * Math.min(1, dt * 5.5);
     globalFade = Math.min(1, globalFade + dt / 0.9);
-    /* 스크롤로 완전히 투명해지면(약 185px 이상) 뒤돌아 올라와도 다시 보이지 않게 바로 종료 */
-    if (dimTarget <= 0 && globalDim < 0.03) { stopEffect(); return; }
+    /* 스크롤로 사실상 완전히 투명해지면(약 165px 이상) 뒤돌아 올라와도 다시 보이지 않게 바로 종료 */
+    if (dimTarget <= 0.02 && globalDim < 0.03) { stopEffect(); return; }
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
