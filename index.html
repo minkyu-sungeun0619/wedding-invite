@@ -3515,7 +3515,7 @@
    · 재생성/무한 반복 없음 · 모든 꽃잎이 사라지면 rAF 중단 + 캔버스 제거
    · pointer-events: none (터치·스크롤·라이트박스에 간섭 없음)
    · prefers-reduced-motion: reduce 이면 켜지지 않음
-   · 흩날리는 동안 아래로 스크롤하면 아주 은은하게 가라앉음
+   · 흩날리는 도중 페이지를 조금만 내려도(약 60~210px) 캔버스가 사르르 투명해져 완전히 사라짐
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -3717,8 +3717,8 @@
 
   function calcDim() {
     var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var t = (sy - heroBottom * 0.25) / (heroBottom * 0.95);
-    return 1 - 0.76 * smooth(t);
+    /* 페이지를 조금만 내려도(약 60→210px) 꽃잎이 부드럽게 투명해져 완전히 사라진다 */
+    return 1 - smooth((sy - 60) / 150);
   }
 
   function step(now) {
@@ -3734,8 +3734,10 @@
       heroBottom = hero.getBoundingClientRect().bottom + (window.pageYOffset || 0);
     }
     var dimTarget = calcDim();
-    globalDim += (dimTarget - globalDim) * Math.min(1, dt * 2.4);
+    globalDim += (dimTarget - globalDim) * Math.min(1, dt * 5.5);
     globalFade = Math.min(1, globalFade + dt / 0.9);
+    /* 스크롤로 완전히 투명해지면 뒤돌아 올라와도 다시 보이지 않게 바로 종료 */
+    if (dimTarget <= 0 && globalDim < 0.02) { stopEffect(); return; }
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
