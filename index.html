@@ -3491,7 +3491,8 @@
 <style>
   /* 🌸 꽃잎 흩날림 캔버스 — .wrap(최대 460px) 폭에 맞춰 화면 위에 고정
      · pointer-events: none → 터치·스크롤·라이트박스·버튼에 전혀 간섭하지 않음
-     · z-index 50 → 본문 위, 라이트박스(100)·BGM(90)·토스트(200)·초대장 오버레이(400) 아래 */
+     · z-index 50 → 본문 위, 라이트박스(100)·BGM(90)·토스트(200)·초대장 오버레이(400) 아래
+     · 한 차례(전체 3~4.5초) 흩날린 뒤 JS가 캔버스를 제거하므로 평소에는 DOM에도 남지 않음 */
   .petal-canvas {
     position: fixed;
     top: 0;
@@ -3507,29 +3508,25 @@
 </style>
 <script>
 /* ═══════════════════════════════════════════════════════════════
-   🌸 꽃잎 흩날림 — 대표 사진이 뜬 직후, 흰색+아주 옅은 연분홍 꽃잎이
-   산들바람에 실려 천천히 흩날립니다.
+   🌸 꽃잎 흩날림 (한 번만) — 대표 사진이 뜬 직후, 흰색+아주 옅은 연분홍
+   꽃잎 18~22장이 0~1.3초 사이 시차를 두고 위에서 스며들듯 흩날려 내려오고,
+   모든 꽃잎이 시작 3~4.5초 사이에 서서히 페이드아웃하며 완전히 사라집니다.
    · Canvas 2D 스프라이트(벚꽃/부케 꽃잎 실루엣 4종 × 3팔레트), 원근 3레이어
+   · 재생성/무한 반복 없음 · 모든 꽃잎이 사라지면 rAF 중단 + 캔버스 제거
    · pointer-events: none (터치·스크롤·라이트박스에 간섭 없음)
    · prefers-reduced-motion: reduce 이면 켜지지 않음
-   · 스크롤로 아래 섹션을 읽을 때는 은은하게 가라앉음
+   · 흩날리는 동안 아래로 스크롤하면 아주 은은하게 가라앉음
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  var canvas = document.createElement('canvas');
-  canvas.className = 'petal-canvas';
-  canvas.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(canvas);
-  var ctx = canvas.getContext && canvas.getContext('2d');
-  if (!ctx) { if (canvas.parentNode) canvas.parentNode.removeChild(canvas); return; }
 
   var TAU = Math.PI * 2;
   var DPR = Math.min(window.devicePixelRatio || 1, 2);
   var W = 0, H = 0;
   var hero = document.querySelector('.hero');
   var heroBottom = 760;
+  var canvas = null, ctx = null;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
@@ -3543,13 +3540,16 @@
     return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)];
   }
 
-  function resize() {
+  function measure() {
     W = Math.min(window.innerWidth || 460, 460);
     H = window.innerHeight || document.documentElement.clientHeight || 800;
+  }
+  function sizeCanvas() {
+    if (!canvas) return;
     canvas.width = Math.max(1, Math.round(W * DPR));
     canvas.height = Math.max(1, Math.round(H * DPR));
   }
-  resize();
+  measure();
 
   /* ── 팔레트: 아이보리 화이트 ~ 아주 옅은 블러쉬 ~ 은은한 로즈 ── */
   var PALETTES = [
@@ -3640,42 +3640,53 @@
     }
   }
 
-  /* 원근 3레이어: 멀수록 작고 느리고 흐릿하게, 가까울수록 크고 또렷하게 */
+  /* 원근 3레이어: 멀수록 작고 느리고 흐릿하게, 가까울수록 크고 또렷하게
+     vy 는 "한 번 흩날려 전체 3~4.5초 안에 다 내려가거나 사르르 사라지는" 속도 */
   var LAYERS = [
-    { min: 22, max: 32, vy: [10, 17], sway: [8, 18],  alpha: [0.46, 0.62], flip: [0.45, 1.1], rot: [0.2, 0.55], wind: [0.5, 0.9] },
-    { min: 32, max: 46, vy: [17, 26], sway: [16, 34], alpha: [0.62, 0.84], flip: [0.55, 1.4], rot: [0.25, 0.75], wind: [0.8, 1.15] },
-    { min: 46, max: 62, vy: [25, 38], sway: [24, 52], alpha: [0.86, 1.0], flip: [0.65, 1.6], rot: [0.3, 0.85], wind: [1.0, 1.4] }
+    { min: 22, max: 32, vy: [112, 150], sway: [8, 18],  alpha: [0.48, 0.64], flip: [0.8, 1.6], rot: [0.3, 0.7],  wind: [0.5, 0.9] },
+    { min: 32, max: 46, vy: [150, 205], sway: [16, 34], alpha: [0.64, 0.84], flip: [0.9, 2.0], rot: [0.35, 0.85], wind: [0.8, 1.15] },
+    { min: 46, max: 62, vy: [195, 270], sway: [24, 52], alpha: [0.86, 1.0],  flip: [1.0, 2.2], rot: [0.4, 0.95], wind: [1.0, 1.4] }
   ];
 
-  var particles = [];
-  var COUNT = W < 380 ? 17 : (W < 440 ? 19 : 21);
+  /* 전체 흩날림 시간 예산: 첫 꽃잎이 나타난 순간(0)부터 모든 꽃잎이 사라지기까지 3~4.5초 */
+  var END_MIN = 3.0;
+  var END_MAX = 4.45;
+  var DELAY_SPAN = 1.15;   /* 등장 시차 0 ~ 약 1.3초 */
 
-  function initParticle(p, li) {
+  var COUNT = W < 380 ? 18 : (W < 440 ? 20 : 22);
+  var particles = [];
+
+  function makeParticle(li) {
     var L = LAYERS[li];
     var palR = Math.random();
     var pal = palR < 0.44 ? 0 : (palR < 0.86 ? 1 : 2);
-    p.li = li;
-    p.spr = pal * 4 + Math.floor(Math.random() * 4);
-    p.w = rand(L.min, L.max);
-    p.ratio = rand(1.08, 1.22);
-    p.x = rand(-12, W + 12);
-    p.y = -rand(28, 110);
-    p.vy = rand(L.vy[0], L.vy[1]);
-    p.swayA = rand(L.sway[0], L.sway[1]);
-    p.swayF = rand(0.16, 0.40);
-    p.phase = rand(0, TAU);
-    p.flutterF = rand(0.32, 0.78);
-    p.flutterA = rand(2.2, 6.0);
-    p.windResp = rand(L.wind[0], L.wind[1]);
-    p.rot = rand(-0.6, 0.6);
-    p.rotV = rand(L.rot[0], L.rot[1]) * (Math.random() < 0.5 ? -1 : 1);
-    p.flip = rand(0, TAU);
-    p.flipV = rand(L.flip[0], L.flip[1]) * (Math.random() < 0.5 ? -1 : 1);
-    p.alpha = rand(L.alpha[0], L.alpha[1]);
-    p.fadeDur = rand(1.2, 1.9);
-    p.delay = 0;
-    p.age = 0;
-    return p;
+    return {
+      li: li,
+      spr: pal * 4 + Math.floor(Math.random() * 4),
+      w: rand(L.min, L.max),
+      ratio: rand(1.08, 1.22),
+      x: rand(0, W),
+      y: -60,
+      vy: rand(L.vy[0], L.vy[1]),
+      swayA: rand(L.sway[0], L.sway[1]),
+      swayF: rand(0.18, 0.42),
+      phase: rand(0, TAU),
+      flutterF: rand(0.45, 1.0),
+      flutterA: rand(8, 22),
+      windResp: rand(L.wind[0], L.wind[1]),
+      rot: rand(-0.6, 0.6),
+      rotV: rand(L.rot[0], L.rot[1]) * (Math.random() < 0.5 ? -1 : 1),
+      flip: rand(0, TAU),
+      flipV: rand(L.flip[0], L.flip[1]) * (Math.random() < 0.5 ? -1 : 1),
+      alpha: rand(L.alpha[0], L.alpha[1]),
+      fadeIn: rand(0.85, 1.2),
+      fadeOutDur: rand(1.15, 1.6),
+      life: 2,
+      endAt: 0,
+      delay: 0,
+      age: 0,
+      dead: false
+    };
   }
 
   function buildPopulation() {
@@ -3683,11 +3694,13 @@
     for (var i = 0; i < COUNT; i++) {
       var lr = Math.random();
       var li = lr < 0.40 ? 0 : (lr < 0.80 ? 1 : 2);
-      var p = initParticle({}, li);
-      /* 첫 꽃잎들은 위쪽에서 서서히 스며들듯 분산되어 나타남 */
-      p.y = -40 + Math.pow(Math.random(), 1.55) * (H * 0.50);
-      p.delay = 0.05 + (i / COUNT) * 1.5 + rand(0, 0.45);
-      p.age = 0;
+      var p = makeParticle(li);
+      /* 0~1.3초 사이 시차를 두고 위쪽 밖에서 스며들며 등장 (재생성 없음)
+         각 꽃잎은 시작 기준 3.0~4.45초 사이에 저마다 서서히 사라져 끝난다 */
+      p.delay = (i / COUNT) * DELAY_SPAN + rand(0, 0.22);
+      p.endAt = rand(END_MIN, END_MAX);
+      p.life = Math.max(2.0, p.endAt - p.delay);
+      p.y = -rand(20, 110) - p.delay * 30;
       particles.push(p);
     }
   }
@@ -3722,21 +3735,23 @@
     }
     var dimTarget = calcDim();
     globalDim += (dimTarget - globalDim) * Math.min(1, dt * 2.4);
-    globalFade = Math.min(1, globalFade + dt / 1.5);
+    globalFade = Math.min(1, globalFade + dt / 0.9);
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
-    /* 산들바람: 아주 느린 큰 흐름 + 잔잔한 변동 (돌풍 없음) */
     /* 평균 0의 산들바람: 좌우로 천천히 오가는 세기 변화 (한쪽으로 쏠리지 않음) */
     var wind = 12.5 * Math.sin(T * 0.13 + 0.3) + 6.5 * Math.sin(T * 0.29 + 1.2) + 3 * Math.sin(T * 0.61 + 0.4);
     var eff = globalFade * globalDim;
+    var alive = 0;
 
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
+      if (p.dead) continue;
       p.age += dt;
-      if (p.age < p.delay) continue;
+      if (p.age < p.delay) { alive++; continue; }
       var a = p.age - p.delay;
+      if (a >= p.life) { p.dead = true; continue; }   /* 한 번 지나면 다시 만들지 않음 */
 
       var vx = wind * p.windResp + p.swayA * TAU * p.swayF * Math.cos(T * p.swayF * TAU + p.phase) * 0.55;
       p.x += vx * dt;
@@ -3747,11 +3762,13 @@
       if (p.x < -36) p.x += W + 72;
       else if (p.x > W + 36) p.x -= W + 72;
 
-      if (p.y > H + 40) { initParticle(p, p.li); p.delay = rand(0.1, 1.6); continue; }
+      if (p.y > H + 50) { p.dead = true; continue; }
 
-      var fadeIn = smooth(a / p.fadeDur);
-      var fadeOut = clamp((H + 20 - p.y) / (H * 0.16), 0, 1);
-      var alpha = p.alpha * fadeIn * fadeOut * eff;
+      var fadeIn = smooth(a / p.fadeIn);
+      var fadeEnd = smooth((p.life - a) / p.fadeOutDur);   /* 끝나기 전 1.15~1.6초 동안 사르르 */
+      var bottomFade = clamp((H + 20 - p.y) / (H * 0.14), 0, 1);
+      var alpha = p.alpha * fadeIn * fadeEnd * bottomFade * eff;
+      alive++;
       if (alpha <= 0.004) continue;
 
       var sx = Math.cos(p.flip);
@@ -3767,31 +3784,48 @@
       ctx.drawImage(sprites[p.spr], -dw / 2, -dh / 2, dw, dh);
       ctx.restore();
     }
+
+    /* 모든 꽃잎이 사라지면 rAF 루프를 끊고 캔버스를 깨끗이 치운다 */
+    if (alive === 0) stopEffect();
+  }
+
+  function stopEffect() {
+    running = false;
+    started = false;
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    if (startTimer) { clearTimeout(startTimer); startTimer = 0; }
+    particles.length = 0;
+    if (canvas) {
+      if (ctx) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+    }
+    canvas = null;
+    ctx = null;
+    globalFade = 0;
   }
 
   function startEffect() {
     if (started) return;
-    started = true;
-    resize();
+    measure();
+    canvas = document.createElement('canvas');
+    canvas.className = 'petal-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+    ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) { document.body.removeChild(canvas); canvas = null; return; }
+    sizeCanvas();
     buildPopulation();
+    started = true;
+    running = true;
     T0 = 0;
     lastNow = 0;
     globalFade = 0;
     globalDim = calcDim();
     frameN = 0;
-    running = true;
     if (!rafId) rafId = requestAnimationFrame(step);
-  }
-
-  function stopEffect() {
-    started = false;
-    running = false;
-    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    if (startTimer) { clearTimeout(startTimer); startTimer = 0; }
-    particles.length = 0;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    globalFade = 0;
   }
 
   function scheduleStart(ms) {
@@ -3813,10 +3847,12 @@
 
   var resizeTO = 0;
   function onResize() {
+    if (!started) return;
     if (resizeTO) clearTimeout(resizeTO);
     resizeTO = setTimeout(function () {
       resizeTO = 0;
-      resize();
+      measure();
+      sizeCanvas();
       for (var i = 0; i < particles.length; i++) {
         if (particles[i].x > W + 36) particles[i].x = rand(0, W);
       }
@@ -3827,26 +3863,22 @@
   if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
 
   var viaStory = document.documentElement.classList.contains('return-story');
+  if (viaStory) return;   /* #storyBtn 복귀: 이미 본 상태이므로 꽃잎을 날리지 않는다 */
   var now0 = (window.performance && performance.now) ? performance.now() : 0;
-  if (viaStory) {
-    /* #storyBtn 착지 복귀: 등장 애니메이션 없이 바로 → 은은하게 즉시 시작 */
-    scheduleStart(80);
-  } else {
-    /* 트레싱지 초대장을 열면 본문이 약 1.12초에 걸쳐 줌-인으로 드러난다.
-       → 클릭 + 약 1.0초(리빌이 끝나는 시점)와 표지 사진(frameIn)이 다 뜬 뒤(페이지 시작 약 2.38초) 중
-         더 늦은 시점에 시작해, 대표 이미지가 보이는 순간 첫 꽃잎이 스며들게 한다. */
-    var envOpenBtn = document.getElementById('envOpen');
-    var envReplayBtn = document.getElementById('envReplay');
-    if (envOpenBtn) {
-      envOpenBtn.addEventListener('click', function () {
-        if (started) return;
-        var t = (window.performance && performance.now) ? performance.now() : 0;
-        scheduleStart(Math.max(1000, 2380 - t));
-      });
-    }
-    if (envReplayBtn) {
-      envReplayBtn.addEventListener('click', function () { stopEffect(); });
-    }
+  /* 트레싱지 초대장을 열면 본문이 약 1.12초에 걸쳐 줌-인으로 드러난다.
+     → 클릭 + 약 1.0초(리빌이 끝나는 시점)와 표지 사진(frameIn)이 다 뜬 뒤(페이지 시작 약 2.38초) 중
+       더 늦은 시점에 한 차례만 흩날린다. '다시 보기'로 초대장을 다시 열면 그때도 한 번 흩날린다. */
+  var envOpenBtn = document.getElementById('envOpen');
+  var envReplayBtn = document.getElementById('envReplay');
+  if (envOpenBtn) {
+    envOpenBtn.addEventListener('click', function () {
+      if (started) return;
+      var t = (window.performance && performance.now) ? performance.now() : 0;
+      scheduleStart(Math.max(1000, 2380 - t));
+    });
+  }
+  if (envReplayBtn) {
+    envReplayBtn.addEventListener('click', function () { stopEffect(); });
   }
 })();
 </script>
