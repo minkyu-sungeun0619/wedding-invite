@@ -3516,6 +3516,7 @@
    · pointer-events: none (터치·스크롤·라이트박스에 간섭 없음)
    · prefers-reduced-motion: reduce 이면 켜지지 않음
    · 흩날리는 도중 페이지를 조금만 내려도(약 55~185px) 캔버스가 사르르 투명해져 완전히 사라짐
+   · 흰 바탕(#FEFEFD)에서도 윤곽이 살아나도록 꽃잎 알파(끝단 0.82)·음영·팔레트 대비를 소폭 상향
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -3554,14 +3555,14 @@
   /* ── 팔레트: 밑동은 크림/연분홍 기운, 끝은 맑고 여리게 투명한 생화 톤 ── */
   var PALETTES = [
     { /* 아이보리 화이트 */
-      sheer: [255, 252, 250], tip: [255, 246, 242], mid: [255, 251, 249], base: [255, 247, 240], claw: [250, 235, 224],
-      shade: [210, 184, 172], vein: [196, 168, 158] },
+      sheer: [255, 251, 249], tip: [255, 243, 237], mid: [255, 249, 246], base: [255, 245, 237], claw: [248, 228, 214],
+      shade: [204, 176, 162], vein: [186, 155, 143] },
     { /* 옅은 블러쉬 */
-      sheer: [253, 244, 247], tip: [247, 212, 222], mid: [254, 238, 242], base: [255, 245, 247], claw: [247, 210, 221],
-      shade: [206, 150, 168], vein: [190, 132, 152] },
+      sheer: [252, 239, 243], tip: [246, 203, 215], mid: [253, 232, 238], base: [255, 243, 246], claw: [243, 198, 212],
+      shade: [198, 137, 157], vein: [181, 119, 141] },
     { /* 로즈 블러쉬 */
-      sheer: [252, 233, 239], tip: [240, 194, 208], mid: [251, 219, 229], base: [253, 231, 237], claw: [242, 193, 207],
-      shade: [196, 132, 153], vein: [178, 114, 136] }
+      sheer: [250, 225, 233], tip: [236, 181, 198], mid: [250, 210, 222], base: [252, 225, 233], claw: [237, 179, 197],
+      shade: [186, 117, 140], vein: [167, 100, 124] }
   ];
 
   var SPR = 160;
@@ -3623,17 +3624,17 @@
 
     /* 몸통: 끝은 맑고 여리게 반투명, 밑동으로 갈수록 크림/연분홍 기운 */
     var grad = g.createLinearGradient(0, -Ry * 1.02, Rx * 0.25, Ry * 0.98);
-    grad.addColorStop(0, rgba(pal.sheer, 0.70));
-    grad.addColorStop(0.26, rgba(pal.tip, 0.88));
-    grad.addColorStop(0.55, rgba(pal.mid, 0.96));
+    grad.addColorStop(0, rgba(pal.sheer, 0.82));
+    grad.addColorStop(0.26, rgba(pal.tip, 0.92));
+    grad.addColorStop(0.55, rgba(pal.mid, 0.97));
     grad.addColorStop(0.82, rgba(pal.base, 1));
     grad.addColorStop(1, rgba(pal.claw, 1));
 
     g.save();
-    g.shadowColor = 'rgba(96, 74, 66, 0.24)';
-    g.shadowBlur = 6;
-    g.shadowOffsetX = 1;
-    g.shadowOffsetY = 2;
+    g.shadowColor = 'rgba(92, 68, 60, 0.32)';
+    g.shadowBlur = 7.5;
+    g.shadowOffsetX = 1.2;
+    g.shadowOffsetY = 2.4;
     g.fillStyle = grad;
     tracePath();
     g.fill();
@@ -3645,9 +3646,9 @@
 
     /* 입체감: 한쪽은 살짝 그늘지고 반대쪽은 빛을 머금은 듯한 가로 그라데이션 */
     var cg = g.createLinearGradient(-Rx * 1.05, -Ry * 0.2, Rx * 1.05, -Ry * 0.25);
-    cg.addColorStop(0, rgba(pal.shade, 0.20));
+    cg.addColorStop(0, rgba(pal.shade, 0.24));
     cg.addColorStop(0.42, rgba(pal.shade, 0));
-    cg.addColorStop(0.72, 'rgba(255,255,255,0.30)');
+    cg.addColorStop(0.72, 'rgba(255,255,255,0.34)');
     cg.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = cg;
     g.fillRect(-Rx * 2, -Ry * 1.6, Rx * 4, Ry * 3.2);
@@ -3671,8 +3672,8 @@
     /* 아주 은은한 미세 잎맥 2줄 (+ 가운데 결 1줄) */
     g.lineCap = 'round';
     var vg = g.createLinearGradient(0, Ry * 0.85, 0, -Ry * 0.75);
-    vg.addColorStop(0, rgba(pal.vein, 0.30));
-    vg.addColorStop(0.5, rgba(pal.vein, 0.18));
+    vg.addColorStop(0, rgba(pal.vein, 0.36));
+    vg.addColorStop(0.5, rgba(pal.vein, 0.22));
     vg.addColorStop(1, rgba(pal.vein, 0));
     g.strokeStyle = vg;
     g.lineWidth = 0.9;
@@ -3682,7 +3683,7 @@
     g.moveTo(0, Ry * 0.86);
     g.quadraticCurveTo(Rx * 0.24, 0, Rx * 0.40 + lean * Rx * 0.3, -Ry * 0.40);
     g.stroke();
-    g.strokeStyle = rgba(pal.vein, 0.12);
+    g.strokeStyle = rgba(pal.vein, 0.15);
     g.lineWidth = 0.7;
     g.beginPath();
     g.moveTo(0, Ry * 0.82);
@@ -3716,9 +3717,9 @@
   /* 원근 3레이어: 멀수록 작고 느리고 흐릿하게, 가까울수록 크고 또렷하게
      vy 는 "한 번 흩날려 전체 3~4.5초 안에 다 내려가거나 사르르 사라지는" 속도 */
   var LAYERS = [
-    { min: 24, max: 34, vy: [112, 150], sway: [8, 18],  alpha: [0.48, 0.64], flip: [0.8, 1.6], rot: [0.3, 0.7],  wind: [0.5, 0.9] },
-    { min: 34, max: 48, vy: [150, 205], sway: [16, 34], alpha: [0.64, 0.84], flip: [0.9, 2.0], rot: [0.35, 0.85], wind: [0.8, 1.15] },
-    { min: 48, max: 64, vy: [195, 270], sway: [24, 52], alpha: [0.86, 1.0],  flip: [1.0, 2.2], rot: [0.4, 0.95], wind: [1.0, 1.4] }
+    { min: 24, max: 34, vy: [112, 150], sway: [8, 18],  alpha: [0.62, 0.78], flip: [0.8, 1.6], rot: [0.3, 0.7],  wind: [0.5, 0.9] },
+    { min: 34, max: 48, vy: [150, 205], sway: [16, 34], alpha: [0.78, 0.93], flip: [0.9, 2.0], rot: [0.35, 0.85], wind: [0.8, 1.15] },
+    { min: 48, max: 64, vy: [195, 270], sway: [24, 52], alpha: [0.93, 1.0],  flip: [1.0, 2.2], rot: [0.4, 0.95], wind: [1.0, 1.4] }
   ];
 
   /* 전체 흩날림 시간 예산: 첫 꽃잎이 나타난 순간(0)부터 모든 꽃잎이 사라지기까지 3~4.5초 */
@@ -3941,7 +3942,7 @@
   if (viaStory) return;   /* #storyBtn 복귀: 이미 본 상태이므로 꽃잎을 날리지 않는다 */
   var now0 = (window.performance && performance.now) ? performance.now() : 0;
   /* 트레싱지 초대장을 열면 본문이 약 1.12초에 걸쳐 줌-인으로 드러난다.
-     → 클릭 + 약 1.0초(리빌이 끝나는 시점)와 표지 사진(frameIn)이 다 뜬 뒤(페이지 시작 약 2.38초) 중
+     → 클릭 + 약 0.48초(리빌이 거의 끝나가는 시점)와 페이지 시작 약 1.7초(표지 사진이 올라오는 무렵) 중
        더 늦은 시점에 한 차례만 흩날린다. '다시 보기'로 초대장을 다시 열면 그때도 한 번 흩날린다. */
   var envOpenBtn = document.getElementById('envOpen');
   var envReplayBtn = document.getElementById('envReplay');
@@ -3949,7 +3950,7 @@
     envOpenBtn.addEventListener('click', function () {
       if (started) return;
       var t = (window.performance && performance.now) ? performance.now() : 0;
-      scheduleStart(Math.max(1000, 2380 - t));
+      scheduleStart(Math.max(480, 1700 - t));
     });
   }
   if (envReplayBtn) {
