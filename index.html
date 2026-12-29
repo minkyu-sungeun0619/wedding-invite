@@ -3944,7 +3944,7 @@
       if (alpha <= 0.004) continue;
 
       var sx = Math.cos(p.flip);
-      if (sx > -0.12 && sx < 0.12) sx = sx < 0 ? -0.12 : 0.12;
+      if (sx > -0.22 && sx < 0.22) sx = sx < 0 ? -0.22 : 0.22;   /* 옆으로 완전히 꺾여 바늘처럼 보이지 않게 */
       var sy = 0.80 + 0.20 * Math.sin(p.flip * 0.57 + p.phase);
       var dw = p.w, dh = p.w * p.ratio;
 
