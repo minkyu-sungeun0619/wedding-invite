@@ -3585,17 +3585,18 @@
     var Wmax = SPR * (0.225 + rng() * 0.040);   /* 반폭 — 끝부분이 넓게 펼쳐진 부케 꽃잎 비율 */
     var Ry = SPR * (0.300 + rng() * 0.032);     /* 반장(밑동~끝) */
     var vc = 0.58 + rng() * 0.14;               /* 가장 넓어지는 높이 (밑동 0 → 끝 1) */
-    var claw = 0.12 + rng() * 0.07;             /* 밑동 발톱 폭 비율 */
-    var asym = (rng() * 2 - 1) * 0.14;          /* 좌우 비대칭 */
+    var claw = 0.14 + rng() * 0.08;             /* 밑동 발톱 폭 비율 */
+    var asym = (rng() * 2 - 1) * 0.20;          /* 좌우 비대칭 */
     var bend = (rng() * 2 - 1) * 0.20;          /* 중심축이 끝 쪽으로 살짝 휘는 정도 */
-    var notch = rng() < 0.55 ? 0.035 + rng() * 0.055 : 0;   /* 끝 중앙의 여린 오목(심장형 끝) */
+    var notch = rng() < 0.60 ? 0.040 + rng() * 0.060 : 0;   /* 끝 중앙의 여린 오목(심장형 끝) */
     var notchW = 0.22 + rng() * 0.12;
-    var rufA1 = 0.045 + rng() * 0.040;          /* 가장자리 물결 — 큰 결 */
-    var rufK1 = 2.1 + rng() * 1.5;
+    var rufA1 = 0.055 + rng() * 0.045;          /* 가장자리 물결 — 큰 결 */
+    var rufK1 = 2.4 + rng() * 1.6;
     var rufP1 = rng() * TAU;
-    var rufA2 = 0.016 + rng() * 0.020;          /* 가장자리 잔물결 */
-    var rufK2 = 4.2 + rng() * 2.6;
+    var rufA2 = 0.020 + rng() * 0.022;          /* 가장자리 잔물결 */
+    var rufK2 = 4.6 + rng() * 2.6;
     var rufP2 = rng() * TAU;
+    var rufA3 = 0.030 + rng() * 0.035;          /* 끝 둥근 캡 가장자리의 위아래 물결 */
     var rufLR = (rng() * 2 - 1) * 1.1;          /* 좌우 물결 위상 차 */
 
     /* 반폭 프로파일 0~1: 발톱에서 넓어지고 그 위 둥근 캡(원호)으로 끝난다 */
@@ -3622,6 +3623,12 @@
     }
     function edgeY(v, x) {
       var y = Ry * (1 - 2 * v);
+      if (v > vc) {
+        /* 끝 둥근 캡 구간: 가장자리를 위아래로 미세하게 물결치게 해 살아 있는 윤곽으로 */
+        var tC = (v - vc) / (1 - vc);
+        var wRim = Math.sin(tC * Math.PI * rufK1 + rufP1 + 0.8) + 0.55 * Math.sin(tC * Math.PI * rufK2 + rufP2);
+        y -= Ry * rufA3 * wRim * smooth(tC * 2.2);
+      }
       if (notch > 0) {
         var t = smooth((v - 0.68) / 0.32);
         var nx = (x - axisX(v)) / (Wmax * notchW);
@@ -3724,18 +3731,17 @@
 
     /* ── 밑동에서 부채꼴로 은은하게 퍼지는 방사형 미세 잎맥 5줄 ── */
     g.lineCap = 'round';
-    var v0x = axisX(0.04), v0y = Ry * 0.88;
-    var vg = g.createLinearGradient(0, Ry * 0.92, 0, -Ry * 0.78);
-    vg.addColorStop(0.00, rgba(pal.shade, 0.34));
-    vg.addColorStop(0.42, rgba(pal.shade, 0.22));
+    var vg = g.createLinearGradient(0, Ry * 0.86, 0, -Ry * 0.72);
+    vg.addColorStop(0.00, rgba(pal.shade, 0.26));
+    vg.addColorStop(0.40, rgba(pal.shade, 0.15));
     vg.addColorStop(1.00, rgba(pal.shade, 0));
     g.strokeStyle = vg;
     var veins = [
-      [0, 0.95, 1.20, 1.00],
-      [-0.34, 0.80, 1.00, 0.95],
-      [0.34, 0.80, 1.00, 0.95],
-      [-0.60, 0.63, 0.85, 0.85],
-      [0.60, 0.63, 0.85, 0.85]
+      [0, 0.93, 1.00, 0.90],
+      [-0.34, 0.78, 0.85, 0.85],
+      [0.34, 0.78, 0.85, 0.85],
+      [-0.58, 0.62, 0.70, 0.75],
+      [0.58, 0.62, 0.70, 0.75]
     ];
     for (var vi = 0; vi < veins.length; vi++) {
       var vf = veins[vi][0], vv = veins[vi][1], vw = veins[vi][2], va = veins[vi][3];
@@ -3743,9 +3749,12 @@
       var hwAt = Wmax * prof(vv) * (1 + (side >= 0 ? asym : -asym) * (side === 0 ? 0 : 1));
       var ex = axisX(vv) + (side === 0 ? 0 : side * hwAt * Math.abs(vf));
       var ey = edgeY(vv, ex) + Ry * 0.06;
+      /* 밑동의 한 점에 뭉치지 않도록 밑동 부근에서 살짝 갈라져 나온다 */
+      var v0x = axisX(0.06) + vf * 0.045 * Wmax;
+      var v0y = Ry * 0.80 + (vi % 2) * Ry * 0.02;
       var dx = ex - v0x, dy = ey - v0y;
       var dl = Math.sqrt(dx * dx + dy * dy) || 1;
-      var bow = 0.10 * dl * side;
+      var bow = 0.13 * dl * side;
       var mx = v0x + dx * 0.5 + (-dy / dl) * bow;
       var my = v0y + dy * 0.5 + (dx / dl) * bow;
       g.globalAlpha = va;
