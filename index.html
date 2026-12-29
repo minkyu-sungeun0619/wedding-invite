@@ -3731,17 +3731,17 @@
 
     /* ── 밑동에서 부채꼴로 은은하게 퍼지는 방사형 미세 잎맥 5줄 ── */
     g.lineCap = 'round';
-    var vg = g.createLinearGradient(0, Ry * 0.86, 0, -Ry * 0.72);
-    vg.addColorStop(0.00, rgba(pal.shade, 0.26));
-    vg.addColorStop(0.40, rgba(pal.shade, 0.15));
+    var vg = g.createLinearGradient(0, Ry * 0.80, 0, -Ry * 0.70);
+    vg.addColorStop(0.00, rgba(pal.shade, 0.19));
+    vg.addColorStop(0.42, rgba(pal.shade, 0.11));
     vg.addColorStop(1.00, rgba(pal.shade, 0));
     g.strokeStyle = vg;
     var veins = [
-      [0, 0.93, 1.00, 0.90],
-      [-0.34, 0.78, 0.85, 0.85],
-      [0.34, 0.78, 0.85, 0.85],
-      [-0.58, 0.62, 0.70, 0.75],
-      [0.58, 0.62, 0.70, 0.75]
+      [0, 0.93, 0.90, 0.85],
+      [-0.34, 0.78, 0.78, 0.80],
+      [0.34, 0.78, 0.78, 0.80],
+      [-0.58, 0.62, 0.64, 0.70],
+      [0.58, 0.62, 0.64, 0.70]
     ];
     for (var vi = 0; vi < veins.length; vi++) {
       var vf = veins[vi][0], vv = veins[vi][1], vw = veins[vi][2], va = veins[vi][3];
@@ -3749,12 +3749,12 @@
       var hwAt = Wmax * prof(vv) * (1 + (side >= 0 ? asym : -asym) * (side === 0 ? 0 : 1));
       var ex = axisX(vv) + (side === 0 ? 0 : side * hwAt * Math.abs(vf));
       var ey = edgeY(vv, ex) + Ry * 0.06;
-      /* 밑동의 한 점에 뭉치지 않도록 밑동 부근에서 살짝 갈라져 나온다 */
-      var v0x = axisX(0.06) + vf * 0.045 * Wmax;
-      var v0y = Ry * 0.80 + (vi % 2) * Ry * 0.02;
+      /* 밑동의 한 점에 뭉치지 않도록 밑동 위쪽에서 살짝 갈라져 나와 완만하게 휘어 퍼진다 */
+      var v0x = axisX(0.10) + vf * 0.11 * Wmax;
+      var v0y = Ry * 0.72 + (vi % 2) * Ry * 0.03;
       var dx = ex - v0x, dy = ey - v0y;
       var dl = Math.sqrt(dx * dx + dy * dy) || 1;
-      var bow = 0.13 * dl * side;
+      var bow = 0.17 * dl * side;
       var mx = v0x + dx * 0.5 + (-dy / dl) * bow;
       var my = v0y + dy * 0.5 + (dx / dl) * bow;
       g.globalAlpha = va;
