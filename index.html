@@ -117,7 +117,11 @@
   /* 이미지를 감싸는 컨테이너에도 길게 누르기·선택 차단을 유지 */
   .frame-mat,
   .pointcut-frame,
+  .gallery-slider,
+  .gallery-track,
+  .gallery-page,
   .gallery-item,
+  .gallery-pager,
   .lb-slide,
   .lb-track,
   .lightbox,
@@ -615,7 +619,31 @@
     margin: 0;
   }
 
-  /* ── Gallery ── */
+  /* ── Gallery (페이지 단위 가로 슬라이드) ── */
+  .gallery-slider {
+    position: relative;
+  }
+
+  .gallery-track {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+  }
+
+  .gallery-track::-webkit-scrollbar { display: none; }
+
+  .gallery-page {
+    flex: 0 0 100%;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
   .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -644,10 +672,94 @@
 
   .gallery-item:active img { transform: scale(0.98); }
 
+  /* 가로 사진(3:2)은 3칸 전체를 채우는 와이드로, 비율 그대로 잘림 없이 */
+  .gallery-item.wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2;
+  }
+
+  .gallery-item.wide img { object-position: center; }
+
+  /* Page 4 피날레 2장: 50:50으로 나란히, 머리·피켓이 잘리지 않게 */
+  .gallery-finale {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+
+  .gallery-finale .gallery-item img { object-position: center 26%; }
+
+  .gallery-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .gallery-nav {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--gold-ink);
+    cursor: pointer;
+    transition: opacity 0.2s ease, color 0.2s ease;
+  }
+
+  .gallery-nav svg { width: 17px; height: 17px; display: block; }
+  .gallery-nav:disabled { opacity: 0.25; cursor: default; }
+  .gallery-nav:not(:disabled):active { color: var(--gold); }
+
+  .gallery-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .gallery-dot {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .gallery-dot::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(34, 32, 30, 0.18);
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+
+  .gallery-dot.active::before {
+    background: var(--gold);
+    transform: scale(1.2);
+  }
+
+  .gallery-pageinfo {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin: 10px 0 0;
+    letter-spacing: 0.04em;
+  }
+
   .gallery-hint {
     font-size: 11px;
     color: var(--ink-mute);
-    margin: 16px 0 0;
+    margin: 7px 0 0;
     letter-spacing: 0.02em;
   }
 
@@ -2031,35 +2143,132 @@
     <p class="sec-en">Gallery</p>
     <h2 class="sec-ko">우리의 기록</h2>
 
-    <div class="gallery-grid">
-      <button class="gallery-item" type="button" data-idx="0" aria-label="웨딩 사진 1 크게 보기">
-        <img draggable="false" src="photo1.jpg" alt="웨딩 사진 1" loading="lazy">
+    <div class="gallery-slider">
+      <div class="gallery-track" id="galleryTrack" aria-label="갤러리 사진 슬라이드">
+
+        <!-- Page 1 · 화이트 & 그린 가든 -->
+        <div class="gallery-page">
+          <div class="gallery-grid">
+            <button class="gallery-item" type="button" data-idx="0" aria-label="웨딩 사진 1 크게 보기">
+              <img draggable="false" src="gallery/g01.jpg" alt="웨딩 사진 1" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="1" aria-label="웨딩 사진 2 크게 보기">
+              <img draggable="false" src="gallery/g02.jpg" alt="웨딩 사진 2" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="2" aria-label="웨딩 사진 3 크게 보기">
+              <img draggable="false" src="gallery/g03.jpg" alt="웨딩 사진 3" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item wide" type="button" data-idx="3" aria-label="웨딩 사진 4 크게 보기">
+              <img draggable="false" src="gallery/g04.jpg" alt="웨딩 사진 4" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="4" aria-label="웨딩 사진 5 크게 보기">
+              <img draggable="false" src="gallery/g05.jpg" alt="웨딩 사진 5" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="5" aria-label="웨딩 사진 6 크게 보기">
+              <img draggable="false" src="gallery/g06.jpg" alt="웨딩 사진 6" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="6" aria-label="웨딩 사진 7 크게 보기">
+              <img draggable="false" src="gallery/g07.jpg" alt="웨딩 사진 7" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+
+        <!-- Page 2 · 클래식 무드 & 실크 -->
+        <div class="gallery-page">
+          <div class="gallery-grid">
+            <button class="gallery-item" type="button" data-idx="7" aria-label="웨딩 사진 8 크게 보기">
+              <img draggable="false" src="gallery/g08.jpg" alt="웨딩 사진 8" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="8" aria-label="웨딩 사진 9 크게 보기">
+              <img draggable="false" src="gallery/g09.jpg" alt="웨딩 사진 9" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="9" aria-label="웨딩 사진 10 크게 보기">
+              <img draggable="false" src="gallery/g10.jpg" alt="웨딩 사진 10" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="10" aria-label="웨딩 사진 11 크게 보기">
+              <img draggable="false" src="gallery/g11.jpg" alt="웨딩 사진 11" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="11" aria-label="웨딩 사진 12 크게 보기">
+              <img draggable="false" src="gallery/g12.jpg" alt="웨딩 사진 12" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="12" aria-label="웨딩 사진 13 크게 보기">
+              <img draggable="false" src="gallery/g13.jpg" alt="웨딩 사진 13" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="13" aria-label="웨딩 사진 14 크게 보기">
+              <img draggable="false" src="gallery/g14.jpg" alt="웨딩 사진 14" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="14" aria-label="웨딩 사진 15 크게 보기">
+              <img draggable="false" src="gallery/g15.jpg" alt="웨딩 사진 15" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="15" aria-label="웨딩 사진 16 크게 보기">
+              <img draggable="false" src="gallery/g16.jpg" alt="웨딩 사진 16" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+
+        <!-- Page 3 · 햇살 가든 & 브라운 수트 -->
+        <div class="gallery-page">
+          <div class="gallery-grid">
+            <button class="gallery-item" type="button" data-idx="16" aria-label="웨딩 사진 17 크게 보기">
+              <img draggable="false" src="gallery/g17.jpg" alt="웨딩 사진 17" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="17" aria-label="웨딩 사진 18 크게 보기">
+              <img draggable="false" src="gallery/g18.jpg" alt="웨딩 사진 18" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="18" aria-label="웨딩 사진 19 크게 보기">
+              <img draggable="false" src="gallery/g19.jpg" alt="웨딩 사진 19" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item wide" type="button" data-idx="19" aria-label="웨딩 사진 20 크게 보기">
+              <img draggable="false" src="gallery/g20.jpg" alt="웨딩 사진 20" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="20" aria-label="웨딩 사진 21 크게 보기">
+              <img draggable="false" src="gallery/g21.jpg" alt="웨딩 사진 21" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="21" aria-label="웨딩 사진 22 크게 보기">
+              <img draggable="false" src="gallery/g22.jpg" alt="웨딩 사진 22" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="22" aria-label="웨딩 사진 23 크게 보기">
+              <img draggable="false" src="gallery/g23.jpg" alt="웨딩 사진 23" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+
+        <!-- Page 4 · 나이트 & 블랙 피날레 -->
+        <div class="gallery-page">
+          <div class="gallery-grid">
+            <button class="gallery-item" type="button" data-idx="23" aria-label="웨딩 사진 24 크게 보기">
+              <img draggable="false" src="gallery/g24.jpg" alt="웨딩 사진 24" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="24" aria-label="웨딩 사진 25 크게 보기">
+              <img draggable="false" src="gallery/g25.jpg" alt="웨딩 사진 25" loading="lazy" decoding="async">
+            </button>
+            <button class="gallery-item" type="button" data-idx="25" aria-label="웨딩 사진 26 크게 보기">
+              <img draggable="false" src="gallery/g26.jpg" alt="웨딩 사진 26" loading="lazy" decoding="async">
+            </button>
+            <div class="gallery-finale">
+              <button class="gallery-item" type="button" data-idx="26" aria-label="웨딩 사진 27 크게 보기">
+                <img draggable="false" src="gallery/g27.jpg" alt="웨딩 사진 27" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-item" type="button" data-idx="27" aria-label="웨딩 사진 28 크게 보기">
+                <img draggable="false" src="gallery/g28.jpg" alt="웨딩 사진 28" loading="lazy" decoding="async">
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="gallery-pager">
+      <button class="gallery-nav" id="galleryPrev" type="button" aria-label="이전 페이지">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.6 5.6 L8.2 12 L14.6 18.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <button class="gallery-item" type="button" data-idx="1" aria-label="웨딩 사진 2 크게 보기">
-        <img draggable="false" src="photo2.jpg" alt="웨딩 사진 2" loading="lazy">
-      </button>
-      <button class="gallery-item" type="button" data-idx="2" aria-label="웨딩 사진 3 크게 보기">
-        <img draggable="false" src="photo3.jpg" alt="웨딩 사진 3" loading="lazy">
-      </button>
-      <button class="gallery-item" type="button" data-idx="3" aria-label="웨딩 사진 4 크게 보기">
-        <img draggable="false" src="photo4.jpg" alt="웨딩 사진 4" loading="lazy">
-      </button>
-      <button class="gallery-item" type="button" data-idx="4" aria-label="웨딩 사진 5 크게 보기">
-        <img draggable="false" src="photo5.jpg" alt="웨딩 사진 5" loading="lazy">
-      </button>
-      <button class="gallery-item" type="button" data-idx="5" aria-label="웨딩 사진 6 크게 보기">
-        <img draggable="false" src="photo6.jpg" alt="웨딩 사진 6" loading="lazy">
-      </button>
-      <button class="gallery-item" type="button" data-idx="6" aria-label="웨딩 사진 7 크게 보기">
-        <img draggable="false" src="photo7.jpg" alt="웨딩 사진 7" loading="lazy">
-      </button>
-      <button class="gallery-item" type="button" data-idx="7" aria-label="웨딩 사진 8 크게 보기">
-        <img draggable="false" src="photo8.jpg" alt="웨딩 사진 8" loading="lazy">
-      </button>
-      <button class="gallery-item" type="button" data-idx="8" aria-label="웨딩 사진 9 크게 보기">
-        <img draggable="false" src="photo9.jpg" alt="웨딩 사진 9" loading="lazy">
+      <div class="gallery-dots" id="galleryDots" role="group" aria-label="갤러리 페이지 선택"></div>
+      <button class="gallery-nav" id="galleryNext" type="button" aria-label="다음 페이지">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.4 5.6 L15.8 12 L9.4 18.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
+    <p class="gallery-pageinfo"><span id="galleryPageNum">1 / 4</span> · 좌우로 스와이프해 보세요</p>
     <p class="gallery-hint">사진을 누르면 크게 보실 수 있습니다</p>
   </section>
 
@@ -2271,22 +2480,41 @@
 <!-- 사진 크게 보기 (스와이프) -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <div class="lb-track" id="lbTrack">
-    <div class="lb-slide"><img draggable="false" data-src="photo1.jpg" alt="웨딩 사진 1" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img draggable="false" data-src="photo2.jpg" alt="웨딩 사진 2" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img draggable="false" data-src="photo3.jpg" alt="웨딩 사진 3" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img draggable="false" data-src="photo4.jpg" alt="웨딩 사진 4" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img draggable="false" data-src="photo5.jpg" alt="웨딩 사진 5" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img draggable="false" data-src="photo6.jpg" alt="웨딩 사진 6" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img draggable="false" data-src="photo7.jpg" alt="웨딩 사진 7" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img draggable="false" data-src="photo8.jpg" alt="웨딩 사진 8" loading="lazy" decoding="async"></div>
-    <div class="lb-slide"><img draggable="false" data-src="photo9.jpg" alt="웨딩 사진 9" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g01.jpg" alt="웨딩 사진 1" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g02.jpg" alt="웨딩 사진 2" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g03.jpg" alt="웨딩 사진 3" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g04.jpg" alt="웨딩 사진 4" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g05.jpg" alt="웨딩 사진 5" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g06.jpg" alt="웨딩 사진 6" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g07.jpg" alt="웨딩 사진 7" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g08.jpg" alt="웨딩 사진 8" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g09.jpg" alt="웨딩 사진 9" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g10.jpg" alt="웨딩 사진 10" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g11.jpg" alt="웨딩 사진 11" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g12.jpg" alt="웨딩 사진 12" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g13.jpg" alt="웨딩 사진 13" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g14.jpg" alt="웨딩 사진 14" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g15.jpg" alt="웨딩 사진 15" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g16.jpg" alt="웨딩 사진 16" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g17.jpg" alt="웨딩 사진 17" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g18.jpg" alt="웨딩 사진 18" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g19.jpg" alt="웨딩 사진 19" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g20.jpg" alt="웨딩 사진 20" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g21.jpg" alt="웨딩 사진 21" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g22.jpg" alt="웨딩 사진 22" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g23.jpg" alt="웨딩 사진 23" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g24.jpg" alt="웨딩 사진 24" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g25.jpg" alt="웨딩 사진 25" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g26.jpg" alt="웨딩 사진 26" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g27.jpg" alt="웨딩 사진 27" loading="lazy" decoding="async"></div>
+    <div class="lb-slide"><img draggable="false" data-src="gallery/g28.jpg" alt="웨딩 사진 28" loading="lazy" decoding="async"></div>
   </div>
   <button class="lb-close" id="lbClose" type="button" aria-label="사진 크게 보기 닫기">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d="M6.6 6.6 L17.4 17.4 M17.4 6.6 L6.6 17.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
     </svg>
   </button>
-  <div class="lb-count" id="lbCount">1 / 9</div>
+  <div class="lb-count" id="lbCount">1 / 28</div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2642,6 +2870,91 @@
     });
   });
 
+  /* ── 갤러리 페이지 슬라이드 (좌우 스와이프 · 점 · 화살표) ── */
+  /* .gallery-page 개수를 자동으로 세어 점 인디케이터와 페이지 번호를 만듭니다.
+     페이지를 늘리려면 .gallery-track 안에 .gallery-page 블록만 추가하면 됩니다. */
+  var galTrack = document.getElementById('galleryTrack');
+  var galDots = document.getElementById('galleryDots');
+  var galPrev = document.getElementById('galleryPrev');
+  var galNext = document.getElementById('galleryNext');
+  var galPageNum = document.getElementById('galleryPageNum');
+  var galPages = galTrack ? Array.prototype.slice.call(galTrack.querySelectorAll('.gallery-page')) : [];
+  var galTotal = galPages.length;
+  var galCur = 0;
+  var galRaf = 0;
+  var galReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function galBuildDots() {
+    if (!galDots || !galTotal) return;
+    galDots.innerHTML = '';
+    for (var gi = 0; gi < galTotal; gi++) {
+      (function (n) {
+        var d = document.createElement('button');
+        d.className = 'gallery-dot';
+        d.type = 'button';
+        d.setAttribute('aria-label', (n + 1) + ' / ' + galTotal + ' 페이지 보기');
+        d.addEventListener('click', function () { galGoTo(n); });
+        galDots.appendChild(d);
+      })(gi);
+    }
+  }
+
+  function galPaint(idx) {
+    galCur = idx;
+    if (galPageNum) galPageNum.textContent = (idx + 1) + ' / ' + galTotal;
+    if (galDots) {
+      var ds = galDots.children;
+      for (var di = 0; di < ds.length; di++) {
+        var on = (di === idx);
+        ds[di].classList.toggle('active', on);
+        if (on) ds[di].setAttribute('aria-current', 'true');
+        else ds[di].removeAttribute('aria-current');
+      }
+    }
+    if (galPrev) galPrev.disabled = (idx <= 0);
+    if (galNext) galNext.disabled = (idx >= galTotal - 1);
+  }
+
+  function galIndexFromScroll() {
+    var w = galTrack.clientWidth || 1;
+    var idx = Math.round(galTrack.scrollLeft / w);
+    if (idx < 0) idx = 0;
+    if (idx > galTotal - 1) idx = galTotal - 1;
+    return idx;
+  }
+
+  function galGoTo(idx) {
+    if (!galTrack || !galTotal) return;
+    if (idx < 0) idx = 0;
+    if (idx > galTotal - 1) idx = galTotal - 1;
+    var w = galTrack.clientWidth || 1;
+    if (galReduce) galTrack.scrollLeft = idx * w;
+    else galTrack.scrollTo({ left: idx * w, behavior: 'smooth' });
+  }
+
+  if (galTrack && galTotal) {
+    galBuildDots();
+    galPaint(0);
+    galTrack.addEventListener('scroll', function () {
+      if (galRaf) return;
+      galRaf = requestAnimationFrame(function () {
+        galRaf = 0;
+        var idx = galIndexFromScroll();
+        if (idx !== galCur) galPaint(idx);
+      });
+    }, { passive: true });
+    if (galPrev) galPrev.addEventListener('click', function () { galGoTo(galCur - 1); });
+    if (galNext) galNext.addEventListener('click', function () { galGoTo(galCur + 1); });
+    window.addEventListener('resize', function () {
+      if (galRaf) return;
+      galRaf = requestAnimationFrame(function () {
+        galRaf = 0;
+        var w = galTrack.clientWidth || 1;
+        galTrack.scrollLeft = galCur * w;
+      });
+    });
+  }
+
   /* ── 사진 크게 보기 (좌우 스와이프) ── */
   /* 스와이프를 위해 .lb-track은 touch-action: pan-x, 열려 있는 동안 html·body는 auto */
   var lb = document.getElementById('lightbox');
@@ -2654,7 +2967,7 @@
   var scrollRaf = 0;
 
   /* 사진은 라이트박스를 열 때 그 장(과 앞뒤 한 장)만 그때 내려받습니다.
-     처음부터 9장(약 1.3MB)을 받지 않게 data-src → src로 옮깁니다. */
+     처음부터 28장(약 4.9MB)을 받지 않게 data-src → src로 옮깁니다. */
   function lbLoad(idx) {
     var slide = lbSlides[idx];
     if (!slide || !slide.querySelector) return;
