@@ -619,9 +619,14 @@
     margin: 0;
   }
 
-  /* ── Gallery (페이지 단위 가로 슬라이드) ── */
+  /* ── Gallery (페이지 단위 가로 슬라이드) ──
+     모든 페이지가 가장 긴 페이지(Page 1·3) 높이로 늘어나 4페이지 바닥선이 정확히 맞습니다.
+     · Page 1·3 : 세로 7:9 + 와이드 19:10 + 세로 7:9  (기준 높이를 정함)
+     · Page 2   : 3×3, 세 행이 페이지 높이를 1fr씩 나눠 채워 아래 빈 여백 0
+     · Page 4   : 위 세로 3장이 남는 높이를 채우고, 2:3 피날레 2장 + 엔딩 타이포로 마감 */
   .gallery-slider {
     position: relative;
+    overflow: hidden;
   }
 
   .gallery-track {
@@ -642,22 +647,37 @@
     width: 100%;
     scroll-snap-align: start;
     scroll-snap-stop: always;
+    display: flex;
+    flex-direction: column;
   }
 
   .gallery-grid {
+    flex: 1 1 auto;
+    width: 100%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
+    gap: 6px;
+  }
+
+  .gallery-grid.grid-3x3 { grid-template-rows: repeat(3, 1fr); }
+  .gallery-grid.grid-finale { grid-template-rows: 1fr auto auto; }
+
+  /* 1fr 행이 나눠 준 높이를 타일이 그대로 채우도록 width·height 100%
+     (높이가 정해지지 않은 계산 단계에서는 비율(7:9)이 기준 높이를 정합니다) */
+  .gallery-grid.grid-3x3 .gallery-item,
+  .gallery-grid.grid-finale > .gallery-item {
+    width: 100%;
+    height: 100%;
   }
 
   .gallery-item {
     position: relative;
     padding: 0;
-    border: 1px solid var(--line);
+    border: 0;
     background: var(--surface);
     cursor: pointer;
     overflow: hidden;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 7 / 9;
     border-radius: 0;
   }
 
@@ -672,33 +692,51 @@
 
   .gallery-item:active img { transform: scale(0.98); }
 
-  /* 가로 사진(3:2)은 3칸 전체를 채우는 와이드로, 비율 그대로 잘림 없이 */
+  /* 가로 사진(3:2)은 세 칸 전체를 채우는 와이드로. 19:10으로 살짝만 다듬어 잘림을 최소화 */
   .gallery-item.wide {
     grid-column: 1 / -1;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 19 / 10;
   }
 
-  .gallery-item.wide img { object-position: center; }
+  .gallery-item.wide img { object-position: center 42%; }
 
-  /* Page 4 피날레 2장: 50:50으로 나란히, 머리·피켓이 잘리지 않게 */
+  /* Page 4 피날레 2장: 나란히 2:3 온전한 세로 비율(구두·피켓까지 잘리지 않게) */
   .gallery-finale {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 7px;
+    gap: 6px;
   }
 
+  .gallery-finale .gallery-item { aspect-ratio: 2 / 3; }
   .gallery-finale .gallery-item img { object-position: center 26%; }
 
+  /* Page 4 엔딩 타이포 — 피날레 바로 아래 작은 골드 세리프 한 줄 */
+  .gallery-ending {
+    grid-column: 1 / -1;
+    margin: 13px 0 0;
+    font-family: var(--serif-en);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
+    text-align: center;
+    color: var(--gold-ink);
+    white-space: nowrap;
+  }
+
+  /* ── 페이지 진행 바 : 01 ──────────── 04 ── */
   .gallery-pager {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    margin-top: 18px;
+    margin-top: 16px;
   }
 
   .gallery-nav {
+    flex: none;
     width: 40px;
     height: 40px;
     padding: 0;
@@ -717,49 +755,42 @@
   .gallery-nav:disabled { opacity: 0.25; cursor: default; }
   .gallery-nav:not(:disabled):active { color: var(--gold); }
 
-  .gallery-dots {
-    display: flex;
-    align-items: center;
-    gap: 4px;
+  .gallery-count {
+    flex: none;
+    min-width: 19px;
+    font-family: var(--serif-en);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    color: var(--gold-ink);
+    text-align: center;
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
-  .gallery-dot {
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
+  .gallery-count-total { color: var(--ink-mute); opacity: 0.6; }
+
+  .gallery-progress {
+    position: relative;
+    flex: 1 1 auto;
+    height: 2px;
+    background: rgba(176, 142, 98, 0.20);
+    overflow: hidden;
   }
 
-  .gallery-dot::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgba(34, 32, 30, 0.18);
-    transition: background 0.25s ease, transform 0.25s ease;
-  }
-
-  .gallery-dot.active::before {
-    background: var(--gold);
-    transform: scale(1.2);
-  }
-
-  .gallery-pageinfo {
-    font-size: 11px;
-    color: var(--ink-mute);
-    margin: 10px 0 0;
-    letter-spacing: 0.04em;
+  .gallery-progress-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 25%;
+    background: #b08e62;
   }
 
   .gallery-hint {
     font-size: 11px;
     color: var(--ink-mute);
-    margin: 7px 0 0;
+    margin: 12px 0 0;
     letter-spacing: 0.02em;
   }
 
@@ -2175,7 +2206,7 @@
 
         <!-- Page 2 · 클래식 무드 & 실크 -->
         <div class="gallery-page">
-          <div class="gallery-grid">
+          <div class="gallery-grid grid-3x3">
             <button class="gallery-item" type="button" data-idx="7" aria-label="웨딩 사진 8 크게 보기">
               <img draggable="false" src="gallery/g08.jpg" alt="웨딩 사진 8" loading="lazy" decoding="async">
             </button>
@@ -2235,7 +2266,7 @@
 
         <!-- Page 4 · 나이트 & 블랙 피날레 -->
         <div class="gallery-page">
-          <div class="gallery-grid">
+          <div class="gallery-grid grid-finale">
             <button class="gallery-item" type="button" data-idx="23" aria-label="웨딩 사진 24 크게 보기">
               <img draggable="false" src="gallery/g24.jpg" alt="웨딩 사진 24" loading="lazy" decoding="async">
             </button>
@@ -2253,6 +2284,7 @@
                 <img draggable="false" src="gallery/g28.jpg" alt="웨딩 사진 28" loading="lazy" decoding="async">
               </button>
             </div>
+            <p class="gallery-ending">June 19, 2027 · Wedding Signature</p>
           </div>
         </div>
 
@@ -2263,13 +2295,16 @@
       <button class="gallery-nav" id="galleryPrev" type="button" aria-label="이전 페이지">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.6 5.6 L8.2 12 L14.6 18.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="gallery-dots" id="galleryDots" role="group" aria-label="갤러리 페이지 선택"></div>
+      <span class="gallery-count" id="galleryCurNum" aria-hidden="true">01</span>
+      <div class="gallery-progress" id="galleryProgress" role="progressbar" aria-label="갤러리 페이지 진행" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+        <span class="gallery-progress-fill" id="galleryProgressFill"></span>
+      </div>
+      <span class="gallery-count gallery-count-total" id="galleryTotalNum" aria-hidden="true">04</span>
       <button class="gallery-nav" id="galleryNext" type="button" aria-label="다음 페이지">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.4 5.6 L15.8 12 L9.4 18.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
-    <p class="gallery-pageinfo"><span id="galleryPageNum">1 / 4</span> · 좌우로 스와이프해 보세요</p>
-    <p class="gallery-hint">사진을 누르면 크게 보실 수 있습니다</p>
+    <p class="gallery-hint">옆으로 넘기기 · 사진을 누르면 크게 보실 수 있습니다</p>
   </section>
 
   <!-- 오시는 길 -->
@@ -2870,46 +2905,44 @@
     });
   });
 
-  /* ── 갤러리 페이지 슬라이드 (좌우 스와이프 · 점 · 화살표) ── */
-  /* .gallery-page 개수를 자동으로 세어 점 인디케이터와 페이지 번호를 만듭니다.
+  /* ── 갤러리 페이지 슬라이드 (좌우 스와이프 · 진행 바 · 화살표) ── */
+  /* .gallery-page 개수를 자동으로 세어 진행 바(01 ──── 04)와 채움 비율을 만듭니다.
      페이지를 늘리려면 .gallery-track 안에 .gallery-page 블록만 추가하면 됩니다. */
   var galTrack = document.getElementById('galleryTrack');
-  var galDots = document.getElementById('galleryDots');
   var galPrev = document.getElementById('galleryPrev');
   var galNext = document.getElementById('galleryNext');
-  var galPageNum = document.getElementById('galleryPageNum');
+  var galCurNum = document.getElementById('galleryCurNum');
+  var galTotalNum = document.getElementById('galleryTotalNum');
+  var galProgress = document.getElementById('galleryProgress');
+  var galProgressFill = document.getElementById('galleryProgressFill');
   var galPages = galTrack ? Array.prototype.slice.call(galTrack.querySelectorAll('.gallery-page')) : [];
   var galTotal = galPages.length;
   var galCur = 0;
   var galRaf = 0;
   var galReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  function galBuildDots() {
-    if (!galDots || !galTotal) return;
-    galDots.innerHTML = '';
-    for (var gi = 0; gi < galTotal; gi++) {
-      (function (n) {
-        var d = document.createElement('button');
-        d.className = 'gallery-dot';
-        d.type = 'button';
-        d.setAttribute('aria-label', (n + 1) + ' / ' + galTotal + ' 페이지 보기');
-        d.addEventListener('click', function () { galGoTo(n); });
-        galDots.appendChild(d);
-      })(gi);
-    }
+  function galPad(n) { return (n < 10 ? '0' : '') + n; }
+  function galMaxScroll() { return Math.max(1, galTrack.scrollWidth - galTrack.clientWidth); }
+
+  /* 진행 바는 스크롤 위치(scrollLeft / maxScroll)에 실시간 연동:
+     첫 페이지에서 1/N 만큼 차 있는 상태로 시작해 마지막 페이지에서 100%까지 매끄럽게 차오릅니다. */
+  function galPaintProgress() {
+    if (!galTrack || !galTotal) return;
+    var p = galTrack.scrollLeft / galMaxScroll();
+    if (p < 0) p = 0; else if (p > 1) p = 1;
+    var ratio = (1 + p * (galTotal - 1)) / galTotal;
+    if (galProgressFill) galProgressFill.style.width = (ratio * 100).toFixed(2) + '%';
   }
 
   function galPaint(idx) {
     galCur = idx;
-    if (galPageNum) galPageNum.textContent = (idx + 1) + ' / ' + galTotal;
-    if (galDots) {
-      var ds = galDots.children;
-      for (var di = 0; di < ds.length; di++) {
-        var on = (di === idx);
-        ds[di].classList.toggle('active', on);
-        if (on) ds[di].setAttribute('aria-current', 'true');
-        else ds[di].removeAttribute('aria-current');
-      }
+    var cur = idx + 1;
+    if (galCurNum) galCurNum.textContent = galPad(cur);
+    if (galTotalNum) galTotalNum.textContent = galPad(galTotal);
+    if (galProgress) {
+      galProgress.setAttribute('aria-valuemax', String(galTotal));
+      galProgress.setAttribute('aria-valuenow', String(cur));
+      galProgress.setAttribute('aria-valuetext', cur + ' / ' + galTotal + ' 페이지');
     }
     if (galPrev) galPrev.disabled = (idx <= 0);
     if (galNext) galNext.disabled = (idx >= galTotal - 1);
@@ -2933,12 +2966,13 @@
   }
 
   if (galTrack && galTotal) {
-    galBuildDots();
     galPaint(0);
+    galPaintProgress();
     galTrack.addEventListener('scroll', function () {
       if (galRaf) return;
       galRaf = requestAnimationFrame(function () {
         galRaf = 0;
+        galPaintProgress();
         var idx = galIndexFromScroll();
         if (idx !== galCur) galPaint(idx);
       });
@@ -2951,9 +2985,112 @@
         galRaf = 0;
         var w = galTrack.clientWidth || 1;
         galTrack.scrollLeft = galCur * w;
+        galPaintProgress();
       });
     });
   }
+
+  /* ── 갤러리 첫 등장 '다음 페이지 살랑 튕김' 넛지 (페이지 로드당 1회) ──
+     · 갤러리가 화면에 반쯤(45%) 들어오면 Page 1을 왼쪽으로 두 번 살짝 밀었다 되돌립니다.
+     · scroll-snap을 쓰는 .gallery-track은 건드리지 않고 모든 .gallery-page에 같은 transform을
+       함께 적용해, 이동하는 동안 실제 다음 페이지(Page 2) 사진이 오른쪽에 살짝 보입니다.
+     · 사용자가 터치·드래그·휠·화살표로 먼저 조작하면 즉시 취소하고 그 조작을 우선합니다.
+     · prefers-reduced-motion: reduce 에서는 실행하지 않습니다.
+     · (개인화 모청) 봉투 오버레이(.env-overlay)가 열려 있는 동안에는 소모하지 않고,
+       봉투가 닫힌(is-hidden) 뒤 갤러리가 보일 때 실행합니다. */
+  (function () {
+    var slider = galTrack ? galTrack.parentNode : null;
+    if (!galTrack || !slider || !galTotal || galTotal < 2) return;
+    if (!galPages[0] || typeof galPages[0].animate !== 'function') return;
+    if (galReduce) return;
+
+    var envOverlay = document.getElementById('envOverlay');
+    var nudged = false;   /* 실행됐거나 사용자가 먼저 조작했으면 true */
+    var armed = false;
+    var anims = [];
+    var timer = 0;
+    var io = null;
+
+    /* 0ms → 0px → 350ms -52px → 720ms 0px → 1020ms -28px → 1380ms 0px (총 2회 바운스) */
+    var FRAMES = [
+      { transform: 'translateX(0px)', easing: 'cubic-bezier(0.0, 0.0, 0.58, 1.0)' },
+      { transform: 'translateX(-52px)', offset: 350 / 1380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+      { transform: 'translateX(0px)', offset: 720 / 1380, easing: 'cubic-bezier(0.0, 0.0, 0.58, 1.0)' },
+      { transform: 'translateX(-28px)', offset: 1020 / 1380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+      { transform: 'translateX(0px)', offset: 1 }
+    ];
+
+    function stopAnims() {
+      for (var i = 0; i < anims.length; i++) { try { anims[i].cancel(); } catch (e) {} }
+      anims = [];
+    }
+    function cancelNudge() {            /* 사용자가 먼저 조작하면 다시는 실행하지 않음 */
+      nudged = true;
+      if (timer) { clearTimeout(timer); timer = 0; }
+      if (io) { try { io.disconnect(); } catch (e) {} io = null; }
+      stopAnims();
+    }
+    function playNudge() {
+      timer = 0;
+      if (nudged) return;
+      if (envOverlay && !envOverlay.classList.contains('is-hidden')) return;  /* 봉투 뒤에서 미리 튕기지 않음 */
+      nudged = true;
+      if (io) { try { io.disconnect(); } catch (e) {} io = null; }
+      for (var i = 0; i < galPages.length; i++) {
+        anims.push(galPages[i].animate(FRAMES, { duration: 1380, fill: 'none' }));
+      }
+    }
+
+    /* 사용자 조작 감지: 슬라이더 터치·휠, 트랙 스크롤, 화살표 버튼 */
+    ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) {
+      slider.addEventListener(ev, cancelNudge, { passive: true });
+    });
+    galTrack.addEventListener('scroll', function () {
+      if (galTrack.scrollLeft > 1) cancelNudge();
+      else stopAnims();
+    }, { passive: true });
+    if (galPrev) galPrev.addEventListener('click', cancelNudge);
+    if (galNext) galNext.addEventListener('click', cancelNudge);
+
+    function arm() {
+      if (armed || nudged) return;
+      armed = true;
+      if ('IntersectionObserver' in window) {
+        io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting && entries[i].intersectionRatio >= 0.45) {
+              if (!timer) timer = setTimeout(playNudge, 280);
+            }
+          }
+        }, { threshold: [0, 0.45, 0.6] });
+        io.observe(slider);
+      } else {
+        window.addEventListener('scroll', function () {
+          if (nudged || timer) return;
+          var r = slider.getBoundingClientRect();
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          var visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+          if (visible > r.height * 0.45) timer = setTimeout(playNudge, 280);
+        }, { passive: true });
+      }
+    }
+
+    if (envOverlay && !envOverlay.classList.contains('is-hidden')) {
+      /* 개인화 모청: 봉투 오버레이가 닫힌 뒤에야 갤러리 등장 감지를 시작 */
+      if ('MutationObserver' in window) {
+        var mo = new MutationObserver(function () {
+          if (envOverlay.classList.contains('is-hidden')) { mo.disconnect(); arm(); }
+        });
+        mo.observe(envOverlay, { attributes: true, attributeFilter: ['class'] });
+      } else {
+        var waitEnv = setInterval(function () {
+          if (envOverlay.classList.contains('is-hidden')) { clearInterval(waitEnv); arm(); }
+        }, 200);
+      }
+    } else {
+      arm();
+    }
+  })();
 
   /* ── 사진 크게 보기 (좌우 스와이프) ── */
   /* 스와이프를 위해 .lb-track은 touch-action: pan-x, 열려 있는 동안 html·body는 auto */
